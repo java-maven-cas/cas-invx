@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InventoryTransaction.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx</a> &gt; <span class="el_source">InventoryTransaction.java</span></div><h1>InventoryTransaction.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx;
+
+//Initialize Object
+//PurchaseReceiving loRecv = new PurchaseReceiving(gRiderCAS);
+//JsonObject loJson = loRecv.InitTransaction();
+//if(!&quot;success&quot;.equalignorecase((String) loJson.get(&quot;result&quot;)){
+//    
+//}
+//loJson = loRecv.NewTransaction(); 
+//if(!&quot;success&quot;.equalignorecase((String) loJson.get(&quot;result&quot;)){
+//    
+//}
+//loRecv.Master(&quot;&quot;) = &quot;&quot;
+//loRecv.
+//loJson = loRecv.SaveTransaction()
+
+/**
+ * Author: marlon
+ * Date  : 10/12/2024
+ * InventoryTransaction poTrans = InventoryTransaction(foGRider, fsBranchCD);
+ * poTrans.JobOrder(String fsSourceNo, Date fdTransact)
+ * ++++ non-serial
+ * poTrans.addDetail(fsIndstCdx, fsStockIDx, fcConditnx, fnQuantity, fnOrderQty, fnUnitPrice)
+ * ++++ serial
+ * poTrans.addSerial(fsSerialID, fnOrderQty, fnUnitPrice);
+ * poTrans.SaveTransaction();
+ * 
+ */
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.cas.param.model.Model_Branch;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import org.json.simple.JSONObject;
+
+public class InventoryTransaction {
+    private GRiderCAS poDriver;
+    private String psBranchCD; 
+    private String psIndstCdx;
+    private String psUserIDxx;
+    private boolean pbIsWhsexx;
+    private boolean pbIsReverse;
+    //private boolean pbDeductxx = true; 
+<span class="nc" id="L51">    private String psSourceNo = &quot;&quot;;</span>
+<span class="nc" id="L52">    private String psSourceCD = &quot;&quot;;</span>
+    private Date pdTranDate;
+    
+    private List&lt;DetailEntry&gt; paDetailEntry;
+    private List&lt;SerialEntry&gt; paSerialEntry;
+    
+<span class="nc" id="L58">    public InventoryTransaction(GRiderCAS foGRider){</span>
+<span class="nc" id="L59">        poDriver = foGRider;</span>
+<span class="nc" id="L60">        psBranchCD = poDriver.getBranchCode();</span>
+<span class="nc" id="L61">        psIndstCdx = poDriver.getIndustry();</span>
+<span class="nc" id="L62">        psUserIDxx = poDriver.getUserID();</span>
+<span class="nc" id="L63">        pbIsWhsexx = poDriver.isWarehouse();</span>
+        
+<span class="nc" id="L65">        paDetailEntry = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L66">        paSerialEntry = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L67">    }</span>
+
+<span class="nc" id="L69">    public InventoryTransaction(GRiderCAS foGRider, String fsBranchCD, boolean fbIsWarehouse, String fsIndstCdx, String fsUserIDxx){</span>
+<span class="nc" id="L70">        poDriver = foGRider;</span>
+<span class="nc" id="L71">        psBranchCD = fsBranchCD;</span>
+<span class="nc" id="L72">        psIndstCdx = fsIndstCdx;</span>
+<span class="nc" id="L73">        psUserIDxx = fsUserIDxx;</span>
+<span class="nc" id="L74">        pbIsWhsexx = fbIsWarehouse;</span>
+<span class="nc" id="L75">        pbIsReverse = false;</span>
+<span class="nc" id="L76">        paDetailEntry = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L77">        paSerialEntry = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L78">    }</span>
+    
+<span class="nc" id="L80">    public InventoryTransaction(GRiderCAS foGRider, String fsBranchCD) throws SQLException, GuanzonException{</span>
+<span class="nc" id="L81">        poDriver = foGRider;</span>
+<span class="nc" id="L82">        psBranchCD = fsBranchCD;</span>
+<span class="nc" id="L83">        psUserIDxx = poDriver.getUserID();</span>
+        
+<span class="nc" id="L85">        Model_Branch loBranch = new ParamModels(poDriver).Branch();</span>
+<span class="nc" id="L86">        JSONObject loJSON = loBranch.openRecord(fsBranchCD);</span>
+        
+<span class="nc bnc" id="L88" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L89">            System.err.println((String) loJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L90">            System.exit(1);</span>
+        }
+        
+<span class="nc" id="L93">        psIndstCdx = loBranch.getIndustryCode();</span>
+<span class="nc" id="L94">        pbIsWhsexx = loBranch.isWarehouse();</span>
+        
+<span class="nc" id="L96">        pbIsReverse = false;</span>
+<span class="nc" id="L97">        paDetailEntry = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L98">        paSerialEntry = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L99">    }</span>
+
+    public void JobOrder(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L102">        initTransaction(InvTransCons.BRANCH_JOBORDER, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L103">    }</span>
+
+    public void BranchOrder(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L106">        initTransaction(InvTransCons.BRANCH_ORDER, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L107">    }</span>
+
+    public void BranchOrderCancellation(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L110">        initTransaction(InvTransCons.BRANCH_ORDER_BRANCH_CANCELLATION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L111">    }</span>
+
+    public void BranchOrderWHSECancellation(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L114">        initTransaction(InvTransCons.BRANCH_ORDER_WAREHOUSE_CANCELLATION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L115">    }</span>
+    
+    public void BranchOrderWHSEConfirmation(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L118">        initTransaction(InvTransCons.BRANCH_ORDER_CONFIRMATION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L119">    }</span>
+
+    public void Delivery(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L122">        initTransaction(InvTransCons.BRANCH_TRANSFER, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L123">    }</span>
+
+    public void DeliveryAcceptance(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L126">        initTransaction(InvTransCons.BRANCH_TRANSFER_ACCEPTANCE, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L127">    }</span>
+
+    public void CustomerOrder(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L130">        initTransaction(InvTransCons.CUSTOMER_ORDER, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L131">    }</span>
+
+    public void CustomerOrderCancellation(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L134">        initTransaction(InvTransCons.CUSTOMER_ORDER_CANCELLATION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L135">    }</span>
+
+    public void GCardRedemption(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L138">        initTransaction(InvTransCons.GCARD_REDEMPTION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L139">    }</span>
+
+    public void Impound(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L142">        initTransaction(InvTransCons.IMPOUND, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L143">    }</span>
+
+    public void ImpoundRelease(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L146">        initTransaction(InvTransCons.IMPOUND_RELEASE, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L147">    }</span>
+    
+    public void InventoryAdjustment(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L150">        initTransaction(InvTransCons.INVENTORY_ADJUSTMENT, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L151">    }</span>
+    public void PurchaseOrder(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L153">        initTransaction(InvTransCons.PURCHASE_ORDER, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L154">    }</span>
+    
+    public void StockRequest(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L157">        initTransaction(InvTransCons.INVENTORY_STOCK_REQUEST, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L158">    }</span>
+
+    /**
+     * Initiate the cancellation thru the PO Cancellation Module
+     * @param fsSourceNo
+     * @param fdTransact
+     * @param fbIsReverse
+     */
+    public void PurchaseOrder_Cancellation(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L167">        initTransaction(InvTransCons.PURCHASE_ORDER_CANCELLATION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L168">    }</span>
+    
+    public void PurchaseReceiving(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L171">        initTransaction(InvTransCons.PURCHASE_RECEIVING, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L172">    }</span>
+
+    public void PurchaseReplacement(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L175">        initTransaction(InvTransCons.PURCHASE_REPLACEMENT, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L176">    }</span>
+
+    public void PurchaseReturn(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L179">        initTransaction(InvTransCons.PURCHASE_RETURN, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L180">    }</span>
+
+    public void RetailOrder(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L183">        initTransaction(InvTransCons.RETAIL_ORDER, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L184">    }</span>
+
+    public void RetailOrderCancellation(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L187">        initTransaction(InvTransCons.RETAIL_ORDER_CANCELLATION, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L188">    }</span>
+    
+    public void Sales(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L191">        initTransaction(InvTransCons.SALES, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L192">    }</span>
+
+    public void SalesGiveaway(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L195">        initTransaction(InvTransCons.SALES_GIVEAWAY, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L196">    }</span>
+
+    public void GiveawayRelease(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L199">        initTransaction(InvTransCons.SALES_GIVEAWAY_RELEASE, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L200">    }</span>
+    
+    public void SalesReplacement(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L203">        initTransaction(InvTransCons.SALES_REPLACEMENT, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L204">    }</span>
+
+    public void SalesReturn(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L207">        initTransaction(InvTransCons.SALES_RETURN, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L208">    }</span>
+
+    public void WarrantyRelease(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L211">        initTransaction(InvTransCons.WARRANTY_RELEASE, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L212">    }</span>
+    
+    public void CreditMemo(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L215">        initTransaction(InvTransCons.CREDIT_MEMO, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L216">    }</span>
+    public void DebitMemo(String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L218">        initTransaction(InvTransCons.DEBIT_MEMO, fsSourceNo, fdTransact, fbIsReverse);</span>
+<span class="nc" id="L219">    }</span>
+
+    private void initTransaction(String fsSourceCD, String fsSourceNo, Date fdTransact, boolean fbIsReverse){
+<span class="nc" id="L222">        psSourceCD = fsSourceCD;</span>
+<span class="nc" id="L223">        psSourceNo = fsSourceNo;</span>
+<span class="nc" id="L224">        pdTranDate = fdTransact;</span>
+<span class="nc" id="L225">        pbIsReverse = fbIsReverse;</span>
+<span class="nc" id="L226">    }</span>
+    
+    public void addDetail(String fsIndstCdx, String fsStockIDx, String fcConditnx, double fnQuantity, double fnOrderQty, double fnUnitPrice) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L229" title="All 2 branches missed.">        if(psSourceNo.isEmpty()){</span>
+            //throw new GuanzonException(GuanzonException.GE_SEQUENCE_EXCEPTION, &quot;Invalid Source No detected!&quot;);
+<span class="nc" id="L231">            throw new GuanzonException(GuanzonException.GE_SEQUENCE_EXCEPTION);</span>
+        }
+        
+        //load sstockid  
+<span class="nc" id="L235">        String lsSQL = &quot;SELECT DISTINCT&quot; + </span>
+                            &quot;  a.sWHouseID&quot; + 
+                            &quot;, a.sStockIDx&quot; +
+                            &quot;, a.sBranchCD&quot; +
+                            &quot;, a.cConditnx&quot; + 
+                            &quot;, b.nUnitPrce&quot; + 
+                            &quot;, b.cSerialze&quot; +
+                            &quot;, b.sStockIDx sStockIDy&quot; +
+                       &quot; FROM Inventory b&quot; +  
+                          &quot; LEFT JOIN Inv_Master a&quot; +
+                                &quot; ON b.sStockIDx = a.sStockIDx&quot; +
+                               &quot; AND b.sIndstCdx = a.sIndstCdx&quot; + 
+<span class="nc" id="L247">                               &quot; AND a.sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L248">                               &quot; AND a.cConditnx = &quot; + SQLUtil.toSQL(fcConditnx) + </span>
+                               &quot; AND a.nQtyOnHnd &gt;= 0.00&quot; +
+<span class="nc" id="L250">                       &quot; WHERE b.sStockIDx = &quot; + SQLUtil.toSQL(fsStockIDx) +</span>
+<span class="nc" id="L251">                         &quot; AND b.sIndstCdx = &quot; + SQLUtil.toSQL(fsIndstCdx) +</span>
+                       &quot; ORDER  BY a.sStockIDx DESC&quot;;        
+
+<span class="nc" id="L254">        ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
+        
+//        //create scrollable ResultSet
+//        Statement stmt = poDriver.getGConnection().getConnection().createStatement(
+//            ResultSet.TYPE_SCROLL_INSENSITIVE,
+//            ResultSet.CONCUR_READ_ONLY
+//        );
+//        ResultSet loRS = stmt.executeQuery(lsSQL);
+        
+<span class="nc bnc" id="L263" title="All 2 branches missed.">        if(!loRS.next()){</span>
+<span class="nc" id="L264">            throw new GuanzonException(GuanzonException.GE_NOTFOUND_EXCEPTION, &quot;Stock Item does not exist!&quot;);</span>
+        }
+
+<span class="nc bnc" id="L267" title="All 2 branches missed.">        if(fnQuantity &gt; 0){</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">            if(loRS.getString(&quot;sStockIDx&quot;) == null){</span>
+                //If item is not existing and transaction type is not accept delivery, throw an error
+                //mac 2026.05.27 include purchase receiving transaction type
+<span class="nc" id="L271">                if(!(InvTransCons.BRANCH_TRANSFER_ACCEPTANCE + &quot;»&quot; +</span>
+                        InvTransCons.PURCHASE_RECEIVING  + &quot;»&quot; +
+                        InvTransCons.INVENTORY_ADJUSTMENT + &quot;»&quot; +
+<span class="nc bnc" id="L274" title="All 2 branches missed.">                        InvTransCons.BRANCH_TRANSFER).toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L275">                    throw new GuanzonException(GuanzonException.GE_NOTFOUND_EXCEPTION, &quot;Please create the inventory for the branch!&quot;);</span>
+                }
+            }
+            
+            //If among transaction only orders then transfer quantity to orders and set it to 0
+<span class="nc bnc" id="L280" title="All 2 branches missed.">            if(InvTransCons.getOrderTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L281">                fnOrderQty = fnQuantity;</span>
+<span class="nc" id="L282">                fnQuantity = 0;</span>
+            }
+            else{
+                //Check if item is serialized
+<span class="nc bnc" id="L286" title="All 2 branches missed.">                if(loRS.getString(&quot;cSerialze&quot;).equals(&quot;1&quot;)){</span>
+<span class="nc" id="L287">                    String lsNotAllow = InvTransCons.BRANCH_JOBORDER + </span>
+                                  &quot;:&quot; + InvTransCons.BRANCH_TRANSFER + 
+                                  &quot;:&quot; + InvTransCons.BRANCH_TRANSFER_ACCEPTANCE + 
+                                  &quot;:&quot; + InvTransCons.GCARD_REDEMPTION + 
+                                  &quot;:&quot; + InvTransCons.IMPOUND + 
+                                  &quot;:&quot; + InvTransCons.IMPOUND_RELEASE + 
+                                  &quot;:&quot; + InvTransCons.PURCHASE_RECEIVING + 
+                                  &quot;:&quot; + InvTransCons.PURCHASE_REPLACEMENT + 
+                                  &quot;:&quot; + InvTransCons.PURCHASE_RETURN + 
+                                  &quot;:&quot; + InvTransCons.SALES + 
+                                  &quot;:&quot; + InvTransCons.SALES_GIVEAWAY + 
+                                  &quot;:&quot; + InvTransCons.SALES_GIVEAWAY_RELEASE + 
+                                  &quot;:&quot; + InvTransCons.SALES_REPLACEMENT + 
+                                  &quot;:&quot; + InvTransCons.SALES_RETURN + 
+                                  &quot;:&quot; + InvTransCons.WARRANTY_RELEASE + 
+                                  &quot;:&quot; + InvTransCons.WHOLESALE + 
+                                  &quot;:&quot; + InvTransCons.WHOLESALE_REPLACEMENT + 
+                                  &quot;:&quot; + InvTransCons.WHOLESALE_RETURN;
+                            
+<span class="nc bnc" id="L306" title="All 2 branches missed.">                    if((lsNotAllow).toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                        //throw new GuanzonException(GuanzonException.GE_SEQUENCE_EXCEPTION, &quot;Invalid function called! Please use addSerial if inventory has serial.&quot;);
+<span class="nc" id="L308">                        throw new GuanzonException(GuanzonException.GE_SEQUENCE_EXCEPTION);</span>
+                    }
+                }
+            }
+        }
+
+        //Assumed that programmer have exercise due deligence to determine that
+        //transaction is valid(example: item has quantity for transactions such as sales, branch transfer) 
+
+        //Create entry
+        DetailEntry loDetail;
+<span class="nc bnc" id="L319" title="All 2 branches missed.">        if(loRS.getString(&quot;sStockIDx&quot;) == null){</span>
+<span class="nc" id="L320">            loDetail = new DetailEntry(</span>
+                      fsIndstCdx
+                    , fsStockIDx
+                    , &quot;001&quot;
+                    , fnQuantity
+                    , fnOrderQty
+                    , null
+                    , fcConditnx
+<span class="nc" id="L328">                    , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
+                    , fnUnitPrice);
+        }
+        else{
+<span class="nc" id="L332">            loDetail = new DetailEntry(</span>
+                      fsIndstCdx
+                    , fsStockIDx
+<span class="nc" id="L335">                    , loRS.getString(&quot;sWHouseID&quot;)</span>
+                    , fnQuantity
+                    , fnOrderQty
+                    , null
+                    , fcConditnx
+<span class="nc" id="L340">                    , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
+                    , fnUnitPrice);
+        }
+        
+        //Is this the first entry
+<span class="nc bnc" id="L345" title="All 2 branches missed.">        if(paDetailEntry.isEmpty()){</span>
+<span class="nc" id="L346">            paDetailEntry.add(loDetail);</span>
+        }
+        else{
+            // Search and update or add
+<span class="nc" id="L350">            Optional&lt;DetailEntry&gt; match = paDetailEntry.stream()</span>
+<span class="nc bnc" id="L351" title="All 2 branches missed.">                .filter(p -&gt; p.psIndstCdx.equalsIgnoreCase(loDetail.psIndstCdx) </span>
+<span class="nc bnc" id="L352" title="All 2 branches missed.">                          &amp;&amp; p.psStockIDx.equalsIgnoreCase(loDetail.psStockIDx)</span>
+<span class="nc bnc" id="L353" title="All 2 branches missed.">                          &amp;&amp; p.psWHouseID.equalsIgnoreCase(loDetail.psWHouseID)</span>
+<span class="nc bnc" id="L354" title="All 2 branches missed.">                          &amp;&amp; p.pcConditnx.equalsIgnoreCase(loDetail.pcConditnx))</span>
+<span class="nc" id="L355">                .findFirst();</span>
+
+<span class="nc bnc" id="L357" title="All 2 branches missed.">            if (match.isPresent()) {</span>
+                // Update the quantity and order
+<span class="nc" id="L359">                match.get().pnQuantity += loDetail.pnQuantity;</span>
+<span class="nc" id="L360">                match.get().pnOrderQty += loDetail.pnOrderQty;</span>
+            } else {
+                // Add new product
+<span class="nc" id="L363">                paDetailEntry.add(loDetail);</span>
+            }
+        }
+        
+        //perform testing of accuracy of data extracted here
+        do{
+<span class="nc bnc" id="L369" title="All 2 branches missed.">        }while(loRS.next());</span>
+        
+<span class="nc" id="L371">    }</span>
+
+    //public void addSerial(String fsIndstCdx, String fsSerialID, boolean fbWithOrdr, String fcSoldStat, String fcLocation, double fnUnitPrice, String fsWHouseID) throws SQLException, GuanzonException{
+    public void addSerial(String fsIndstCdx, String fsSerialID, boolean fbWithOrdr, double fnUnitPrice, String fsWHouseID) throws SQLException, GuanzonException{
+        String lsSQL;
+<span class="nc bnc" id="L376" title="All 2 branches missed.">        if(!fsWHouseID.isEmpty()){</span>
+<span class="nc" id="L377">            lsSQL = &quot;SELECT&quot; + </span>
+<span class="nc" id="L378">                        &quot;  IFNULL(a.sWHouseID, &quot; + SQLUtil.toSQL(fsWHouseID) + &quot;) sWHouseID&quot; + </span>
+                        &quot;, b.sStockIDx&quot; +
+                        &quot;, c.cConditnx&quot; + 
+                        &quot;, b.nUnitPrce&quot; + 
+                        &quot;, b.cSerialze&quot; +
+                        &quot;, c.sSerialID&quot; +
+                        &quot;, a.sBranchCd&quot; +
+                        &quot;, c.cSoldStat&quot; +
+                        &quot;, c.cLocation&quot; +
+                   &quot; FROM Inventory b&quot; +  
+                      &quot; LEFT JOIN Inv_Master a&quot; +
+                            &quot; ON b.sStockIDx = a.sStockIDx&quot; +
+                           &quot; AND b.sIndstCdx = a.sIndstCdx&quot; + 
+<span class="nc" id="L391">                           &quot; AND a.sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L392">                           &quot; AND a.sWHouseID = &quot; + SQLUtil.toSQL(fsWHouseID) + </span>
+                      &quot; LEFT JOIN Inv_Serial c&quot; +
+                            &quot; ON b.sStockIDx = c.sStockIDx&quot; +
+                           &quot; AND b.sIndstCdx = c.sIndstCdx&quot; + 
+<span class="nc" id="L396">                   &quot; WHERE c.sSerialID = &quot; + SQLUtil.toSQL(fsSerialID) +</span>
+<span class="nc" id="L397">                     &quot; AND c.sIndstCdx = &quot; + SQLUtil.toSQL(fsIndstCdx);</span>
+            
+        }
+        else{
+<span class="nc" id="L401">            lsSQL = &quot;SELECT&quot; + </span>
+                        &quot;  IFNULL(a.sWHouseID, '001') sWHouseID&quot; + 
+                        &quot;, b.sStockIDx&quot; +
+                        &quot;, c.cConditnx&quot; + 
+                        &quot;, b.nUnitPrce&quot; + 
+                        &quot;, b.cSerialze&quot; +
+                        &quot;, c.sSerialID&quot; +
+                        &quot;, a.sBranchCd&quot; +
+                        &quot;, c.cSoldStat&quot; +
+                        &quot;, c.cLocation&quot; +
+                   &quot; FROM Inventory b&quot; +  
+                      &quot; LEFT JOIN Inv_Master a&quot; +
+                            &quot; ON b.sStockIDx = a.sStockIDx&quot; +
+                           &quot; AND b.sIndstCdx = a.sIndstCdx&quot; + 
+<span class="nc" id="L415">                           &quot; AND a.sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+                      &quot; LEFT JOIN Inv_Serial c&quot; +
+                            &quot; ON b.sStockIDx = c.sStockIDx&quot; +
+                           &quot; AND b.sIndstCdx = c.sIndstCdx&quot; + 
+<span class="nc" id="L419">                   &quot; WHERE c.sSerialID = &quot; + SQLUtil.toSQL(fsSerialID) +</span>
+<span class="nc" id="L420">                     &quot; AND c.sIndstCdx = &quot; + SQLUtil.toSQL(fsIndstCdx);</span>
+        }
+
+<span class="nc" id="L423">        ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
+        
+<span class="nc bnc" id="L425" title="All 2 branches missed.">        if(!loRS.next()){</span>
+            //throw new GuanzonException(GuanzonException.GE_NOTFOUND_EXCEPTION, &quot;Serial ID does not exist!&quot;);
+<span class="nc" id="L427">            throw new GuanzonException(GuanzonException.GE_HOSTNAME_EXCEPTION);</span>
+        }
+
+<span class="nc" id="L430">        String lcSoldStat = loRS.getString(&quot;cSoldStat&quot;);</span>
+<span class="nc" id="L431">        String lcLocation = loRS.getString(&quot;cLocation&quot;);</span>
+<span class="nc" id="L432">        String lcConditnx = loRS.getString(&quot;cConditnx&quot;);</span>
+<span class="nc bnc" id="L433" title="All 10 branches missed.">        switch(psSourceCD){</span>
+            case InvTransCons.IMPOUND:
+                //Warehouse/Customer
+<span class="nc" id="L436">                lcConditnx = &quot;1&quot;;</span>
+<span class="nc bnc" id="L437" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc" id="L438">                    lcLocation = &quot;3&quot;;</span>
+                }
+                else{
+<span class="nc bnc" id="L441" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+<span class="nc" id="L443">                break;</span>
+            case InvTransCons.IMPOUND_RELEASE:
+                //Customer
+<span class="nc bnc" id="L446" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc bnc" id="L447" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+                else{
+<span class="nc" id="L450">                    lcLocation = &quot;3&quot;;</span>
+                }
+<span class="nc" id="L452">                break;</span>
+            case InvTransCons.SALES:
+            case InvTransCons.WHOLESALE:
+            case InvTransCons.SALES_REPLACEMENT:
+            case InvTransCons.WHOLESALE_REPLACEMENT:    
+                //Customer
+<span class="nc bnc" id="L458" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc bnc" id="L459" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+                else{
+<span class="nc" id="L462">                    lcLocation = &quot;3&quot;;</span>
+                }
+<span class="nc" id="L464">                lcSoldStat = &quot;1&quot;;</span>
+<span class="nc" id="L465">                break;</span>
+            case InvTransCons.SALES_RETURN:
+            case InvTransCons.WHOLESALE_RETURN:
+                //Warehouse/Branch
+<span class="nc bnc" id="L469" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc" id="L470">                    lcLocation = &quot;3&quot;;</span>
+                }
+                else{
+<span class="nc bnc" id="L473" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+                
+<span class="nc" id="L476">                break;</span>
+            case InvTransCons.BRANCH_TRANSFER:
+                //On-Transit
+<span class="nc bnc" id="L479" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc bnc" id="L480" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+                else{
+<span class="nc" id="L483">                    lcLocation = &quot;4&quot;;</span>
+                }
+                
+<span class="nc" id="L486">                break;</span>
+            case InvTransCons.BRANCH_TRANSFER_ACCEPTANCE:
+                //Warehouse/Branch
+<span class="nc bnc" id="L489" title="All 2 branches missed.">                lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+<span class="nc" id="L490">                break;</span>
+            case InvTransCons.PURCHASE_RECEIVING:    
+                //Warehouse/Branch
+<span class="nc bnc" id="L493" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc" id="L494">                    lcLocation = &quot;2&quot;;</span>
+                }
+                else{
+<span class="nc bnc" id="L497" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+<span class="nc" id="L499">                break;</span>
+            case InvTransCons.PURCHASE_REPLACEMENT:    
+                //Warehouse/Branch
+<span class="nc bnc" id="L502" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc" id="L503">                    lcLocation = &quot;2&quot;;</span>
+                }
+                else{
+<span class="nc bnc" id="L506" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+<span class="nc" id="L508">                break;</span>
+            case InvTransCons.PURCHASE_RETURN:    
+                //Supplier
+<span class="nc bnc" id="L511" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc bnc" id="L512" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
+                else{
+<span class="nc" id="L515">                    lcLocation = &quot;2&quot;;</span>
+                }
+                break;
+        }
+        
+        //add entry for the serialif(
+<span class="nc" id="L521">        SerialEntry loSerial = </span>
+                new SerialEntry(
+                          fsIndstCdx
+<span class="nc" id="L524">                        , loRS.getString(&quot;sStockIDx&quot;)</span>
+<span class="nc" id="L525">                        , loRS.getString(&quot;sWHouseID&quot;)</span>
+                        , fsSerialID
+                        , fbWithOrdr
+                        , lcConditnx
+                        , lcSoldStat
+                        , lcLocation
+                        , fnUnitPrice
+                        , fnUnitPrice);
+<span class="nc" id="L533">        paSerialEntry.add(loSerial);</span>
+
+        DetailEntry loDetail; 
+<span class="nc" id="L536">        loDetail = new DetailEntry(</span>
+                  fsIndstCdx
+<span class="nc" id="L538">                , loRS.getString(&quot;sStockIDx&quot;)</span>
+<span class="nc bnc" id="L539" title="All 2 branches missed.">                , loRS.getString(&quot;sWHouseID&quot;)</span>
+                , 1
+                , fbWithOrdr ? 1 : 0
+                , null
+                , lcConditnx
+<span class="nc" id="L544">                , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
+                , fnUnitPrice);
+
+<span class="nc bnc" id="L547" title="All 2 branches missed.">        if(paDetailEntry.isEmpty()){</span>
+<span class="nc" id="L548">            paDetailEntry.add(loDetail);</span>
+        }
+        else{
+            // Search and update or add
+<span class="nc" id="L552">            Optional&lt;DetailEntry&gt; match = paDetailEntry.stream()</span>
+<span class="nc bnc" id="L553" title="All 2 branches missed.">                .filter(p -&gt; p.psIndstCdx.equalsIgnoreCase(loDetail.psIndstCdx) </span>
+<span class="nc bnc" id="L554" title="All 2 branches missed.">                          &amp;&amp; p.psStockIDx.equalsIgnoreCase(loDetail.psStockIDx)</span>
+<span class="nc bnc" id="L555" title="All 2 branches missed.">                          &amp;&amp; p.psWHouseID.equalsIgnoreCase(loDetail.psWHouseID)</span>
+<span class="nc bnc" id="L556" title="All 2 branches missed.">                          &amp;&amp; p.pcConditnx.equalsIgnoreCase(loDetail.pcConditnx))</span>
+<span class="nc" id="L557">                .findFirst();</span>
+
+<span class="nc bnc" id="L559" title="All 2 branches missed.">            if (match.isPresent()) {</span>
+                // Update the fields
+<span class="nc" id="L561">                match.get().pnQuantity += loDetail.pnQuantity;</span>
+<span class="nc" id="L562">                match.get().pnOrderQty += loDetail.pnOrderQty;</span>
+            } else {
+                // Add new product
+<span class="nc" id="L565">                paDetailEntry.add(loDetail);</span>
+            }
+        }
+
+        //perform testing of accuracy of data extracted here
+        do{
+<span class="nc bnc" id="L571" title="All 2 branches missed.">        }while(loRS.next());</span>
+<span class="nc" id="L572">    }</span>
+    
+    public void saveTransaction() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L575" title="All 2 branches missed.">        for (DetailEntry loDetail : paDetailEntry) {</span>
+<span class="nc" id="L576">            String lsSQL = &quot;SELECT *&quot; + </span>
+                          &quot; FROM Inv_Master&quot; +
+<span class="nc" id="L578">                          &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L579">                            &quot; AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) +</span>
+<span class="nc" id="L580">                            &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +</span>
+<span class="nc" id="L581">                            &quot; AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx); </span>
+<span class="nc" id="L582">            ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
+            
+            int lnLedgerNo;
+            
+            //Create the record if it does not exist
+<span class="nc bnc" id="L587" title="All 2 branches missed.">            if(!loRS.next()){</span>
+<span class="nc" id="L588">                lsSQL = &quot;INSERT INTO Inv_Master SET&quot; + </span>
+<span class="nc" id="L589">                        &quot;  sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L590">                        &quot;, sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) + </span>
+<span class="nc" id="L591">                        &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loDetail.psWHouseID) +  </span>
+<span class="nc" id="L592">                        &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +  </span>
+<span class="nc" id="L593">                        &quot;, sLocatnID = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
+<span class="nc" id="L594">                        &quot;, sBinNumbr = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
+<span class="nc" id="L595">                        &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +  </span>
+<span class="nc" id="L596">                        &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +  </span>
+<span class="nc" id="L597">                        &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L598">                        &quot;, nQtyOnHnd = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L599">                        &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L600">                        &quot;, nMinLevel = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L601">                        &quot;, nMaxLevel = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L602">                        &quot;, nAvgMonSl = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L603">                        &quot;, nAvgCostx = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L604">                        &quot;, cClassify = &quot; + SQLUtil.toSQL(&quot;F&quot;) +  </span>
+<span class="nc" id="L605">                        &quot;, nBackOrdr = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L606">                        &quot;, nResvOrdr = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L607">                        &quot;, nFloatQty = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L608">                        &quot;, cPrimaryx = &quot; + SQLUtil.toSQL(&quot;0&quot;) +  </span>
+<span class="nc" id="L609">                        &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +  </span>
+<span class="nc" id="L610">                        &quot;, sPayLoadx = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
+<span class="nc" id="L611">                        &quot;, cRecdStat = &quot; + SQLUtil.toSQL(&quot;1&quot;) +</span>
+<span class="nc" id="L612">                        &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
+<span class="nc" id="L613">                        &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
+                        
+<span class="nc" id="L615">                poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+
+<span class="nc" id="L617">                lnLedgerNo = 1;</span>
+            } else {
+<span class="nc" id="L619">                lsSQL = &quot;&quot;;</span>
+
+<span class="nc" id="L621">                if ((InvTransCons.BRANCH_TRANSFER_ACCEPTANCE + &quot;»&quot;</span>
+                        + InvTransCons.PURCHASE_RECEIVING+ &quot;»&quot;
+<span class="nc bnc" id="L623" title="All 2 branches missed.">                        + InvTransCons.BRANCH_TRANSFER).toUpperCase().contains(psSourceCD.toUpperCase())) {</span>
+<span class="nc" id="L624">                    List&lt;String&gt; setClauses = new ArrayList&lt;&gt;();</span>
+
+<span class="nc bnc" id="L626" title="All 2 branches missed.">                    if (loRS.getDate(&quot;dAcquired&quot;) == null) {</span>
+<span class="nc" id="L627">                        setClauses.add(&quot;dAcquired = &quot; + SQLUtil.toSQL(pdTranDate));</span>
+                    }
+<span class="nc bnc" id="L629" title="All 2 branches missed.">                    if (loRS.getDate(&quot;dBegInvxx&quot;) == null) {</span>
+<span class="nc" id="L630">                        setClauses.add(&quot;dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate));</span>
+                    }
+
+<span class="nc bnc" id="L633" title="All 2 branches missed.">                    if (!setClauses.isEmpty()) {</span>
+<span class="nc" id="L634">                        lsSQL = &quot;UPDATE Inv_Master SET &quot;</span>
+<span class="nc" id="L635">                                + String.join(&quot;, &quot;, setClauses)</span>
+<span class="nc" id="L636">                                + &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD)</span>
+<span class="nc" id="L637">                                + &quot;   AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx)</span>
+<span class="nc" id="L638">                                + &quot;   AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx)</span>
+<span class="nc" id="L639">                                + &quot;   AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx);</span>
+
+<span class="nc" id="L641">                        poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, loDetail.psIndstCdx); </span>
+                    }
+                }
+
+<span class="nc" id="L645">                lnLedgerNo = loRS.getInt(&quot;nLedgerNo&quot;) + 1;</span>
+            }
+
+                
+            //initialize variable to use in determining the type of changes in the stock
+<span class="nc" id="L650">            double lnQtyInxxx = 0;</span>
+<span class="nc" id="L651">            double lnQtyOutxx = 0;</span>
+<span class="nc" id="L652">            double lnQtyIssue = 0;</span>
+<span class="nc" id="L653">            double lnQtyOrder = 0;        </span>
+
+<span class="nc bnc" id="L655" title="All 2 branches missed.">            if(pbIsReverse){</span>
+                //identify the type of changes in the stock(quantity/order)
+<span class="nc bnc" id="L657" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                    //lnQtyInxxx += loDetail.pnQuantity;
+<span class="nc" id="L659">                    lnQtyOutxx += loDetail.pnQuantity;</span>
+                } 
+<span class="nc bnc" id="L661" title="All 2 branches missed.">                if(InvTransCons.getCreditTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                    //lnQtyOutxx += loDetail.pnQuantity;
+<span class="nc" id="L663">                    lnQtyInxxx += loDetail.pnQuantity;</span>
+                }
+
+<span class="nc bnc" id="L666" title="All 2 branches missed.">                if(InvTransCons.getIssOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                    //lnQtyIssue += loDetail.pnOrderQty;
+<span class="nc" id="L668">                    lnQtyIssue -= loDetail.pnOrderQty;</span>
+                }
+
+<span class="nc bnc" id="L671" title="All 2 branches missed.">                if(InvTransCons.getIssOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                    //lnQtyIssue -= loDetail.pnOrderQty;
+<span class="nc" id="L673">                    lnQtyIssue += loDetail.pnOrderQty;</span>
+                }
+
+<span class="nc bnc" id="L676" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                    //lnQtyOrder += loDetail.pnOrderQty;
+<span class="nc" id="L678">                    lnQtyOrder -= loDetail.pnOrderQty;</span>
+                }
+
+<span class="nc bnc" id="L681" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+                    //lnQtyOrder -= loDetail.pnOrderQty;
+<span class="nc" id="L683">                    lnQtyOrder += loDetail.pnOrderQty;</span>
+                }
+            }
+            else{
+                //identify the type of changes in the stock(quantity/order)
+<span class="nc bnc" id="L688" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L689">                    lnQtyInxxx += loDetail.pnQuantity;</span>
+                } 
+
+<span class="nc bnc" id="L692" title="All 2 branches missed.">                if(InvTransCons.getCreditTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L693">                    lnQtyOutxx += loDetail.pnQuantity;</span>
+                }
+
+<span class="nc bnc" id="L696" title="All 2 branches missed.">                if(InvTransCons.getIssOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L697">                    lnQtyIssue += loDetail.pnOrderQty;</span>
+                }
+
+<span class="nc bnc" id="L700" title="All 2 branches missed.">                if(InvTransCons.getIssOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L701">                    lnQtyIssue -= loDetail.pnOrderQty;</span>
+                }
+
+<span class="nc bnc" id="L704" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L705">                    lnQtyOrder += loDetail.pnOrderQty;</span>
+                }
+
+<span class="nc bnc" id="L708" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L709">                    lnQtyOrder -= loDetail.pnOrderQty;</span>
+                }
+            }
+
+            //Update Inv_Master
+<span class="nc" id="L714">            lsSQL = &quot;UPDATE Inv_Master SET&quot; + </span>
+<span class="nc" id="L715">                        &quot;  nQtyOnHnd = nQtyOnHnd + &quot; + SQLUtil.toSQL(lnQtyInxxx - lnQtyOutxx) +</span>
+<span class="nc" id="L716">                        &quot;, nBackOrdr = nBackOrdr + &quot; + SQLUtil.toSQL(lnQtyOrder) + </span>
+<span class="nc bnc" id="L717" title="All 2 branches missed.">                        &quot;, nResvOrdr = nResvOrdr + &quot; + SQLUtil.toSQL(lnQtyIssue) + </span>
+<span class="nc bnc" id="L718" title="All 2 branches missed.">                        (lnLedgerNo == 1 &amp;&amp; InvTransCons.PURCHASE_RECEIVING.toUpperCase().contains(psSourceCD.toUpperCase()) ? </span>
+<span class="nc" id="L719">                            &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L720">                            &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L721">                            &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) : &quot;&quot;) +</span>
+<span class="nc" id="L722">                        &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L723">                        &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
+<span class="nc" id="L724">                        &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate()) +</span>
+<span class="nc" id="L725">                    &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L726">                        &quot; AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) +</span>
+<span class="nc" id="L727">                        &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +</span>
+<span class="nc" id="L728">                        &quot; AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx); </span>
+
+<span class="nc" id="L730">            poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+
+<span class="nc" id="L732">            lsSQL = &quot;INSERT INTO Inv_Ledger&quot; +</span>
+<span class="nc" id="L733">                   &quot; SET sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L734">                      &quot;, sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) + </span>
+<span class="nc" id="L735">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loDetail.psWHouseID) +  </span>
+<span class="nc" id="L736">                      &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +  </span>
+<span class="nc" id="L737">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L738">                      &quot;, dTransact = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L739">                      &quot;, sSourceCD = &quot; + SQLUtil.toSQL(psSourceCD) +</span>
+<span class="nc" id="L740">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
+<span class="nc" id="L741">                      &quot;, nQtyInxxx = &quot; + SQLUtil.toSQL(lnQtyInxxx) +</span>
+<span class="nc" id="L742">                      &quot;, nQtyOutxx = &quot; + SQLUtil.toSQL(lnQtyOutxx) +</span>
+<span class="nc" id="L743">                      &quot;, nQtyOrder = &quot; + SQLUtil.toSQL(lnQtyOrder) +</span>
+<span class="nc" id="L744">                      &quot;, nQtyIssue = &quot; + SQLUtil.toSQL(lnQtyIssue) +</span>
+<span class="nc" id="L745">                      &quot;, nPurPrice = &quot; + SQLUtil.toSQL(loDetail.pnPurPrice) +</span>
+<span class="nc" id="L746">                      &quot;, nUnitPrce = &quot; + SQLUtil.toSQL(loDetail.pnUnitPrce) +</span>
+<span class="nc bnc" id="L747" title="All 2 branches missed.">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +</span>
+<span class="nc" id="L748">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
+<span class="nc" id="L749">                      &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
+<span class="nc" id="L750">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
+<span class="nc" id="L751">            poDriver.executeQuery(lsSQL, &quot;Inv_Ledger&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L752">        }</span>
+        
+<span class="nc bnc" id="L754" title="All 2 branches missed.">        for (SerialEntry loSerial : paSerialEntry) {</span>
+<span class="nc" id="L755">            String lsSQL = &quot;SELECT *&quot; +</span>
+                          &quot; FROM Inv_Serial&quot; +
+<span class="nc" id="L757">                          &quot; WHERE sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
+<span class="nc" id="L758">                            &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx);</span>
+<span class="nc" id="L759">            ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
+
+<span class="nc bnc" id="L761" title="All 2 branches missed.">            if(!loRS.next()){</span>
+                //throw new GuanzonException(GuanzonException.GE_NOTFOUND_EXCEPTION, &quot;Inventory serial does not exist!&quot;);
+<span class="nc" id="L763">                throw new GuanzonException(GuanzonException.GE_HOSTNAME_EXCEPTION);</span>
+            }
+
+<span class="nc" id="L766">            int lnLedgerNo = loRS.getInt(&quot;nLedgerNo&quot;) + 1;</span>
+            
+<span class="nc" id="L768">            lsSQL = &quot;UPDATE Inv_Serial&quot; +</span>
+<span class="nc" id="L769">                   &quot; SET sBranchCD = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L770">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loSerial.psWHouseID) +</span>
+<span class="nc" id="L771">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L772">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
+<span class="nc" id="L773">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
+<span class="nc" id="L774">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate()) +</span>
+<span class="nc" id="L775">                   &quot; WHERE sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
+<span class="nc" id="L776">                     &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx);</span>
+<span class="nc" id="L777">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+            
+<span class="nc" id="L779">            lsSQL = &quot;INSERT INTO Inv_Serial_Ledger&quot; +</span>
+<span class="nc" id="L780">                   &quot; SET sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
+<span class="nc" id="L781">                      &quot;, sBranchCD = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L782">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loSerial.psWHouseID) +</span>
+<span class="nc" id="L783">                      &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx) +</span>
+<span class="nc" id="L784">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L785">                      &quot;, dTransact = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L786">                      &quot;, sSourceCd = &quot; + SQLUtil.toSQL(psSourceCD) +</span>
+<span class="nc" id="L787">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
+<span class="nc" id="L788">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
+<span class="nc" id="L789">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loSerial.pcConditnx) +</span>
+<span class="nc bnc" id="L790" title="All 2 branches missed.">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
+<span class="nc" id="L791">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
+<span class="nc" id="L792">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
+<span class="nc" id="L793">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L794">        }</span>
+<span class="nc" id="L795">    }</span>
+    
+    private class DetailEntry{
+        public String psIndstCdx;
+        public String psStockIDx;
+        public String psWHouseID;
+        public double pnQuantity;
+        public double pnOrderQty;
+        public Date pdExpiryxx;
+        public String pcConditnx;
+        public double pnPurPrice;
+        public double pnUnitPrce;
+        
+<span class="nc" id="L808">        public DetailEntry(String fsIndstCdx, String fsStockIDx, String fsWHouseID, double fnQuantity, double fnOrderQty, Date fdExpiryxx, String fcConditnx, double fnPurPrice, double fnUnitPrce){</span>
+<span class="nc" id="L809">            this.psIndstCdx = fsIndstCdx;</span>
+<span class="nc" id="L810">            this.psStockIDx = fsStockIDx;</span>
+<span class="nc" id="L811">            this.psWHouseID = fsWHouseID;</span>
+<span class="nc" id="L812">            this.pnQuantity = fnQuantity;</span>
+<span class="nc" id="L813">            this.pnOrderQty = fnOrderQty;</span>
+<span class="nc" id="L814">            this.pdExpiryxx = fdExpiryxx;</span>
+<span class="nc" id="L815">            this.pcConditnx = fcConditnx;</span>
+<span class="nc" id="L816">            this.pnPurPrice = fnPurPrice;</span>
+<span class="nc" id="L817">            this.pnUnitPrce = fnUnitPrce;</span>
+<span class="nc" id="L818">        }</span>
+    }
+    
+    private class SerialEntry{
+        public String psIndstCdx;
+        public String psStockIDx;
+        public String psWHouseID;
+        public String psSerialID;
+        public boolean pbWithOrdr;
+        public String pcConditnx;
+        public String pcLocation;
+        public String pcSoldStat;
+        public double pnPurPrice;
+        public double pnUnitPrce;
+
+<span class="nc" id="L833">        public SerialEntry(String fsIndstCdx, String fsStockIDx, String fsWHouseID, String fsSerialID, boolean fbWithOrdr, String fcConditnx, String fcSoldStat, String fcLocation, double fnPurPrice, double fnUnitPrce){</span>
+<span class="nc" id="L834">            this.psIndstCdx = fsIndstCdx;</span>
+<span class="nc" id="L835">            this.psStockIDx = fsStockIDx;</span>
+<span class="nc" id="L836">            this.psWHouseID = fsWHouseID;</span>
+<span class="nc" id="L837">            this.psSerialID = fsSerialID;</span>
+<span class="nc" id="L838">            this.pbWithOrdr = fbWithOrdr;</span>
+<span class="nc" id="L839">            this.pcConditnx = fcConditnx;</span>
+<span class="nc" id="L840">            this.pcLocation = fcLocation;</span>
+<span class="nc" id="L841">            this.pcSoldStat = fcSoldStat;</span>
+<span class="nc" id="L842">            this.pnPurPrice = fnPurPrice;</span>
+<span class="nc" id="L843">            this.pnUnitPrce = fnUnitPrce;</span>
+<span class="nc" id="L844">        }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InvMaster.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx</a> &gt; <span class="el_source">InvMaster.java</span></div><h1>InvMaster.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.cas.invx.model.Model_Inv_Ledger;
+import ph.com.guanzongroup.cas.invx.model.Model_Inv_Master;
+import ph.com.guanzongroup.cas.invx.model.Model_Inv_Serial;
+import ph.com.guanzongroup.cas.invx.model.Model_Inventory_Supplier;
+import ph.com.guanzongroup.cas.invx.services.InvModels;
+import ph.com.guanzongroup.cas.param.model.Model_Bin;
+import ph.com.guanzongroup.cas.param.model.Model_Inv_Location;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import org.json.simple.JSONObject;
+
+<span class="fc" id="L27">public class InvMaster extends Parameter {</span>
+
+    //object model
+    Model_Inv_Master poModel;
+    private List&lt;Model&gt; paRecordSerial;
+    private List&lt;Model&gt; paRecordLedger;
+    private List&lt;Model&gt; paRecordSupplier;
+
+<span class="fc" id="L35">    private String psIndustryCode = &quot;&quot;;</span>
+<span class="fc" id="L36">    private String psCategoryCode = &quot;&quot;;</span>
+<span class="fc" id="L37">    private String psApprovalUser = &quot;&quot;;</span>
+
+    public void setIndustryID(String industryId) {
+<span class="nc" id="L40">        psIndustryCode = industryId;</span>
+<span class="nc" id="L41">    }</span>
+
+    String psBranchCd;
+
+    public void setBranchCode(String branchCode) {
+<span class="nc" id="L46">        psBranchCd = branchCode;</span>
+<span class="nc" id="L47">    }</span>
+
+    public void setCategory(String categoryid) {
+<span class="nc" id="L50">        psCategoryCode = categoryid;</span>
+<span class="nc" id="L51">    }</span>
+
+    @Override
+    public void initialize() throws SQLException, GuanzonException {
+
+<span class="nc" id="L56">        poModel = new InvModels(poGRider).InventoryMaster();</span>
+<span class="nc" id="L57">        paRecordSerial = new ArrayList&lt;Model&gt;();</span>
+<span class="nc" id="L58">        paRecordLedger = new ArrayList&lt;Model&gt;();</span>
+<span class="nc" id="L59">        paRecordSupplier = new ArrayList&lt;Model&gt;();</span>
+<span class="nc" id="L60">        super.initialize();</span>
+<span class="nc" id="L61">    }</span>
+
+    public JSONObject SaveRecord() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L64">        JSONObject loJSON = new JSONObject();</span>
+<span class="nc" id="L65">        loJSON = saveRecord();</span>
+<span class="nc" id="L66">        openRecord(getModel().getStockId(), poGRider.getIndustry(), poGRider.getBranchCode());</span>
+<span class="nc" id="L67">        return loJSON;</span>
+    }
+
+    @Override
+    public JSONObject isEntryOkay() throws SQLException {
+<span class="nc" id="L72">        poJSON = new JSONObject();</span>
+
+//        new item - sysadmin lang po ito
+//          add item to branch - all system user level
+//          update item branch inventory -&gt; allowed lang na iupdate is location
+//        if (poGRider.getUserLevel() &lt; UserRight.SYSADMIN) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;User is not allowed to save record.&quot;);
+//            return poJSON;
+//        } else {
+<span class="nc" id="L82">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L84" title="All 2 branches missed.">        if (poModel.getStockId().isEmpty()) {</span>
+<span class="nc" id="L85">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L86">            poJSON.put(&quot;message&quot;, &quot;Item must not be empty.&quot;);</span>
+<span class="nc" id="L87">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L90" title="All 2 branches missed.">        if (poModel.getBranchCode().isEmpty()) {</span>
+<span class="nc" id="L91">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L92">            poJSON.put(&quot;message&quot;, &quot;Branch location must have value.&quot;);</span>
+<span class="nc" id="L93">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L96" title="All 4 branches missed.">        if (poModel.getLocationId() == null || poModel.getLocationId().isEmpty()) {</span>
+<span class="nc" id="L97">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L98">            poJSON.put(&quot;message&quot;, &quot;Location must have value.&quot;);</span>
+<span class="nc" id="L99">            return poJSON;</span>
+        }
+
+//            if (poModel.getDateAcquired() == null) {
+//                poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                poJSON.put(&quot;message&quot;, &quot;Date acquired must have value.&quot;);
+//                return poJSON;
+//            }
+<span class="nc" id="L107">        poModel.setModifyingId(poGRider.Encrypt(poGRider.getUserID()));</span>
+<span class="nc" id="L108">        poModel.setModifiedDate(poGRider.getServerDate());</span>
+//        }
+
+<span class="nc" id="L111">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L112">        return poJSON;</span>
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public List&lt;Model_Inventory_Supplier&gt; getSupplierList() {
+<span class="nc" id="L117">        return (List&lt;Model_Inventory_Supplier&gt;) (List&lt;?&gt;) paRecordSupplier;</span>
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public List&lt;Model_Inv_Ledger&gt; getLedgerList() {
+<span class="nc" id="L122">        return (List&lt;Model_Inv_Ledger&gt;) (List&lt;?&gt;) paRecordLedger;</span>
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public List&lt;Model_Inv_Serial&gt; getSerialList() {
+<span class="nc" id="L127">        return (List&lt;Model_Inv_Serial&gt;) (List&lt;?&gt;) paRecordSerial;</span>
+    }
+
+    @Override
+    public Model_Inv_Master getModel() {
+<span class="nc" id="L132">        return poModel;</span>
+    }
+
+    @Override
+    public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L137">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L139" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L141">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L145" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L147">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L151" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Barcode»Description»Brand»Model»UOM»QOH&quot;,
+                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm»xQtyOnHnd&quot;,
+                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L159" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L160">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L162">            poJSON = new JSONObject();</span>
+<span class="nc" id="L163">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L164">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L165">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject searchRecord(String value, boolean byCode, String supplierId) throws SQLException, GuanzonException {
+<span class="nc" id="L170">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L172" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L173" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L174">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L178" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L180">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L184" title="All 2 branches missed.">        if (supplierId != null) {</span>
+<span class="nc" id="L185">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;h.sSupplier = &quot; + SQLUtil.toSQL(supplierId));</span>
+        }
+
+<span class="nc bnc" id="L188" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Barcode»Description»Brand»Model»UOM»QOH&quot;,
+                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm»xQtyOnHnd&quot;,
+                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L196" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L197">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L199">            poJSON = new JSONObject();</span>
+<span class="nc" id="L200">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L201">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L202">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject searchRecord(String value, boolean byCode, String supplierId, String industryCode) throws SQLException, GuanzonException {
+<span class="nc" id="L207">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L209" title="All 2 branches missed.">        if (supplierId != null) {</span>
+<span class="nc" id="L210">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;h.sSupplier = &quot; + SQLUtil.toSQL(supplierId));</span>
+        }
+
+<span class="nc bnc" id="L213" title="All 2 branches missed.">        if (industryCode != null) {</span>
+<span class="nc" id="L214">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(industryCode));</span>
+        }
+
+<span class="nc bnc" id="L217" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L218" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L219">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L223" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L224" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L225">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L229" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Barcode»Description»Brand»Model»UOM»QOH&quot;,
+                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm»xQtyOnHnd&quot;,
+                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L237" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L238">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L240">            poJSON = new JSONObject();</span>
+<span class="nc" id="L241">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L242">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L243">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject searchRecord(String value, boolean byCode, String supplierId, String industryCode, String brandId) throws SQLException, GuanzonException {
+<span class="nc" id="L248">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L250" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L252">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L256" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L258">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L262" title="All 2 branches missed.">        if (supplierId != null) {</span>
+<span class="nc" id="L263">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;h.sSupplier = &quot; + SQLUtil.toSQL(supplierId));</span>
+        }
+
+<span class="nc bnc" id="L266" title="All 2 branches missed.">        if (industryCode != null) {</span>
+<span class="nc" id="L267">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(industryCode));</span>
+        }
+
+<span class="nc bnc" id="L270" title="All 2 branches missed.">        if (brandId != null) {</span>
+<span class="nc" id="L271">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBrandIDx = &quot; + SQLUtil.toSQL(brandId));</span>
+        }
+
+<span class="nc bnc" id="L274" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Barcode»Description»Brand»Model»UOM»QOH&quot;,
+                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm»xQtyOnHnd&quot;,
+                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L282" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L283">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L285">            poJSON = new JSONObject();</span>
+<span class="nc" id="L286">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L287">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L288">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject searchRecord(String value, boolean byCode, String industryCode, String brandId, boolean bySupplier) throws SQLException, GuanzonException {
+<span class="nc" id="L293">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L295" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L296" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L297">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L301" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L302" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L303">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L307" title="All 2 branches missed.">        if (industryCode != null) {</span>
+<span class="nc" id="L308">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(industryCode));</span>
+        }
+
+<span class="nc bnc" id="L311" title="All 2 branches missed.">        if (brandId != null) {</span>
+<span class="nc" id="L312">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBrandIDx = &quot; + SQLUtil.toSQL(brandId));</span>
+        }
+<span class="nc bnc" id="L314" title="All 2 branches missed.">        if (!bySupplier) {</span>
+<span class="nc" id="L315">            lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx&quot;;</span>
+        }
+<span class="nc bnc" id="L317" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Barcode»Description»Brand»Model»UOM»QOH&quot;,
+                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm»xQtyOnHnd&quot;,
+                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L325" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L326">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L328">            poJSON = new JSONObject();</span>
+<span class="nc" id="L329">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L330">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L331">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject searchRecordOfVariants(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L336">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L338" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L340">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L344" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L345" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L346">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L350" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Brand»Model»Variant»Code»Color»QOH&quot;,
+                &quot;xBrandNme»xModelNme»xVrntName»xModelCde»xColorNme»xQtyOnHnd&quot;,
+                &quot;IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, '')))»IFNULL(c.sModelCde, '') xModelCde»IFNULL(d.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L358" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L359">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L361">            poJSON = new JSONObject();</span>
+<span class="nc" id="L362">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L363">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L364">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject searchRecordOfVariants(String value, boolean byCode, String supplierId) throws SQLException, GuanzonException {
+<span class="nc" id="L369">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L371" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L372" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L373">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L377" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L378" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L379">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L383" title="All 2 branches missed.">        if (supplierId != null) {</span>
+<span class="nc" id="L384">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;h.sSupplier = &quot; + SQLUtil.toSQL(supplierId));</span>
+        }
+
+<span class="nc bnc" id="L387" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Brand»Model»Variant»Code»Color»QOH&quot;,
+                &quot;xBrandNme»xModelNme»xVrntName»xModelCde»xColorNme»xQtyOnHnd&quot;,
+                &quot;IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, '')))»IFNULL(c.sModelCde, '') xModelCde»IFNULL(d.sDescript, '')»b.nQtyOnHnd&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L395" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L396">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;), poGRider.getIndustry(), (String) poJSON.get(&quot;xBranchCd&quot;));</span>
+        } else {
+<span class="nc" id="L398">            poJSON = new JSONObject();</span>
+<span class="nc" id="L399">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L400">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L401">            return poJSON;</span>
+        }
+    }
+
+    @Override
+    public String getSQ_Browse() {
+<span class="nc" id="L407">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L409" title="All 2 branches missed.">        if (psRecdStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L410" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psRecdStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L411">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L414">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L416">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
+        }
+
+<span class="nc" id="L419">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sStockIDx&quot;
+                + &quot;, a.sBarCodex&quot;
+                + &quot;, a.sDescript&quot;
+                + &quot;, a.sBriefDsc&quot;
+                + &quot;, a.sAltBarCd&quot;
+                + &quot;, a.sCategCd1&quot;
+                + &quot;, a.sCategCd2&quot;
+                + &quot;, a.sCategCd3&quot;
+                + &quot;, a.sCategCd4&quot;
+                + &quot;, a.sBrandIDx&quot;
+                + &quot;, a.sModelIDx&quot;
+                + &quot;, a.sColorIDx&quot;
+                + &quot;, a.sVrntIDxx&quot;
+                + &quot;, a.sMeasurID&quot;
+                + &quot;, a.sInvTypCd&quot;
+                + &quot;, a.sIndstCdx&quot;
+                + &quot;, a.nUnitPrce&quot;
+                + &quot;, a.nSelPrice&quot;
+                + &quot;, a.nDiscLev1&quot;
+                + &quot;, a.nDiscLev2&quot;
+                + &quot;, a.nDiscLev3&quot;
+                + &quot;, a.nDealrDsc&quot;
+                + &quot;, a.nMinLevel&quot;
+                + &quot;, a.nMaxLevel&quot;
+                + &quot;, a.cComboInv&quot;
+                + &quot;, a.cWthPromo&quot;
+                + &quot;, a.cSerialze&quot;
+                + &quot;, a.cUnitType&quot;
+                + &quot;, a.cInvStatx&quot;
+                + &quot;, a.nShlfLife&quot;
+                + &quot;, a.sSupersed&quot;
+                + &quot;, a.cRecdStat&quot;
+                + &quot;, a.sModified&quot;
+                + &quot;, a.dModified&quot;
+                + &quot;, IFNULL(b.sDescript, '') xBrandNme&quot;
+                + &quot;, IFNULL(c.sDescript, '') xModelNme&quot;
+                + &quot;, IFNULL(d.sDescript, '') xColorNme&quot;
+                + &quot;, IFNULL(e.sDescript, '') xMeasurNm&quot;
+                + &quot;, TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, ''))) xVrntName&quot;
+                + &quot;, IFNULL(c.sModelCde, '') xModelCde&quot;
+                + &quot;, g.nQtyOnHnd xQtyOnHnd&quot;
+                + &quot;, g.sBranchCd xBranchCd&quot;
+                + &quot; FROM Inventory a&quot;
+                + &quot; LEFT JOIN Brand b ON a.sBrandIDx = b.sBrandIDx AND a.sIndstCdx = b.sIndstCdx&quot;
+                + &quot; LEFT JOIN Model c ON a.sModelIDx = c.sModelIDx AND a.sIndstCdx = c.sIndstCdx&quot;
+                + &quot; LEFT JOIN Color d ON a.sColorIDx = d.sColorIDx&quot;
+                + &quot; LEFT JOIN Measure e ON a.sMeasurID = e.sMeasurID&quot;
+                + &quot; LEFT JOIN Model_Variant f ON a.sVrntIDxx = f.sVrntIDxx&quot;
+                + &quot; LEFT JOIN Inv_Supplier h ON a.sStockIDx = h.sStockIDx AND a.sIndstCdx = h.sIndstCdx&quot;
+                + &quot;, Inv_Master g&quot;
+                + &quot; WHERE a.sStockIDx = g.sStockIDx&quot;
+                + &quot; AND a.sIndstCdx = g.sIndstCdx&quot;;
+
+<span class="nc bnc" id="L473" title="All 2 branches missed.">        if (psBranchCd != null) {</span>
+<span class="nc bnc" id="L474" title="All 2 branches missed.">            if (!psBranchCd.isEmpty()) {</span>
+<span class="nc" id="L475">                lsSQL = lsSQL + &quot; AND g.sBranchCd = &quot; + SQLUtil.toSQL(psBranchCd);</span>
+            }
+        }
+<span class="nc" id="L478">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+    }
+
+    public JSONObject searchLocation(String value, boolean byExact, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L482">        Model_Inv_Location loBrowse = new ParamModels(poGRider).InventoryLocation();</span>
+<span class="nc" id="L483">        loBrowse.initialize();</span>
+<span class="nc" id="L484">        String lsSQL = &quot;SELECT * FROM &quot; + loBrowse.getTable() + &quot; a&quot;</span>
+                + &quot; LEFT JOIN Warehouse b ON a.sWHouseID = b.sWHouseID&quot;
+                + &quot; LEFT JOIN Section c ON a.sSectnIDx = c.sSectnIDx&quot;
+<span class="nc" id="L487">                + &quot; WHERE a.cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE)</span>
+<span class="nc" id="L488">                + &quot; AND b.cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE)</span>
+<span class="nc" id="L489">                + &quot; AND c.cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE);</span>
+
+<span class="nc" id="L491">        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L492" title="All 6 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ID»Location»Warehouse»Section&quot;,
+                &quot;a.sLocatnID»a.sDescript»b.sWHouseNm»c.sSectnNme&quot;,
+                &quot;a.sLocatnID»a.sDescript»b.sWHouseNm»c.sSectnNme&quot;,
+                byExact ? (byCode ? 0 : 1) : (byCode ? 2 : 3));
+
+<span class="nc bnc" id="L500" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L501">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sLocatnID&quot;));</span>
+
+<span class="nc bnc" id="L503" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+
+<span class="nc" id="L505">                this.poJSON = new JSONObject();</span>
+<span class="nc" id="L506">                this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L507">                getModel().setLocationId(loBrowse.getLocationId());</span>
+<span class="nc" id="L508">                getModel().setWarehouseId(loBrowse.getWarehouseId());</span>
+<span class="nc" id="L509">                return poJSON;</span>
+            }
+
+        }
+<span class="nc" id="L513">        this.poJSON = new JSONObject();</span>
+<span class="nc" id="L514">        this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L515">        this.poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L516">        return this.poJSON;</span>
+
+    }
+
+    public JSONObject searchBinLevel(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L521">        Model_Bin loBrowse = new ParamModels(poGRider).Bin();</span>
+<span class="nc" id="L522">        loBrowse.initialize();</span>
+<span class="nc" id="L523">        String lsSQL = &quot;SELECT * FROM &quot; + loBrowse.getTable() + &quot; WHERE cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE);</span>
+
+<span class="nc" id="L525">        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L526" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ID»Name&quot;,
+                &quot;sBinIDxxx»sBinNamex&quot;,
+                &quot;sBinIDxxx»sBinNamex&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L534" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L535">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sBinIDxxx&quot;));</span>
+
+<span class="nc bnc" id="L537" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+
+<span class="nc" id="L539">                this.poJSON = new JSONObject();</span>
+<span class="nc" id="L540">                this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L541">                getModel().setBinId(loBrowse.getBinId());</span>
+<span class="nc" id="L542">                return poJSON;</span>
+            }
+
+        }
+<span class="nc" id="L546">        this.poJSON = new JSONObject();</span>
+<span class="nc" id="L547">        this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L548">        this.poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L549">        return this.poJSON;</span>
+
+    }
+
+    public JSONObject searchRecordInventoryMaster(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L554">        String lsSQL = getSQ_BrowseInventory();</span>
+
+<span class="nc bnc" id="L556" title="All 2 branches missed.">        if (psIndustryCode != null) {</span>
+<span class="nc bnc" id="L557" title="All 2 branches missed.">            if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L558">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+            }
+        }
+
+<span class="nc bnc" id="L562" title="All 2 branches missed.">        if (psCategoryCode != null) {</span>
+<span class="nc bnc" id="L563" title="All 2 branches missed.">            if (!psCategoryCode.isEmpty()) {</span>
+<span class="nc" id="L564">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(psCategoryCode));</span>
+            }
+        }
+
+<span class="nc" id="L568">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
+
+<span class="nc" id="L570">        JSONObject loJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L572" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Barcode»Description»Brand»Model»UOM&quot;,
+                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
+                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L580" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L581">            String stockID = (String) poJSON.get(&quot;sStockIDx&quot;);</span>
+
+<span class="nc" id="L583">            loJSON = poModel.openRecord(</span>
+                    stockID,
+<span class="nc" id="L585">                    poGRider.getIndustry(),</span>
+<span class="nc" id="L586">                    poGRider.getBranchCode()</span>
+            );
+
+<span class="nc bnc" id="L589" title="All 2 branches missed.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L590">                loJSON = newRecord();</span>
+
+<span class="nc" id="L592">                getModel().setStockId(stockID);</span>
+<span class="nc" id="L593">                getModel().setBranchCode(poGRider.getBranchCode());</span>
+<span class="nc" id="L594">                getModel().setIndustryCode(psIndustryCode);</span>
+
+<span class="nc" id="L596">                return loJSON;</span>
+            }
+
+<span class="nc" id="L599">            return loJSON;</span>
+
+        } else {
+//            // No barcode found
+//            loJSON = newRecord();
+//
+//            getModel().setBranchCode(poGRider.getBranchCode());
+//            getModel().setIndustryCode(psIndustryCode);
+<span class="nc" id="L607">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L608">            poJSON.put(&quot;message&quot;, &quot;No Inventory loaded.&quot;);</span>
+
+<span class="nc" id="L610">            return loJSON;</span>
+        }
+    }
+
+    public String getSQ_BrowseInventory() {
+<span class="nc" id="L615">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L617" title="All 2 branches missed.">        if (psRecdStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L618" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psRecdStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L619">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L622">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L624">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
+        }
+
+<span class="nc" id="L627">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sStockIDx&quot;
+                + &quot;, a.sBarCodex&quot;
+                + &quot;, a.sDescript&quot;
+                + &quot;, a.sBriefDsc&quot;
+                + &quot;, a.sAltBarCd&quot;
+                + &quot;, a.sCategCd1&quot;
+                + &quot;, a.sCategCd2&quot;
+                + &quot;, a.sCategCd3&quot;
+                + &quot;, a.sCategCd4&quot;
+                + &quot;, a.sBrandIDx&quot;
+                + &quot;, a.sModelIDx&quot;
+                + &quot;, a.sColorIDx&quot;
+                + &quot;, a.sVrntIDxx&quot;
+                + &quot;, a.sMeasurID&quot;
+                + &quot;, a.sInvTypCd&quot;
+                + &quot;, a.sIndstCdx&quot;
+                + &quot;, a.nUnitPrce&quot;
+                + &quot;, a.nSelPrice&quot;
+                + &quot;, a.nDiscLev1&quot;
+                + &quot;, a.nDiscLev2&quot;
+                + &quot;, a.nDiscLev3&quot;
+                + &quot;, a.nDealrDsc&quot;
+                + &quot;, a.nMinLevel&quot;
+                + &quot;, a.nMaxLevel&quot;
+                + &quot;, a.cComboInv&quot;
+                + &quot;, a.cWthPromo&quot;
+                + &quot;, a.cSerialze&quot;
+                + &quot;, a.cUnitType&quot;
+                + &quot;, a.cInvStatx&quot;
+                + &quot;, a.nShlfLife&quot;
+                + &quot;, a.sSupersed&quot;
+                + &quot;, a.cRecdStat&quot;
+                + &quot;, a.sModified&quot;
+                + &quot;, a.dModified&quot;
+                + &quot;, IFNULL(b.sDescript, '') xBrandNme&quot;
+                + &quot;, IFNULL(c.sDescript, '') xModelNme&quot;
+                + &quot;, IFNULL(d.sDescript, '') xColorNme&quot;
+                + &quot;, IFNULL(e.sDescript, '') xMeasurNm&quot;
+                + &quot;, TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, ''))) xVrntName&quot;
+                + &quot;, IFNULL(c.sModelCde, '') xModelCde&quot;
+                + &quot; FROM Inventory a&quot;
+                + &quot; LEFT JOIN Brand b ON a.sBrandIDx = b.sBrandIDx&quot;
+                + &quot; LEFT JOIN Model c ON a.sModelIDx = c.sModelIDx&quot;
+                + &quot; LEFT JOIN Color d ON a.sColorIDx = d.sColorIDx&quot;
+                + &quot; LEFT JOIN Measure e ON a.sMeasurID = e.sMeasurID&quot;
+                + &quot; LEFT JOIN Model_Variant f ON a.sVrntIDxx = f.sVrntIDxx&quot;
+                + &quot; LEFT JOIN Inv_Supplier h ON a.sStockIDx = h.sStockIDx&quot;;
+
+<span class="nc" id="L676">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+    }
+
+    public JSONObject loadLedgerList(String dateFrom, String dateThru)
+            throws SQLException, GuanzonException, CloneNotSupportedException {
+
+<span class="nc bnc" id="L682" title="All 4 branches missed.">        if (getModel().getStockId() == null || getModel().getStockId().isEmpty()) {</span>
+<span class="nc" id="L683">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L684">            poJSON.put(&quot;message&quot;, &quot;No Inventory loaded.&quot;);</span>
+        }
+<span class="nc" id="L686">        paRecordLedger.clear();</span>
+<span class="nc" id="L687">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sStockIDx&quot;
+                + &quot;, a.sIndstCdx&quot;
+                + &quot;, a.sBranchCd&quot;
+                + &quot;, a.sWHouseID&quot;
+                + &quot;, a.nLedgerNo&quot;
+                + &quot;, a.dTransact&quot;
+                + &quot;, a.sSourceCd&quot;
+                + &quot;, a.sSourceNo&quot;
+                + &quot;, a.nQtyInxxx&quot;
+                + &quot;, a.nQtyOutxx&quot;
+                + &quot;, a.nQtyOrder&quot;
+                + &quot;, a.nQtyIssue&quot;
+                + &quot;, a.nPurPrice&quot;
+                + &quot;, a.nUnitPrce&quot;
+                + &quot;, a.dExpiryxx&quot;
+                + &quot;, a.cConditnx&quot;
+                + &quot;, a.cReversex&quot;
+                + &quot; FROM Inv_Ledger a &quot;;
+
+<span class="nc bnc" id="L707" title="All 2 branches missed.">        if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L708">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+        }
+
+<span class="nc" id="L711">        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBranchCd = &quot; + SQLUtil.toSQL(poGRider.getBranchCode()));</span>
+<span class="nc bnc" id="L712" title="All 4 branches missed.">        if (!dateFrom.isEmpty() &amp;&amp; !dateThru.isEmpty()) {</span>
+<span class="nc" id="L713">            lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.dTransact BETWEEN &quot; + SQLUtil.toSQL(dateFrom)</span>
+<span class="nc" id="L714">                    + &quot; AND &quot; + SQLUtil.toSQL(dateThru));</span>
+        }
+
+<span class="nc" id="L717">        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sStockIDx = &quot; + SQLUtil.toSQL(getModel().getStockId()));</span>
+<span class="nc" id="L718">        lsSQL = lsSQL + &quot; ORDER BY  CAST(a.nLedgerNo AS UNSIGNED) ASC &quot;;</span>
+<span class="nc" id="L719">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+
+<span class="nc bnc" id="L721" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
+                &lt;= 0) {
+<span class="nc" id="L723">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L724">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
+<span class="nc" id="L725">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L728" title="All 2 branches missed.">        while (loRS.next()) {</span>
+
+<span class="nc" id="L730">            Model_Inv_Ledger loInventoryLedger = new InvModels(poGRider).InventoryLedger();</span>
+
+//            poJSON = loInventoryLedger.openRecord(stockId, poGRider.getBranchCode(), sourcecode, sourceno,reverse);
+<span class="nc bnc" id="L733" title="All 2 branches missed.">            for (int lnCtr = 1; lnCtr &lt;= loRS.getMetaData().getColumnCount(); ++lnCtr) {</span>
+
+<span class="nc" id="L735">                String lsColumnName = loRS.getMetaData().getColumnName(lnCtr);</span>
+<span class="nc" id="L736">                loInventoryLedger.setValue(lsColumnName, loRS.getObject(lsColumnName));</span>
+
+            }
+
+<span class="nc" id="L740">            paRecordLedger.add((Model) loInventoryLedger);</span>
+<span class="nc" id="L741">        }</span>
+
+<span class="nc" id="L743">        poJSON = new JSONObject();</span>
+<span class="nc" id="L744">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L745">        return poJSON;</span>
+    }
+
+    public JSONObject loadSupplierList()
+            throws SQLException, GuanzonException, CloneNotSupportedException {
+
+<span class="nc bnc" id="L751" title="All 4 branches missed.">        if (getModel().getStockId() == null || getModel().getStockId().isEmpty()) {</span>
+<span class="nc" id="L752">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L753">            poJSON.put(&quot;message&quot;, &quot;No Inventory loaded.&quot;);</span>
+        }
+<span class="nc" id="L755">        paRecordSupplier.clear();</span>
+<span class="nc" id="L756">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sStockIDx&quot;
+                + &quot;, a.sIndstCdx&quot;
+                + &quot;, a.sSupplier&quot;
+                + &quot;, a.nUnitPrce&quot;
+                + &quot;, a.nAvePurcx&quot;
+                + &quot;, a.sSourceNo&quot;
+                + &quot;, a.cRecdStat&quot;
+                + &quot; FROM Inv_Supplier a &quot;;
+
+<span class="nc bnc" id="L766" title="All 2 branches missed.">        if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L767">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+        }
+
+<span class="nc" id="L770">        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sStockIDx = &quot; + SQLUtil.toSQL(getModel().getStockId()));</span>
+<span class="nc" id="L771">        lsSQL = lsSQL + &quot; ORDER BY  a.dTimeStmp ASC &quot;;</span>
+<span class="nc" id="L772">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+
+<span class="nc bnc" id="L774" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
+                &lt;= 0) {
+<span class="nc" id="L776">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L777">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
+<span class="nc" id="L778">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L781" title="All 2 branches missed.">        while (loRS.next()) {</span>
+
+<span class="nc" id="L783">            Model_Inventory_Supplier loInventorySupplier = new InvModels(poGRider).InventorySupplier();</span>
+
+//            poJSON = loInventoryLedger.openRecord(stockId, poGRider.getBranchCode(), sourcecode, sourceno,reverse);
+<span class="nc bnc" id="L786" title="All 2 branches missed.">            for (int lnCtr = 1; lnCtr &lt;= loRS.getMetaData().getColumnCount(); ++lnCtr) {</span>
+
+<span class="nc" id="L788">                String lsColumnName = loRS.getMetaData().getColumnName(lnCtr);</span>
+<span class="nc" id="L789">                loInventorySupplier.setValue(lsColumnName, loRS.getObject(lsColumnName));</span>
+
+            }
+
+<span class="nc" id="L793">            paRecordSupplier.add((Model) loInventorySupplier);</span>
+<span class="nc" id="L794">        }</span>
+
+<span class="nc" id="L796">        poJSON = new JSONObject();</span>
+<span class="nc" id="L797">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L798">        return poJSON;</span>
+    }
+
+    public JSONObject loadSerialList(String unitType)
+            throws SQLException, GuanzonException, CloneNotSupportedException {
+
+<span class="nc" id="L804">        paRecordSerial.clear();</span>
+<span class="nc" id="L805">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sSerialID&quot;
+                + &quot;, a.sIndstCdx&quot;
+                + &quot;, a.sBranchCd&quot;
+                + &quot;, a.sWHouseID&quot;
+                + &quot;, a.sClientID&quot;
+                + &quot;, a.sSerial01&quot;
+                + &quot;, a.sSerial02&quot;
+                + &quot;, a.nUnitPrce&quot;
+                + &quot;, a.sStockIDx&quot;
+                + &quot;, a.nLedgerNo&quot;
+                + &quot;, a.cLocation&quot;
+                + &quot;, a.cSoldStat&quot;
+                + &quot;, a.cUnitType&quot;
+                + &quot;, a.sCompnyID&quot;
+                + &quot;, a.sWarranty&quot;
+                + &quot;, a.cConditnx&quot;
+                + &quot;, a.sPayloadx&quot;
+                + &quot; FROM Inv_Serial a&quot;;
+
+<span class="nc bnc" id="L825" title="All 2 branches missed.">        if (!psIndustryCode.isEmpty()) {</span>
+<span class="nc" id="L826">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));</span>
+        }
+
+<span class="nc bnc" id="L829" title="All 2 branches missed.">        if (!unitType.isEmpty()) {</span>
+<span class="nc" id="L830">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.cUnitType = &quot; + SQLUtil.toSQL(unitType));</span>
+        }
+<span class="nc" id="L832">        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBranchCd = &quot; + SQLUtil.toSQL(poGRider.getBranchCode())</span>
+                + &quot; AND cLocation IN ('0','1')&quot;);
+
+<span class="nc" id="L835">        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sStockIDx = &quot; + SQLUtil.toSQL(getModel().getStockId()));</span>
+<span class="nc" id="L836">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+
+<span class="nc bnc" id="L838" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS) &lt;= 0) {</span>
+<span class="nc" id="L839">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L840">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
+<span class="nc" id="L841">            return poJSON;</span>
+        }
+
+<span class="nc" id="L844">        Set&lt;String&gt; processedTrans = new HashSet&lt;&gt;();</span>
+
+<span class="nc bnc" id="L846" title="All 2 branches missed.">        while (loRS.next()) {</span>
+<span class="nc" id="L847">            String serialID = loRS.getString(&quot;sSerialID&quot;);</span>
+
+            // Skip if we already processed this stock number
+<span class="nc bnc" id="L850" title="All 2 branches missed.">            if (processedTrans.contains(serialID)) {</span>
+<span class="nc" id="L851">                continue;</span>
+            }
+
+<span class="nc" id="L854">            Model_Inv_Serial loInventorySerial = new InvModels(poGRider).InventorySerial();</span>
+
+<span class="nc" id="L856">            poJSON = loInventorySerial.openRecord(serialID, poGRider.getBranchCode());</span>
+
+<span class="nc bnc" id="L858" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L859">                paRecordSerial.add((Model) loInventorySerial);</span>
+
+                // Mark this transaction as processed
+<span class="nc" id="L862">                processedTrans.add(serialID);</span>
+            } else {
+<span class="nc" id="L864">                return poJSON;</span>
+            }
+<span class="nc" id="L866">        }</span>
+
+<span class="nc" id="L868">        poJSON = new JSONObject();</span>
+<span class="nc" id="L869">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L870">        return poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

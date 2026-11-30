@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Inv_Serial_Registration.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.model</a> &gt; <span class="el_source">Model_Inv_Serial_Registration.java</span></div><h1>Model_Inv_Serial_Registration.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.invx.services.InvModels;
+import org.json.simple.JSONObject;
+
+<span class="fc" id="L12">public class Model_Inv_Serial_Registration extends Model {</span>
+    //poSerial is intentionally NOT constructed in initialize() - see InvSerial() below, which
+    //builds it lazily on first access so opening this record never touches Inv_Serial.
+    private Model_Inv_Serial poSerial;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L22">            poEntity.last();</span>
+<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+
+            //assign default values
+<span class="nc" id="L28">            poEntity.updateObject(&quot;dRegister&quot;, &quot;1900-01-01&quot;);</span>
+<span class="nc" id="L29">            poEntity.updateObject(&quot;cScannedx&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L30">            poEntity.updateObject(&quot;nYearModl&quot;, &quot;1900&quot;);</span>
+            //end - assign default values
+
+<span class="nc" id="L33">             poEntity.insertRow();</span>
+<span class="nc" id="L34">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L36">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L38">            ID = &quot;sSerialID&quot;;</span>
+
+<span class="nc" id="L40">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L41">        } catch (SQLException e) {</span>
+<span class="nc" id="L42">            Models.initFailed(logwrapr, getClass(), e);</span>
+<span class="nc" id="L43">        }</span>
+<span class="nc" id="L44">    }</span>
+
+    public JSONObject setSerialId(String serialId) {
+<span class="nc" id="L47">        return setValue(&quot;sSerialID&quot;, serialId);</span>
+    }
+
+    public String getSerialId() {
+<span class="nc" id="L51">        return (String) getValue(&quot;sSerialID&quot;);</span>
+    }
+    
+    public JSONObject setIndustryCode(String industryCode) {
+<span class="nc" id="L55">        return setValue(&quot;sIndstCdx&quot;, industryCode);</span>
+    }
+
+    public String getIndustryCode() {
+<span class="nc" id="L59">        return (String) getValue(&quot;sIndstCdx&quot;);</span>
+    }
+    
+    public JSONObject setFileNumber(String fileNumber) {
+<span class="nc" id="L63">        return setValue(&quot;sFileNoxx&quot;, fileNumber);</span>
+    }
+
+    public String getFileNumber() {
+<span class="nc" id="L67">        return (String) getValue(&quot;sFileNoxx&quot;);</span>
+    }
+    
+    public JSONObject setRegistrationORNo(String registrationORNo) {
+<span class="nc" id="L71">        return setValue(&quot;sRegORNox&quot;, registrationORNo);</span>
+    }
+
+    public String getRegistrationORNo() {
+<span class="nc" id="L75">        return (String) getValue(&quot;sRegORNox&quot;);</span>
+    }
+
+    public JSONObject setCRENumber(String creNumber) {
+<span class="nc" id="L79">        return setValue(&quot;sCRENoxxx&quot;, creNumber);</span>
+    }
+
+    public String getCRENumber() {
+<span class="nc" id="L83">        return (String) getValue(&quot;sCRENoxxx&quot;);</span>
+    }
+
+    public JSONObject setCRNumber(String crNumber) {
+<span class="nc" id="L87">        return setValue(&quot;sCRNoxxxx&quot;, crNumber);</span>
+    }
+
+    public String getCRNumber() {
+<span class="nc" id="L91">        return (String) getValue(&quot;sCRNoxxxx&quot;);</span>
+    }
+    
+    public JSONObject setConductionStickerNo(String conductionSticker){
+<span class="nc" id="L95">        return setValue(&quot;sCStckrNo&quot;, conductionSticker);</span>
+    }
+    
+    public String getConductionStickerNo() {
+<span class="nc" id="L99">        return (String) getValue(&quot;sCStckrNo&quot;);</span>
+    }
+
+    public JSONObject setPlateNoP(String plateNo) {
+<span class="nc" id="L103">        return setValue(&quot;sPlateNoP&quot;, plateNo);</span>
+    }
+
+    public String getPlateNoP() {
+<span class="nc" id="L107">        return (String) getValue(&quot;sPlateNoP&quot;);</span>
+    }
+
+    public JSONObject setPlateNoH(String plateNo) {
+<span class="nc" id="L111">        return setValue(&quot;sPlateNoH&quot;, plateNo);</span>
+    }
+
+    public String getPlateNoH() {
+<span class="nc" id="L115">        return (String) getValue(&quot;sPlateNoH&quot;);</span>
+    }
+
+    public JSONObject setStickerNo(String stickerNo) {
+<span class="nc" id="L119">        return setValue(&quot;sStickrNo&quot;, stickerNo);</span>
+    }
+
+    public String getStickerNo() {
+<span class="nc" id="L123">        return (String) getValue(&quot;sStickrNo&quot;);</span>
+    }
+    
+    public JSONObject setYearModel(String yearModel) {
+<span class="nc" id="L127">        return setValue(&quot;nYearModl&quot;, yearModel);</span>
+    }
+
+    public int getYearModel() {
+<span class="nc" id="L131">        return (int) getValue(&quot;nYearModl&quot;);</span>
+    }
+
+    public JSONObject setRegistrationDate(Date registrationDate) {
+<span class="nc" id="L135">        return setValue(&quot;dRegister&quot;, registrationDate);</span>
+    }
+
+    public Date getRegistrationDate() {
+<span class="nc" id="L139">        return (Date) getValue(&quot;dRegister&quot;);</span>
+    }
+    
+    public JSONObject setCRLocation(String crLocation) {
+<span class="nc" id="L143">        return setValue(&quot;sLocatnCR&quot;, crLocation);</span>
+    }
+
+    public String getCRLocation() {
+<span class="nc" id="L147">        return (String) getValue(&quot;sLocatnCR&quot;);</span>
+    }
+
+    public JSONObject setScanned(boolean isScanned) {
+<span class="nc bnc" id="L151" title="All 2 branches missed.">        return setValue(&quot;cScannedx&quot;, isScanned ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    public boolean getScanned() {
+<span class="nc" id="L155">        return &quot;1&quot;.equals((String) getValue(&quot;cScannedx&quot;)) ;</span>
+    }
+
+    public JSONObject setPNPClearanceNo(String pnpClearanceno) {
+<span class="nc" id="L159">        return setValue(&quot;sPNPClrNo&quot;, pnpClearanceno);</span>
+    }
+
+    public String getPNPClearanceNo() {
+<span class="nc" id="L163">        return (String) getValue(&quot;sPNPClrNo&quot;);</span>
+    }
+    
+    public JSONObject setCSRNumber(String csrNumber) {
+<span class="nc" id="L167">        return setValue(&quot;sCSRValNo&quot;, csrNumber);</span>
+    }
+
+    public String getCSRNumber() {
+<span class="nc" id="L171">        return (String) getValue(&quot;sCSRValNo&quot;);</span>
+    }
+    
+    public JSONObject setRegistrationApplicationNo(String regAppNumber) {
+<span class="nc" id="L175">        return setValue(&quot;sRegAppNo&quot;, regAppNumber);</span>
+    }
+
+    public String getRegistrationApplicationNo() {
+<span class="nc" id="L179">        return (String) getValue(&quot;sRegAppNo&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L184">        return &quot;&quot;;</span>
+    }
+    
+    public Model_Inv_Serial InvSerial() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L188" title="All 2 branches missed.">        if (poSerial == null) {</span>
+<span class="nc" id="L189">            poSerial = new InvModels(poGRider).InventorySerial();</span>
+        }
+
+<span class="nc bnc" id="L192" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sSerialID&quot;))) {</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">            if (poSerial.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">                    &amp;&amp; poSerial.getStockId().equals((String) getValue(&quot;sSerialID&quot;))) {</span>
+<span class="nc" id="L195">                return poSerial;</span>
+            } else {
+<span class="nc" id="L197">                poJSON = poSerial.openRecord((String) getValue(&quot;sSerialID&quot;));</span>
+
+<span class="nc bnc" id="L199" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L200">                    return poSerial;</span>
+                } else {
+<span class="nc" id="L202">                    poSerial.initialize();</span>
+<span class="nc" id="L203">                    return poSerial;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L207">            poSerial.initialize();</span>
+<span class="nc" id="L208">            return poSerial;</span>
+        }
+    }
+    //todo: connection to clients object
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

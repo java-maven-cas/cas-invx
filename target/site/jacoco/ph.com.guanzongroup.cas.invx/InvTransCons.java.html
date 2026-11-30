@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InvTransCons.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx</a> &gt; <span class="el_source">InvTransCons.java</span></div><h1>InvTransCons.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package ph.com.guanzongroup.cas.invx;
+
+/**
+ *
+ * @author Administrator
+ */
+<span class="nc" id="L11">public class InvTransCons {</span>
+    public final static String BRANCH_TRANSFER_ACCEPTANCE = &quot;AcDl&quot;;
+    public final static String BRANCH_TRANSFER = &quot;AcDv&quot;;
+    
+    public final static String BRANCH_JOBORDER = &quot;JOxx&quot;;          //JOxx
+    
+    public final static String PURCHASE_ORDER_QUOTATION = &quot;POQt&quot;;           //POxx
+    public final static String PURCHASE_ORDER_QUOTATION_REQUEST = &quot;POQR&quot;;           //POxx
+
+    public final static String PURCHASE_ORDER = &quot;POxx&quot;;           //POxx
+    public final static String PURCHASE_ORDER_CANCELLATION = &quot;POCx&quot;;           //POxx
+    public final static String PURCHASE_RECEIVING = &quot;PODA&quot;;       //PODA 
+
+    public final static String PURCHASE_RETURN = &quot;PORt&quot;;          //PORt
+    public final static String PURCHASE_REPLACEMENT = &quot;PORp&quot;;     //PORp
+    
+    public final static String SALES = &quot;SLxx&quot;;  //Slxx
+    public final static String SALES_GIVEAWAY = &quot;SLGA&quot;;
+    public final static String SALES_GIVEAWAY_RELEASE = &quot;GARl&quot;;    //Added     
+    public final static String SALES_RETURN = &quot;SLRt&quot;;  
+    public final static String SALES_REPLACEMENT = &quot;SLRp&quot;;
+
+    public final static String IMPOUND = &quot;IMxx&quot;;
+    public final static String IMPOUND_RELEASE = &quot;IMRl&quot;;
+    
+    public final static String WARRANTY_RELEASE = &quot;WRRl&quot;;         //WRRl
+    
+    public final static String BRANCH_ORDER = &quot;BOxx&quot;;             //BOxx
+    public final static String BRANCH_ORDER_CONFIRMATION = &quot;BOCn&quot;;      //BOCn
+    public final static String BRANCH_ORDER_WAREHOUSE_CANCELLATION = &quot;BOWC&quot;;     
+    public final static String BRANCH_ORDER_BRANCH_CANCELLATION = &quot;BOBC&quot;;     
+    
+    public final static String CUSTOMER_ORDER = &quot;COxx&quot;;           //COxx    
+    public final static String CUSTOMER_ORDER_CANCELLATION = &quot;COCa&quot;;   //COCa
+
+    public final static String RETAIL_ORDER = &quot;ROxx&quot;;             //ROxx
+    public final static String RETAIL_ORDER_CANCELLATION = &quot;ROCa&quot;; //ROCa
+
+    public final static String WHOLESALE = &quot;WLxx&quot;;
+    public final static String WHOLESALE_RETURN = &quot;WLRt&quot;;
+    public final static String WHOLESALE_REPLACEMENT = &quot;WLRp&quot;;
+    
+    public final static String INVENTORY_STOCK_REQUEST = &quot;InvR&quot;;
+    public final static String INVENTORY_ADJUSTMENT = &quot;InvA&quot;;
+    
+    public final static String GCARD_REDEMPTION = &quot;GCRd&quot;;             //GCRd 
+    
+    public final static String CREDIT_MEMO = &quot;AJCm&quot;;
+    public final static String DEBIT_MEMO = &quot;AJDm&quot;;
+    
+    
+    //+Inv_Master-&gt;nQtyOnHnd
+    //+Inv_Ledger-&gt;nQtyInxxx 
+    public static String getDebitTrans(){
+<span class="nc" id="L65">        return BRANCH_TRANSFER_ACCEPTANCE + &quot;:&quot; +</span>
+               PURCHASE_RECEIVING + &quot;:&quot; +
+               PURCHASE_REPLACEMENT + &quot;:&quot; +
+               SALES_RETURN + &quot;:&quot; +
+               WHOLESALE_RETURN + &quot;:&quot; + 
+               IMPOUND + &quot;:&quot; + 
+               DEBIT_MEMO + &quot;:&quot; +
+               INVENTORY_ADJUSTMENT; 
+        
+    }
+
+    //-Inv_Master-&gt;nQtyOnHnd
+    //+Inv_Ledger-&gt;nQtyOutxx
+    public static String getCreditTrans(){
+<span class="nc" id="L79">        return BRANCH_TRANSFER + &quot;:&quot; +</span>
+               BRANCH_JOBORDER + &quot;:&quot; +
+               PURCHASE_RETURN + &quot;:&quot; +
+               SALES + &quot;:&quot; +
+               SALES_GIVEAWAY + &quot;:&quot; +
+               SALES_GIVEAWAY_RELEASE + &quot;:&quot; +
+               SALES_REPLACEMENT + &quot;:&quot; + 
+               WARRANTY_RELEASE + &quot;:&quot; +
+               WHOLESALE + &quot;:&quot; + 
+               WHOLESALE_REPLACEMENT + &quot;:&quot; + 
+               IMPOUND_RELEASE + &quot;:&quot; + 
+               CREDIT_MEMO ; 
+    }
+    
+    //+ Inv_Master-&gt;nResvOrdr (nQtyOnHnd) ISSUANCE
+    //+ Inv_Ledger-&gt;nQtyIssue (nQtyInxxx)
+    public static String getIssOrderDebit(){
+<span class="nc" id="L96">        return BRANCH_ORDER_CONFIRMATION + &quot;:&quot; +</span>
+               RETAIL_ORDER + &quot;:&quot; + 
+               CUSTOMER_ORDER;
+    } 
+    
+    //- Inv_Master-&gt;nResvOrdr
+    //- Inv_Ledger-&gt;nQtyIssue
+    public static String getIssOrderCredit(){
+<span class="nc" id="L104">        return BRANCH_ORDER_WAREHOUSE_CANCELLATION + &quot;:&quot; +</span>
+               CUSTOMER_ORDER_CANCELLATION + &quot;:&quot; +
+               BRANCH_TRANSFER + &quot;:&quot; +
+               SALES + &quot;:&quot; + 
+               RETAIL_ORDER_CANCELLATION + &quot;:&quot; + 
+               WHOLESALE + &quot;:&quot; + 
+               BRANCH_JOBORDER; 
+    }
+    
+    //+Inv_Master-&gt;nBackOrdr
+    //+Inv_Ledger-&gt;nQtyOrder
+    public static String getRecvOrderDebit(){
+<span class="nc" id="L116">        return PURCHASE_ORDER + &quot;:&quot; +</span>
+               BRANCH_ORDER; 
+    }
+    
+    //-Inv_Master-&gt;nBackOrdr
+    //-Inv_Ledger-&gt;nQtyOrder
+    public static String getRecvOrderCredit(){
+<span class="nc" id="L123">        return BRANCH_ORDER_BRANCH_CANCELLATION + &quot;:&quot; +</span>
+               PURCHASE_ORDER_CANCELLATION + &quot;:&quot; +
+               PURCHASE_RECEIVING + &quot;:&quot; +
+               BRANCH_TRANSFER_ACCEPTANCE; 
+    }
+    
+    public static String getOrderTrans(){
+<span class="nc" id="L130">        return PURCHASE_ORDER + &quot;:&quot; +</span>
+               PURCHASE_ORDER_CANCELLATION + &quot;:&quot; +
+               BRANCH_ORDER + &quot;:&quot; + 
+               BRANCH_ORDER_CONFIRMATION + &quot;:&quot; +
+               BRANCH_ORDER_BRANCH_CANCELLATION + &quot;:&quot; +
+               BRANCH_ORDER_WAREHOUSE_CANCELLATION + &quot;:&quot; + 
+               CUSTOMER_ORDER + &quot;:&quot; + 
+               RETAIL_ORDER + &quot;:&quot; +
+               RETAIL_ORDER_CANCELLATION + &quot;:&quot; + 
+               CUSTOMER_ORDER_CANCELLATION + &quot;:&quot; + 
+               INVENTORY_STOCK_REQUEST; 
+    }
+    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
