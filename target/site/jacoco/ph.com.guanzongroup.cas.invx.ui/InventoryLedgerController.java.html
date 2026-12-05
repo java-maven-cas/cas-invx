@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InventoryLedgerController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.ui</a> &gt; <span class="el_source">InventoryLedgerController.java</span></div><h1>InventoryLedgerController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.ui;
+
+import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import java.lang.reflect.Field;
+import java.net.URL;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyBooleanPropertyBase;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.concurrent.Task;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import static javafx.scene.input.KeyCode.DOWN;
+import static javafx.scene.input.KeyCode.ENTER;
+import static javafx.scene.input.KeyCode.TAB;
+import static javafx.scene.input.KeyCode.UP;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.cas.invx.InvMaster;
+import ph.com.guanzongroup.cas.invx.model.Model_Inv_Ledger;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L54">public class InventoryLedgerController implements Initializable, ScreenInterface {</span>
+
+    /** cas-app's &quot;close this tab&quot; (integsys used unloadForm). */
+    private Runnable poOnClose;
+
+    @Override
+    public void setOnClose(Runnable foOnClose) {
+<span class="nc" id="L61">        poOnClose = foOnClose;</span>
+<span class="nc" id="L62">    }</span>
+
+    /** Closes the screen: cas-app's tab, else the window it is in. */
+    private void closeScreen(javafx.scene.Node foNode) {
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (poOnClose != null) {</span>
+<span class="nc" id="L67">            poOnClose.run();</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        } else if (foNode.getScene() != null) {</span>
+<span class="nc" id="L69">            ((javafx.stage.Stage) foNode.getScene().getWindow()).close();</span>
+        }
+<span class="nc" id="L71">    }</span>
+
+    private GRiderCAS poApp;
+    private LogWrapper poLogWrapper;
+<span class="nc" id="L75">    private String psFormName = &quot;Inventory Ledger&quot;;</span>
+    private InvMaster poAppController;
+    private String psIndustryID;
+    private ObservableList&lt;Model_Inv_Ledger&gt; laRecordLedger;
+
+    @FXML
+    private AnchorPane apMainAnchor;
+
+    @FXML
+    private Button btnRetrieve, btnCancel, btnClose, btnRecalculate;
+
+    @FXML
+    private DatePicker dpDateThru, dpDateFrom;
+
+    @FXML
+    private TextField tfBarcode, tfDescription, tfModel, tfBrand, tfColor, tfMeasurement;
+    @FXML
+    private TableView&lt;Model_Inv_Ledger&gt; tblInventoryLedger;
+
+    @FXML
+    private TableColumn&lt;Model_Inv_Ledger, String&gt; index01, index02, index03, index04,
+            index05, index06, index07, index08, index09;
+
+    @Override
+    public void setGRider(GRiderCAS foValue) {
+<span class="nc" id="L100">        poApp = foValue;</span>
+<span class="nc" id="L101">    }</span>
+
+    @Override
+    public void setIndustryID(String fsValue) {
+<span class="nc" id="L105">        psIndustryID = fsValue;</span>
+<span class="nc" id="L106">    }</span>
+
+    @Override
+    public void setCompanyID(String fsValue) {
+//        psCompanyID = fsValue;
+<span class="nc" id="L111">    }</span>
+
+    @Override
+    public void setCategoryID(String fsValue) {
+//        psCategoryID = fsValue;
+<span class="nc" id="L116">    }</span>
+
+    public void setInventoryMaster(InvMaster foValue) {
+<span class="nc" id="L119">        poAppController = foValue;</span>
+<span class="nc" id="L120">    }</span>
+
+    /**
+     * Initializes the controller class.
+     */
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+<span class="nc" id="L127">        poLogWrapper = new LogWrapper(psFormName, psFormName);</span>
+<span class="nc" id="L128">        initializeTableDetail();</span>
+<span class="nc" id="L129">        initControlEvents();</span>
+<span class="nc" id="L130">        getLoadedTransaction();</span>
+<span class="nc" id="L131">        LocalDate today = LocalDate.now();</span>
+
+<span class="nc" id="L133">        dpDateFrom.setValue(today.minusMonths(1));</span>
+        try {
+<span class="nc" id="L135">            dpDateThru.setValue(ParseDate((Date) poApp.getServerDate()));</span>
+<span class="nc" id="L136">        } catch (SQLException ex) {</span>
+<span class="nc" id="L137">            Logger.getLogger(InventoryLedgerController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L138">        }</span>
+<span class="nc" id="L139">    }</span>
+
+    @FXML
+    private void cmdButton_Click(ActionEvent event) {
+        try {
+            //get button id
+<span class="nc" id="L145">            String btnID = ((Button) event.getSource()).getId();</span>
+<span class="nc bnc" id="L146" title="All 5 branches missed.">            switch (btnID) {</span>
+                case &quot;btnCancel&quot;:  //Close
+<span class="nc" id="L148">                    CommonUtils.closeStage(btnCancel);</span>
+<span class="nc" id="L149">                    break;</span>
+
+                case &quot;btnClose&quot;: //OK
+<span class="nc" id="L152">                    CommonUtils.closeStage(btnClose);</span>
+<span class="nc" id="L153">                    break;</span>
+
+                case &quot;btnRetrieve&quot;: //OK 
+<span class="nc bnc" id="L156" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.loadLedgerList(String.valueOf(dpDateFrom.getValue()), String.valueOf(dpDateThru.getValue())),</span>
+                            &quot;Initialize : Load of Ledger List&quot;)) {
+<span class="nc" id="L158">                        return;</span>
+                    }
+<span class="nc" id="L160">                    reloadTableDetail();</span>
+<span class="nc" id="L161">                    break;</span>
+
+                case &quot;btnRecalculate&quot;:
+<span class="nc" id="L164">                    ShowMessageFX.Information(null, psFormName,</span>
+                            &quot;This feature is under development and will be available soon.\nThank you for your patience!&quot;);
+<span class="nc" id="L166">                    break;</span>
+                default:
+<span class="nc" id="L168">                    ShowMessageFX.Warning(null, psFormName, &quot;Button with name &quot; + btnID + &quot; not registered.&quot;);</span>
+<span class="nc" id="L169">                    return;</span>
+
+            }
+<span class="nc" id="L172">        } catch (CloneNotSupportedException | NumberFormatException | SQLException | GuanzonException e) {</span>
+<span class="nc" id="L173">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
+<span class="nc" id="L174">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
+<span class="nc" id="L175">        }</span>
+<span class="nc" id="L176">    }</span>
+
+<span class="nc" id="L178">    private final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
+<span class="nc" id="L179">        TextField loTextField = (TextField) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
+<span class="nc" id="L180">        String lsTextFieldID = loTextField.getId();</span>
+<span class="nc" id="L181">        String lsValue = loTextField.getText();</span>
+//        try {
+<span class="nc bnc" id="L183" title="All 2 branches missed.">        if (lsValue == null) {</span>
+<span class="nc" id="L184">            return;</span>
+        }
+
+<span class="nc bnc" id="L187" title="All 2 branches missed.">        if (!nv) {</span>
+            /*Lost Focus*/
+<span class="nc" id="L189">            switch (lsTextFieldID) {</span>
+
+            }
+        } else {
+<span class="nc" id="L193">            loTextField.selectAll();</span>
+        }
+//        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {
+//            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());
+//        }
+<span class="nc" id="L198">    };</span>
+
+    private void txtField_KeyPressed(KeyEvent event) {
+<span class="nc" id="L201">        TextField loTxtField = (TextField) event.getSource();</span>
+<span class="nc" id="L202">        String txtFieldID = ((TextField) event.getSource()).getId();</span>
+<span class="nc" id="L203">        String lsValue = &quot;&quot;;</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
+<span class="nc" id="L205">            lsValue = &quot;&quot;;</span>
+        } else {
+<span class="nc" id="L207">            lsValue = loTxtField.getText();</span>
+        }
+//        try {
+<span class="nc bnc" id="L210" title="All 2 branches missed.">        if (null != event.getCode()) {</span>
+<span class="nc" id="L211">            switch (event.getCode()) {</span>
+
+            }
+        }
+//        } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {
+//            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);
+//            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());
+//        }
+<span class="nc" id="L219">    }</span>
+
+<span class="nc" id="L221">    private final ChangeListener&lt;? super Boolean&gt; txtArea_Focus = (o, ov, nv) -&gt; {</span>
+<span class="nc" id="L222">        TextField loTextField = (TextField) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
+<span class="nc" id="L223">        String lsTextFieldID = loTextField.getId();</span>
+<span class="nc" id="L224">        String lsValue = loTextField.getText();</span>
+<span class="nc bnc" id="L225" title="All 2 branches missed.">        if (lsValue == null) {</span>
+<span class="nc" id="L226">            return;</span>
+        }
+
+<span class="nc bnc" id="L229" title="All 2 branches missed.">        if (!nv) {</span>
+            /*Lost Focus*/
+<span class="nc" id="L231">            switch (lsTextFieldID) {</span>
+
+            }
+        } else {
+<span class="nc" id="L235">            loTextField.selectAll();</span>
+        }
+
+<span class="nc" id="L238">    };</span>
+
+    private void txtArea_KeyPressed(KeyEvent event) {
+<span class="nc" id="L241">        TextField loTxtField = (TextField) event.getSource();</span>
+<span class="nc" id="L242">        String txtFieldID = ((TextField) event.getSource()).getId();</span>
+<span class="nc" id="L243">        String lsValue = &quot;&quot;;</span>
+<span class="nc bnc" id="L244" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
+<span class="nc" id="L245">            lsValue = &quot;&quot;;</span>
+        } else {
+<span class="nc" id="L247">            lsValue = loTxtField.getText();</span>
+        }
+        try {
+<span class="nc bnc" id="L250" title="All 2 branches missed.">            if (null != event.getCode()) {</span>
+<span class="nc bnc" id="L251" title="All 3 branches missed.">                switch (event.getCode()) {</span>
+                    case TAB:
+                    case ENTER:
+                    case UP:
+<span class="nc" id="L255">                        CommonUtils.SetPreviousFocus((TextField) event.getSource());</span>
+<span class="nc" id="L256">                        return;</span>
+                    case DOWN:
+<span class="nc" id="L258">                        CommonUtils.SetNextFocus(loTxtField);</span>
+<span class="nc" id="L259">                        return;</span>
+
+                }
+            }
+<span class="nc" id="L263">        } catch (Exception ex) {</span>
+<span class="nc" id="L264">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L265">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
+<span class="nc" id="L266">        }</span>
+<span class="nc" id="L267">    }</span>
+
+    private void loadRecordList(String dateFrom, String dateThru) {
+<span class="nc" id="L270">        StackPane overlay = getOverlayProgress(apMainAnchor);</span>
+<span class="nc" id="L271">        ProgressIndicator pi = (ProgressIndicator) overlay.getChildren().get(0);</span>
+<span class="nc" id="L272">        overlay.setVisible(true);</span>
+<span class="nc" id="L273">        pi.setVisible(true);</span>
+
+<span class="nc" id="L275">        Task&lt;ObservableList&lt;Model_Inv_Ledger&gt;&gt; loadInvLedger = new Task&lt;ObservableList&lt;Model_Inv_Ledger&gt;&gt;() {</span>
+            @Override
+            protected ObservableList&lt;Model_Inv_Ledger&gt; call() throws Exception {
+<span class="nc bnc" id="L278" title="All 2 branches missed.">                if (!isJSONSuccess(poAppController.loadLedgerList(dateFrom, dateThru),</span>
+                        &quot;Initialize : Load of Ledger List&quot;)) {
+<span class="nc" id="L280">                    return null;</span>
+                }
+
+<span class="nc" id="L283">                List&lt;Model_Inv_Ledger&gt; rawList = poAppController.getLedgerList();</span>
+<span class="nc" id="L284">                return FXCollections.observableArrayList(new ArrayList&lt;&gt;(rawList));</span>
+            }
+
+            @Override
+            protected void succeeded() {
+<span class="nc" id="L289">                reloadTableDetail();</span>
+
+<span class="nc" id="L291">                overlay.setVisible(false);</span>
+<span class="nc" id="L292">                pi.setVisible(false);</span>
+<span class="nc" id="L293">            }</span>
+
+            @Override
+            protected void failed() {
+<span class="nc" id="L297">                overlay.setVisible(false);</span>
+<span class="nc" id="L298">                pi.setVisible(false);</span>
+<span class="nc" id="L299">                Throwable ex = getException();</span>
+<span class="nc" id="L300">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L301">                poLogWrapper.severe(psFormName + &quot; : &quot; + ex.getMessage());</span>
+<span class="nc" id="L302">            }</span>
+
+            @Override
+            protected void cancelled() {
+<span class="nc" id="L306">                overlay.setVisible(false);</span>
+<span class="nc" id="L307">                pi.setVisible(false);</span>
+<span class="nc" id="L308">            }</span>
+        };
+<span class="nc" id="L310">        Platform.runLater(loadInvLedger); //integsys ran it in a background thread, which raced with the screen on the same models</span>
+<span class="nc" id="L311">    }</span>
+
+    private void loadRecord() {
+        try {
+<span class="nc" id="L315">            tfBarcode.setText(poAppController.getModel().Inventory().getBarCode());</span>
+<span class="nc" id="L316">            tfDescription.setText(poAppController.getModel().Inventory().getBarCode());</span>
+<span class="nc" id="L317">            tfBrand.setText(poAppController.getModel().Inventory().Brand().getDescription());</span>
+<span class="nc" id="L318">            tfModel.setText(poAppController.getModel().Inventory().Model().getDescription());</span>
+<span class="nc" id="L319">            tfColor.setText(poAppController.getModel().Inventory().Color().getDescription());</span>
+<span class="nc" id="L320">            tfMeasurement.setText(poAppController.getModel().Inventory().Measure().getDescription());</span>
+
+<span class="nc" id="L322">        } catch (SQLException | GuanzonException e) {</span>
+<span class="nc" id="L323">            poLogWrapper.severe(psFormName, e.getMessage());</span>
+<span class="nc" id="L324">        }</span>
+<span class="nc" id="L325">    }</span>
+
+    private void initControlEvents() {
+<span class="nc" id="L328">        List&lt;Control&gt; laControls = getAllSupportedControls();</span>
+
+<span class="nc bnc" id="L330" title="All 2 branches missed.">        for (Control loControl : laControls) {</span>
+            //add more if required
+<span class="nc bnc" id="L332" title="All 2 branches missed.">            if (loControl instanceof TextField) {</span>
+<span class="nc" id="L333">                TextField loControlField = (TextField) loControl;</span>
+<span class="nc" id="L334">                loControlField.setOnKeyPressed(this::txtField_KeyPressed);</span>
+<span class="nc" id="L335">                loControlField.focusedProperty().addListener(txtField_Focus);</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">            } else if (loControl instanceof TextArea) {</span>
+<span class="nc" id="L337">                TextArea loControlField = (TextArea) loControl;</span>
+<span class="nc" id="L338">                loControlField.setOnKeyPressed(this::txtArea_KeyPressed);</span>
+<span class="nc" id="L339">                loControlField.focusedProperty().addListener(txtArea_Focus);</span>
+<span class="nc bnc" id="L340" title="All 2 branches missed.">            } else if (loControl instanceof TableView) {</span>
+<span class="nc" id="L341">                TableView loControlField = (TableView) loControl;</span>
+<span class="nc bnc" id="L342" title="All 2 branches missed.">            } else if (loControl instanceof ComboBox) {</span>
+<span class="nc" id="L343">                ComboBox loControlField = (ComboBox) loControl;</span>
+            }
+<span class="nc" id="L345">        }</span>
+
+<span class="nc" id="L347">        clearAllInputs();</span>
+<span class="nc" id="L348">    }</span>
+
+    private void clearAllInputs() {
+
+<span class="nc" id="L352">        List&lt;Control&gt; laControls = getAllSupportedControls();</span>
+
+<span class="nc bnc" id="L354" title="All 2 branches missed.">        for (Control loControl : laControls) {</span>
+<span class="nc bnc" id="L355" title="All 2 branches missed.">            if (loControl instanceof TextField) {</span>
+<span class="nc" id="L356">                ((TextField) loControl).clear();</span>
+<span class="nc bnc" id="L357" title="All 2 branches missed.">            } else if (loControl instanceof TextArea) {</span>
+<span class="nc" id="L358">                ((TextArea) loControl).clear();</span>
+<span class="nc bnc" id="L359" title="All 4 branches missed.">            } else if (loControl != null &amp;&amp; loControl instanceof TableView) {</span>
+<span class="nc" id="L360">                TableView&lt;?&gt; table = (TableView&lt;?&gt;) loControl;</span>
+<span class="nc bnc" id="L361" title="All 2 branches missed.">                if (table.getItems() != null) {</span>
+<span class="nc" id="L362">                    table.getItems().clear();</span>
+                }
+
+<span class="nc bnc" id="L365" title="All 2 branches missed.">            } else if (loControl instanceof DatePicker) {</span>
+<span class="nc" id="L366">                ((DatePicker) loControl).setValue(null);</span>
+<span class="nc bnc" id="L367" title="All 2 branches missed.">            } else if (loControl instanceof ComboBox) {</span>
+<span class="nc" id="L368">                ((ComboBox) loControl).setItems(null);</span>
+            }
+<span class="nc" id="L370">        }</span>
+
+<span class="nc" id="L372">    }</span>
+
+    private void initializeTableDetail() {
+<span class="nc bnc" id="L375" title="All 2 branches missed.">        if (laRecordLedger == null) {</span>
+<span class="nc" id="L376">            laRecordLedger = FXCollections.observableArrayList();</span>
+
+<span class="nc" id="L378">            tblInventoryLedger.setItems(laRecordLedger);</span>
+
+<span class="nc" id="L380">            index06.setStyle(&quot;-fx-alignment: CENTER-RIGHT; -fx-padding: 0 5 0 0;&quot;);</span>
+<span class="nc" id="L381">            index07.setStyle(&quot;-fx-alignment: CENTER-RIGHT; -fx-padding: 0 5 0 0;&quot;);</span>
+<span class="nc" id="L382">            index01.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L383">                int index = tblInventoryLedger.getItems().indexOf(loModel.getValue()) + 1;</span>
+<span class="nc" id="L384">                return new SimpleStringProperty(String.valueOf(index));</span>
+            });
+
+<span class="nc" id="L387">            index02.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L388">                return new SimpleStringProperty(String.valueOf(loModel.getValue().getTransactionDate()));</span>
+            });
+
+<span class="nc" id="L391">            index03.setCellValueFactory((loModel) -&gt; {</span>
+                try {
+<span class="nc" id="L393">                    return new SimpleStringProperty(String.valueOf(loModel.getValue().Branch().getBranchName()));</span>
+<span class="nc" id="L394">                } catch (SQLException | GuanzonException e) {</span>
+<span class="nc" id="L395">                    poLogWrapper.severe(psFormName, e.getMessage());</span>
+<span class="nc" id="L396">                    return new SimpleStringProperty(&quot;&quot;);</span>
+                }
+            });
+
+<span class="nc" id="L400">            index04.setCellValueFactory((loModel) -&gt; {</span>
+                try {
+<span class="nc" id="L402">                    return new SimpleStringProperty(String.valueOf(loModel.getValue().TransactionSource().getSourceName()));</span>
+<span class="nc" id="L403">                } catch (SQLException | GuanzonException e) {</span>
+<span class="nc" id="L404">                    poLogWrapper.severe(psFormName, e.getMessage());</span>
+<span class="nc" id="L405">                    return new SimpleStringProperty(&quot;&quot;);</span>
+                }
+            });
+
+<span class="nc" id="L409">            index05.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L410">                return new SimpleStringProperty(String.valueOf(loModel.getValue().getSourceNo()));</span>
+            });
+
+<span class="nc" id="L413">            index06.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L414">                return new SimpleStringProperty(CommonUtils.NumberFormat(loModel.getValue().getQuantityIn(), &quot;###,##0.00&quot;));</span>
+            });
+
+<span class="nc" id="L417">            index07.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L418">                return new SimpleStringProperty(CommonUtils.NumberFormat(loModel.getValue().getQuantityOut(), &quot;###,##0.00&quot;));</span>
+            });
+
+<span class="nc" id="L421">            index08.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L422">                return new SimpleStringProperty(CommonUtils.NumberFormat(loModel.getValue().getQuantityOrder(), &quot;###,##0.00&quot;));</span>
+            });
+
+<span class="nc" id="L425">            index09.setCellValueFactory((loModel) -&gt; {</span>
+<span class="nc" id="L426">                return new SimpleStringProperty(CommonUtils.NumberFormat(loModel.getValue().getQuantityIssued(), &quot;###,##0.00&quot;));</span>
+            });
+
+        }
+<span class="nc" id="L430">    }</span>
+
+    private void reloadTableDetail() {
+<span class="nc" id="L433">        List&lt;Model_Inv_Ledger&gt; rawDetail = poAppController.getLedgerList();</span>
+<span class="nc" id="L434">        laRecordLedger.setAll(rawDetail);</span>
+
+        // Restore or select last row
+<span class="nc" id="L437">        int indexToSelect = laRecordLedger.size() - 1;</span>
+
+<span class="nc" id="L439">        tblInventoryLedger.getSelectionModel().select(indexToSelect);</span>
+<span class="nc" id="L440">        tblInventoryLedger.refresh();</span>
+<span class="nc" id="L441">    }</span>
+
+    private void getLoadedTransaction() {
+<span class="nc" id="L444">        clearAllInputs();</span>
+<span class="nc" id="L445">        loadRecord();</span>
+<span class="nc" id="L446">        reloadTableDetail();</span>
+<span class="nc" id="L447">    }</span>
+
+    private boolean isJSONSuccess(JSONObject loJSON, String fsModule) {
+<span class="nc" id="L450">        String result = (String) loJSON.get(&quot;result&quot;);</span>
+<span class="nc" id="L451">        String message = (String) loJSON.get(&quot;message&quot;);</span>
+
+
+<span class="nc bnc" id="L454" title="All 2 branches missed.">        if (&quot;error&quot;.equalsIgnoreCase(result)) {</span>
+<span class="nc" id="L455">            poLogWrapper.severe(psFormName + &quot; : &quot; + message);</span>
+<span class="nc bnc" id="L456" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
+<span class="nc bnc" id="L457" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
+<span class="nc" id="L458">                    ShowMessageFX.Warning(null, psFormName, fsModule + &quot;: &quot; + message);</span>
+                } else {
+<span class="nc" id="L460">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, fsModule + &quot;: &quot; + message));</span>
+                }
+            }
+<span class="nc" id="L463">            return false;</span>
+        }
+
+<span class="nc bnc" id="L466" title="All 2 branches missed.">        if (&quot;success&quot;.equalsIgnoreCase(result)) {</span>
+<span class="nc bnc" id="L467" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
+<span class="nc bnc" id="L468" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
+<span class="nc" id="L469">                    ShowMessageFX.Information(null, psFormName, fsModule + &quot;: &quot; + message);</span>
+                } else {
+<span class="nc" id="L471">                    Platform.runLater(() -&gt; ShowMessageFX.Information(null, psFormName, fsModule + &quot;: &quot; + message));</span>
+                }
+            }
+<span class="nc" id="L474">            poLogWrapper.info(psFormName + &quot; : Success on &quot; + fsModule);</span>
+<span class="nc" id="L475">            return true;</span>
+        }
+
+        // Unknown or null result
+<span class="nc" id="L479">        poLogWrapper.warning(psFormName + &quot; : Unrecognized result: &quot; + result);</span>
+<span class="nc" id="L480">        return false;</span>
+    }
+
+    private LocalDate ParseDate(Date date) {
+<span class="nc bnc" id="L484" title="All 2 branches missed.">        if (date == null) {</span>
+<span class="nc" id="L485">            return null;</span>
+        }
+<span class="nc" id="L487">        Date loDate = new java.util.Date(date.getTime());</span>
+<span class="nc" id="L488">        return loDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();</span>
+    }
+
+    private StackPane getOverlayProgress(AnchorPane foAnchorPane) {
+<span class="nc" id="L492">        ProgressIndicator localIndicator = null;</span>
+<span class="nc" id="L493">        StackPane localOverlay = null;</span>
+
+        // Check if overlay already exists
+<span class="nc bnc" id="L496" title="All 2 branches missed.">        for (Node node : foAnchorPane.getChildren()) {</span>
+<span class="nc bnc" id="L497" title="All 2 branches missed.">            if (node instanceof StackPane) {</span>
+<span class="nc" id="L498">                StackPane stack = (StackPane) node;</span>
+<span class="nc bnc" id="L499" title="All 2 branches missed.">                for (Node child : stack.getChildren()) {</span>
+<span class="nc bnc" id="L500" title="All 2 branches missed.">                    if (child instanceof ProgressIndicator) {</span>
+<span class="nc" id="L501">                        localIndicator = (ProgressIndicator) child;</span>
+<span class="nc" id="L502">                        localOverlay = stack;</span>
+<span class="nc" id="L503">                        break;</span>
+                    }
+<span class="nc" id="L505">                }</span>
+            }
+<span class="nc" id="L507">        }</span>
+
+<span class="nc bnc" id="L509" title="All 2 branches missed.">        if (localIndicator == null) {</span>
+<span class="nc" id="L510">            localIndicator = new ProgressIndicator();</span>
+<span class="nc" id="L511">            localIndicator.setMaxSize(50, 50);</span>
+<span class="nc" id="L512">            localIndicator.setVisible(false);</span>
+<span class="nc" id="L513">            localIndicator.setStyle(&quot;-fx-progress-color: orange;&quot;);</span>
+        }
+
+<span class="nc bnc" id="L516" title="All 2 branches missed.">        if (localOverlay == null) {</span>
+<span class="nc" id="L517">            localOverlay = new StackPane();</span>
+<span class="nc" id="L518">            localOverlay.setPickOnBounds(false); // Let clicks through</span>
+<span class="nc" id="L519">            localOverlay.getChildren().add(localIndicator);</span>
+
+<span class="nc" id="L521">            AnchorPane.setTopAnchor(localOverlay, 0.0);</span>
+<span class="nc" id="L522">            AnchorPane.setBottomAnchor(localOverlay, 0.0);</span>
+<span class="nc" id="L523">            AnchorPane.setLeftAnchor(localOverlay, 0.0);</span>
+<span class="nc" id="L524">            AnchorPane.setRightAnchor(localOverlay, 0.0);</span>
+
+<span class="nc" id="L526">            foAnchorPane.getChildren().add(localOverlay);</span>
+        }
+
+<span class="nc" id="L529">        return localOverlay;</span>
+    }
+
+    private List&lt;Control&gt; getAllSupportedControls() {
+<span class="nc" id="L533">        List&lt;Control&gt; controls = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L534" title="All 2 branches missed.">        for (Field field : getClass().getDeclaredFields()) {</span>
+<span class="nc" id="L535">            field.setAccessible(true);</span>
+            try {
+<span class="nc" id="L537">                Object value = field.get(this);</span>
+<span class="nc bnc" id="L538" title="All 12 branches missed.">                if (value instanceof TextField</span>
+                        || value instanceof TextArea
+                        || value instanceof Button
+                        || value instanceof TableView
+                        || value instanceof DatePicker
+                        || value instanceof ComboBox) {
+<span class="nc" id="L544">                    controls.add((Control) value);</span>
+                }
+<span class="nc" id="L546">            } catch (IllegalAccessException e) {</span>
+<span class="nc" id="L547">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
+<span class="nc" id="L548">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
+<span class="nc" id="L549">            }</span>
+        }
+<span class="nc" id="L551">        return controls;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

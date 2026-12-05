@@ -141,6 +141,7 @@ public class InventoryBrowse {
     private String psCustomName = "";
     private String psCustomCriteria = "";
     private boolean pbisWithQty = true;
+    private boolean pbisWithSales = true;
     private boolean pbisSerialize = true;
 
     public InventoryBrowse(GRiderCAS applicationDriver, LogWrapper logWrapper) {
@@ -189,6 +190,10 @@ public class InventoryBrowse {
 
     public void isWithQuantityStock(boolean isWithStockQuantity) {
         pbisWithQty = isWithStockQuantity;
+    }
+
+    public void isWithSales(boolean isWithSales) {
+        pbisWithSales = isWithSales;
     }
 
     public void isSerializeInventory(boolean isSerializeInveotry) {
@@ -740,7 +745,7 @@ public class InventoryBrowse {
         );
         if (this.poJSON != null) {
             JSONObject result = new JSONObject();
-            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sBranchCd"));
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
             if ("error".equals((String) result.get("result"))) {
                 return poJSON;
             }
@@ -795,7 +800,70 @@ public class InventoryBrowse {
         if (this.poJSON != null) {
             JSONObject result = new JSONObject();
 
-            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sBranchCd"));
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
+            if ("error".equals((String) result.get("result"))) {
+                return poJSON;
+            }
+
+            result = this.poInventorySerial.openRecord((String) this.poJSON.get("sSerialID"));
+            if ("error".equals((String) result.get("result"))) {
+                return poJSON;
+            }
+            result = this.poInventory.openRecord((String) this.poJSON.get("sStockIDx"));
+            if ("error".equals((String) result.get("result"))) {
+                return poJSON;
+            }
+
+            this.poJSON.put("result", "success");
+            return poJSON;
+
+        }
+        this.poJSON = new JSONObject();
+        this.poJSON.put("result", "error");
+        this.poJSON.put("message", "No record loaded.");
+        return this.poJSON;
+    }
+
+    public JSONObject searchInventorySerialWithStock(String value, int fnColumn) throws SQLException, GuanzonException {
+        String lsSQL = getSQ_BrowseInventorySerialwithStock();
+
+        String lsCondition = generateConditionSerial();
+        if (!lsCondition.isEmpty()) {
+            lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);
+        }
+
+        if (pbisWithQty) {
+            lsSQL = MiscUtil.addCondition(lsSQL, "bb.nQtyOnHnd > 0");
+        }
+
+        lsSQL = MiscUtil.addCondition(lsSQL, "a.cSoldStat = '0' ");
+        if (pbisWithSales) {
+            lsSQL = lsSQL + " AND sSerialID NOT IN (" + getSQ_BrowseSalesStock() + ")";
+        }
+        //default
+        String lscolHeader = "ID»Description»Serial 01»Serial 02»Branch Name";
+        String lscolName = "sSerialID»xDescript»sSerial01»sSerial02»xBranchNm";
+        String lscolCriteria = "a.sSerialID»b.sDescript»a.sSerial01»a.sSerial02»IFNULL(bb.sBranchNm, '')";
+
+        if (!psCustomHeader.isEmpty() && !psCustomName.isEmpty() && !psCustomCriteria.isEmpty()) {
+            lscolHeader = psCustomHeader;
+            lscolName = psCustomName;
+            lscolCriteria = psCustomCriteria;
+        }
+
+        this.poJSON = ShowDialogFX.Search(
+                poGRider,
+                lsSQL,
+                value,
+                lscolHeader,
+                lscolName,
+                lscolCriteria,
+                fnColumn
+        );
+        if (this.poJSON != null) {
+            JSONObject result = new JSONObject();
+
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
             if ("error".equals((String) result.get("result"))) {
                 return poJSON;
             }
@@ -855,7 +923,7 @@ public class InventoryBrowse {
         if (this.poJSON != null) {
             JSONObject result = new JSONObject();
 
-            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sBranchCd"));
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
             if ("error".equals((String) result.get("result"))) {
                 return poJSON;
             }
@@ -914,7 +982,7 @@ public class InventoryBrowse {
         if (this.poJSON != null) {
             JSONObject result = new JSONObject();
 
-            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sBranchCd"));
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
             if ("error".equals((String) result.get("result"))) {
                 return poJSON;
             }
@@ -938,8 +1006,7 @@ public class InventoryBrowse {
         return this.poJSON;
     }
 
-    
-    public JSONObject searchInventoryIssaunce(String value, boolean byCode,String lsAddConditon) throws SQLException, GuanzonException {
+    public JSONObject searchInventoryIssaunce(String value, boolean byCode, String lsAddConditon) throws SQLException, GuanzonException {
         String lsSQL = getSQ_BrowseInventoryIssuance();
 
         String lsCondition = generateConditionInventory(true);
@@ -951,8 +1018,8 @@ public class InventoryBrowse {
             lsSQL = MiscUtil.addCondition(lsSQL, " bb.nQtyOnHnd > 0 ");
             lsSQL = MiscUtil.addCondition(lsSQL, " b.sSerial01 IS NULL OR b.cSoldStat = '0' ");
         }
-        
-        if (!lsAddConditon.isEmpty()){
+
+        if (!lsAddConditon.isEmpty()) {
             lsSQL = MiscUtil.addCondition(lsSQL, lsAddConditon);
         }
         //default
@@ -978,7 +1045,7 @@ public class InventoryBrowse {
         if (this.poJSON != null) {
             JSONObject result = new JSONObject();
 
-            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sBranchCd"));
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
             if ("error".equals((String) result.get("result"))) {
                 return poJSON;
             }
@@ -1001,7 +1068,7 @@ public class InventoryBrowse {
         this.poJSON.put("message", "No record loaded.");
         return this.poJSON;
     }
-    
+
     public JSONObject searchInventoryIssaunce(String value, boolean byCode, boolean byExact) throws SQLException, GuanzonException {
         String lsSQL = getSQ_BrowseInventoryIssuance();
 
@@ -1039,7 +1106,7 @@ public class InventoryBrowse {
         if (this.poJSON != null) {
             JSONObject result = new JSONObject();
 
-            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"),(String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
+            result = this.poInvMaster.openRecord((String) this.poJSON.get("sStockIDx"), (String) this.poJSON.get("sIndstCdx"), (String) this.poJSON.get("sBranchCd"));
             if ("error".equals((String) result.get("result"))) {
                 return result;
             }
@@ -1086,7 +1153,7 @@ public class InventoryBrowse {
             //supplier
             {"ba.sSupplier", this.getModelSupplierMaster() != null ? this.getModelSupplierMaster().getClientId() : null},
             // inventory
-            {"a.sStockIDx", this.getModelInventory() != null ? this.getModelInventory().getStockId(): null},
+            {"a.sStockIDx", this.getModelInventory() != null ? this.getModelInventory().getStockId() : null},
             {"a.sIndstCdx", this.getModelIndustry() != null ? this.getModelIndustry().getIndustryId() : null},
             {"a.sCategCd1", this.getModelCategory() != null ? this.getModelCategory().getCategoryId() : null},
             {"a.sCategCd1", this.getModelCategory2() != null ? this.getModelCategory2().getCategoryId() : null},
@@ -1145,10 +1212,10 @@ public class InventoryBrowse {
         String[][] filters = {
             {"a.sBranchCd", this.getModelBranch() != null ? this.getModelBranch().getBranchCode() : null},
             //supplier
-            {"ba.sSupplier", this.getModelSupplierMaster() != null ? this.getModelSupplierMaster().getClientId() : null},
-            // inventory
-            
-            {"a.sStockIDx", this.getModelInventory() != null ? this.getModelInventory().getStockId(): null},
+            //            {"ba.sSupplier", this.getModelSupplierMaster() != null ? this.getModelSupplierMaster().getClientId() : null},
+            //            // inventory
+
+            {"a.sStockIDx", this.getModelInventory() != null ? this.getModelInventory().getStockId() : null},
             {"b.sIndstCdx", this.getModelIndustry() != null ? this.getModelIndustry().getIndustryId() : null},
             {"b.sCategCd1", this.getModelCategory() != null ? this.getModelCategory().getCategoryId() : null},
             {"b.sCategCd1", this.getModelCategory2() != null ? this.getModelCategory2().getCategoryId() : null},
@@ -1375,9 +1442,13 @@ public class InventoryBrowse {
     }
 
     public String getSQ_BrowseInventorySerialwithStock() {
+        String lsInd = this.getModelIndustry() != null ? this.getModelIndustry().getIndustryId() : null;
+        String lsCat = this.getModelCategory() != null ? this.getModelCategory().getCategoryId() : null;
+
         String lsSQL = "SELECT "
                 + "  a.sSerialID"
                 + ", a.sBranchCd"
+                + ", a.sWHouseID"
                 + ", a.sClientID"
                 + ", a.sSerial01"
                 + ", a.sSerial02"
@@ -1389,7 +1460,6 @@ public class InventoryBrowse {
                 + ", a.sCompnyID"
                 + ", a.sWarranty"
                 + ", a.dModified"
-                + ", b.sStockIDx"
                 + ", b.sBarCodex"
                 + ", b.sDescript"
                 + ", b.sBriefDsc"
@@ -1405,7 +1475,7 @@ public class InventoryBrowse {
                 + ", b.sMeasurID"
                 + ", b.sInvTypCd"
                 + ", b.sIndstCdx"
-                + ", b.nUnitPrce"
+                + ", b.nUnitPrce AS xUnitPrce"
                 + ", b.nSelPrice"
                 + ", b.nDiscLev1"
                 + ", b.nDiscLev2"
@@ -1416,29 +1486,39 @@ public class InventoryBrowse {
                 + ", b.cComboInv"
                 + ", b.cWthPromo"
                 + ", b.cSerialze"
-                + ", b.cUnitType"
+                + ", b.cUnitType AS xUnitType"
                 + ", b.cInvStatx"
                 + ", b.nShlfLife"
                 + ", b.sSupersed"
                 + ", b.cRecdStat"
-                + ", IFNULL (c.sDescript, '') xBrandNme"
-                + ", IFNULL (d.sDescript, '') xModelNme"
-                + ", IFNULL (e.sDescript, '') xColorNme"
-                + ", IFNULL (f.sDescript, '') xMeasurNm"
-                + ", TRIM(CONCAT(IFNULL (g.sDescript, ''),' ',IFNULL (g.nYearMdlx, ''))) xVrntName"
-                + ", IFNULL (d.sModelCde, '') xModelCde"
-                + ", IFNULL (bc.sBranchNm, '') xBranchNm"
-                + ", IFNULL (bc.sBranchCd, '') sBranchCd"
+                + ", bb.sLocatnID"
+                + ", bb.sBinNumbr"
+                + ", bb.nQtyOnHnd"
+                + ", bb.nAvgCostx"
+                + ", bb.nBackOrdr"
+                + ", bb.nResvOrdr"
+                + ", bb.dLastTran"
+                + ", IFNULL(c.sDescript, '') AS xBrandNme"
+                + ", IFNULL(d.sDescript, '') AS xModelNme"
+                + ", IFNULL(d.sModelCde, '') AS xModelCde"
+                + ", IFNULL(e.sDescript, '') AS xColorNme"
+                + ", IFNULL(f.sDescript, '') AS xMeasurNm"
+                + ", TRIM(CONCAT(IFNULL(g.sDescript, ''), ' ', IFNULL(g.nYearMdlx, ''))) AS xVrntName"
+                + ", IFNULL(bc.sBranchNm, '') AS xBranchNm"
+                + ", IFNULL(bc.sBranchCd, '') AS xBranchCd"
                 + " FROM Inv_Serial a"
-                + "  LEFT JOIN Inventory b ON a.sStockIDx = b.sStockIDx"
-                + "  LEFT JOIN Brand c ON b.sBrandIDx = c.sBrandIDx"
-                + "  LEFT JOIN Model d ON b.sModelIDx = d.sModelIDx"
-                + "  LEFT JOIN Color e ON b.sColorIDx = e.sColorIDx"
-                + "  LEFT JOIN Measure f ON b.sMeasurID = f.sMeasurID"
-                + "  LEFT JOIN Model_Variant g ON b.sVrntIDxx = g.sVrntIDxx"
-                + "  LEFT JOIN Inv_Supplier ba ON b.sStockIDx = ba.sStockIDx "
-                + "  LEFT JOIN Inv_Master bb ON b.sStockIDx = bb.sStockIDx AND a.sIndstCdx = bb.sIndstCdx "
-                + "  LEFT JOIN Branch bc ON bb.sBranchCd = bc.sBranchCd";
+                + " INNER JOIN Inventory b ON b.sStockIDx = a.sStockIDx"
+                + (lsInd != null ? " AND b.sIndstCdx = " + SQLUtil.toSQL(lsInd) : "")
+                + (lsCat != null ? " AND b.sCategCd1 = " + SQLUtil.toSQL(lsCat) : "")
+                + " LEFT JOIN Inv_Master bb ON bb.sStockIDx = a.sStockIDx"
+                + "      AND bb.sBranchCd = a.sBranchCd"
+                + "      AND bb.sIndstCdx = a.sIndstCdx"
+                + " LEFT JOIN Brand c ON c.sBrandIDx = b.sBrandIDx"
+                + " LEFT JOIN Model d ON d.sModelIDx = b.sModelIDx"
+                + " LEFT JOIN Color e ON e.sColorIDx = b.sColorIDx"
+                + " LEFT JOIN Measure f ON f.sMeasurID = b.sMeasurID"
+                + " LEFT JOIN Model_Variant g ON g.sVrntIDxx = b.sVrntIDxx"
+                + " LEFT JOIN Branch bc ON bc.sBranchCd = a.sBranchCd";
         return lsSQL;
     }
 
@@ -1471,5 +1551,14 @@ public class InventoryBrowse {
                 + "  LEFT JOIN Branch bc ON bb.sBranchCd = bc.sBranchCd";
 //                + "         ORDER BY xSerialNme DESC, sBarcodex ASC, nQtyOnHnd DESC";
         return lsSQL;
+    }
+
+    public String getSQ_BrowseSalesStock() {
+        return "SELECT cb.sSerialID"
+                + " FROM Sales_Master ca"
+                + " LEFT JOIN Sales_Detail cb ON ca.sTransNox = cb.sTransNox"
+                + " WHERE ca.cTranStat IN ('0','1','2','6')"
+                + " AND cb.sSerialID IS NOT NULL"
+                + " AND cb.sSerialID <> ''";
     }
 }

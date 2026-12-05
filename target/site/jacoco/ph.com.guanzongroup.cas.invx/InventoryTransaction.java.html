@@ -430,7 +430,7 @@ public class InventoryTransaction {
 <span class="nc" id="L430">        String lcSoldStat = loRS.getString(&quot;cSoldStat&quot;);</span>
 <span class="nc" id="L431">        String lcLocation = loRS.getString(&quot;cLocation&quot;);</span>
 <span class="nc" id="L432">        String lcConditnx = loRS.getString(&quot;cConditnx&quot;);</span>
-<span class="nc bnc" id="L433" title="All 10 branches missed.">        switch(psSourceCD){</span>
+<span class="nc bnc" id="L433" title="All 11 branches missed.">        switch(psSourceCD){</span>
             case InvTransCons.IMPOUND:
                 //Warehouse/Customer
 <span class="nc" id="L436">                lcConditnx = &quot;1&quot;;</span>
@@ -514,15 +514,23 @@ public class InventoryTransaction {
                 else{
 <span class="nc" id="L515">                    lcLocation = &quot;2&quot;;</span>
                 }
+<span class="nc" id="L517">                break;</span>
+            case InvTransCons.INVENTORY_ADJUSTMENT:   //Added by Arsiela 12-01-2026 (cas-inv)
+<span class="nc bnc" id="L519" title="All 2 branches missed.">                if(pbIsReverse){</span>
+<span class="nc" id="L520">                    lcLocation = &quot;3&quot;;</span>
+                }
+                else{
+<span class="nc bnc" id="L523" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
+                }
                 break;
         }
         
         //add entry for the serialif(
-<span class="nc" id="L521">        SerialEntry loSerial = </span>
+<span class="nc" id="L529">        SerialEntry loSerial = </span>
                 new SerialEntry(
                           fsIndstCdx
-<span class="nc" id="L524">                        , loRS.getString(&quot;sStockIDx&quot;)</span>
-<span class="nc" id="L525">                        , loRS.getString(&quot;sWHouseID&quot;)</span>
+<span class="nc" id="L532">                        , loRS.getString(&quot;sStockIDx&quot;)</span>
+<span class="nc" id="L533">                        , loRS.getString(&quot;sWHouseID&quot;)</span>
                         , fsSerialID
                         , fbWithOrdr
                         , lcConditnx
@@ -530,269 +538,269 @@ public class InventoryTransaction {
                         , lcLocation
                         , fnUnitPrice
                         , fnUnitPrice);
-<span class="nc" id="L533">        paSerialEntry.add(loSerial);</span>
+<span class="nc" id="L541">        paSerialEntry.add(loSerial);</span>
 
         DetailEntry loDetail; 
-<span class="nc" id="L536">        loDetail = new DetailEntry(</span>
+<span class="nc" id="L544">        loDetail = new DetailEntry(</span>
                   fsIndstCdx
-<span class="nc" id="L538">                , loRS.getString(&quot;sStockIDx&quot;)</span>
-<span class="nc bnc" id="L539" title="All 2 branches missed.">                , loRS.getString(&quot;sWHouseID&quot;)</span>
+<span class="nc" id="L546">                , loRS.getString(&quot;sStockIDx&quot;)</span>
+<span class="nc bnc" id="L547" title="All 2 branches missed.">                , loRS.getString(&quot;sWHouseID&quot;)</span>
                 , 1
                 , fbWithOrdr ? 1 : 0
                 , null
                 , lcConditnx
-<span class="nc" id="L544">                , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
+<span class="nc" id="L552">                , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
                 , fnUnitPrice);
 
-<span class="nc bnc" id="L547" title="All 2 branches missed.">        if(paDetailEntry.isEmpty()){</span>
-<span class="nc" id="L548">            paDetailEntry.add(loDetail);</span>
+<span class="nc bnc" id="L555" title="All 2 branches missed.">        if(paDetailEntry.isEmpty()){</span>
+<span class="nc" id="L556">            paDetailEntry.add(loDetail);</span>
         }
         else{
             // Search and update or add
-<span class="nc" id="L552">            Optional&lt;DetailEntry&gt; match = paDetailEntry.stream()</span>
-<span class="nc bnc" id="L553" title="All 2 branches missed.">                .filter(p -&gt; p.psIndstCdx.equalsIgnoreCase(loDetail.psIndstCdx) </span>
-<span class="nc bnc" id="L554" title="All 2 branches missed.">                          &amp;&amp; p.psStockIDx.equalsIgnoreCase(loDetail.psStockIDx)</span>
-<span class="nc bnc" id="L555" title="All 2 branches missed.">                          &amp;&amp; p.psWHouseID.equalsIgnoreCase(loDetail.psWHouseID)</span>
-<span class="nc bnc" id="L556" title="All 2 branches missed.">                          &amp;&amp; p.pcConditnx.equalsIgnoreCase(loDetail.pcConditnx))</span>
-<span class="nc" id="L557">                .findFirst();</span>
+<span class="nc" id="L560">            Optional&lt;DetailEntry&gt; match = paDetailEntry.stream()</span>
+<span class="nc bnc" id="L561" title="All 2 branches missed.">                .filter(p -&gt; p.psIndstCdx.equalsIgnoreCase(loDetail.psIndstCdx) </span>
+<span class="nc bnc" id="L562" title="All 2 branches missed.">                          &amp;&amp; p.psStockIDx.equalsIgnoreCase(loDetail.psStockIDx)</span>
+<span class="nc bnc" id="L563" title="All 2 branches missed.">                          &amp;&amp; p.psWHouseID.equalsIgnoreCase(loDetail.psWHouseID)</span>
+<span class="nc bnc" id="L564" title="All 2 branches missed.">                          &amp;&amp; p.pcConditnx.equalsIgnoreCase(loDetail.pcConditnx))</span>
+<span class="nc" id="L565">                .findFirst();</span>
 
-<span class="nc bnc" id="L559" title="All 2 branches missed.">            if (match.isPresent()) {</span>
+<span class="nc bnc" id="L567" title="All 2 branches missed.">            if (match.isPresent()) {</span>
                 // Update the fields
-<span class="nc" id="L561">                match.get().pnQuantity += loDetail.pnQuantity;</span>
-<span class="nc" id="L562">                match.get().pnOrderQty += loDetail.pnOrderQty;</span>
+<span class="nc" id="L569">                match.get().pnQuantity += loDetail.pnQuantity;</span>
+<span class="nc" id="L570">                match.get().pnOrderQty += loDetail.pnOrderQty;</span>
             } else {
                 // Add new product
-<span class="nc" id="L565">                paDetailEntry.add(loDetail);</span>
+<span class="nc" id="L573">                paDetailEntry.add(loDetail);</span>
             }
         }
 
         //perform testing of accuracy of data extracted here
         do{
-<span class="nc bnc" id="L571" title="All 2 branches missed.">        }while(loRS.next());</span>
-<span class="nc" id="L572">    }</span>
+<span class="nc bnc" id="L579" title="All 2 branches missed.">        }while(loRS.next());</span>
+<span class="nc" id="L580">    }</span>
     
     public void saveTransaction() throws SQLException, GuanzonException{
-<span class="nc bnc" id="L575" title="All 2 branches missed.">        for (DetailEntry loDetail : paDetailEntry) {</span>
-<span class="nc" id="L576">            String lsSQL = &quot;SELECT *&quot; + </span>
+<span class="nc bnc" id="L583" title="All 2 branches missed.">        for (DetailEntry loDetail : paDetailEntry) {</span>
+<span class="nc" id="L584">            String lsSQL = &quot;SELECT *&quot; + </span>
                           &quot; FROM Inv_Master&quot; +
-<span class="nc" id="L578">                          &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
-<span class="nc" id="L579">                            &quot; AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) +</span>
-<span class="nc" id="L580">                            &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +</span>
-<span class="nc" id="L581">                            &quot; AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx); </span>
-<span class="nc" id="L582">            ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
+<span class="nc" id="L586">                          &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L587">                            &quot; AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) +</span>
+<span class="nc" id="L588">                            &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +</span>
+<span class="nc" id="L589">                            &quot; AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx); </span>
+<span class="nc" id="L590">            ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
             
             int lnLedgerNo;
             
             //Create the record if it does not exist
-<span class="nc bnc" id="L587" title="All 2 branches missed.">            if(!loRS.next()){</span>
-<span class="nc" id="L588">                lsSQL = &quot;INSERT INTO Inv_Master SET&quot; + </span>
-<span class="nc" id="L589">                        &quot;  sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
-<span class="nc" id="L590">                        &quot;, sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) + </span>
-<span class="nc" id="L591">                        &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loDetail.psWHouseID) +  </span>
-<span class="nc" id="L592">                        &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +  </span>
-<span class="nc" id="L593">                        &quot;, sLocatnID = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
-<span class="nc" id="L594">                        &quot;, sBinNumbr = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
-<span class="nc" id="L595">                        &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +  </span>
-<span class="nc" id="L596">                        &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +  </span>
-<span class="nc" id="L597">                        &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L598">                        &quot;, nQtyOnHnd = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L599">                        &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L600">                        &quot;, nMinLevel = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L601">                        &quot;, nMaxLevel = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L602">                        &quot;, nAvgMonSl = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L603">                        &quot;, nAvgCostx = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L604">                        &quot;, cClassify = &quot; + SQLUtil.toSQL(&quot;F&quot;) +  </span>
-<span class="nc" id="L605">                        &quot;, nBackOrdr = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L606">                        &quot;, nResvOrdr = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L607">                        &quot;, nFloatQty = &quot; + SQLUtil.toSQL(0) +  </span>
-<span class="nc" id="L608">                        &quot;, cPrimaryx = &quot; + SQLUtil.toSQL(&quot;0&quot;) +  </span>
-<span class="nc" id="L609">                        &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +  </span>
-<span class="nc" id="L610">                        &quot;, sPayLoadx = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
-<span class="nc" id="L611">                        &quot;, cRecdStat = &quot; + SQLUtil.toSQL(&quot;1&quot;) +</span>
-<span class="nc" id="L612">                        &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
-<span class="nc" id="L613">                        &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
+<span class="nc bnc" id="L595" title="All 2 branches missed.">            if(!loRS.next()){</span>
+<span class="nc" id="L596">                lsSQL = &quot;INSERT INTO Inv_Master SET&quot; + </span>
+<span class="nc" id="L597">                        &quot;  sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L598">                        &quot;, sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) + </span>
+<span class="nc" id="L599">                        &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loDetail.psWHouseID) +  </span>
+<span class="nc" id="L600">                        &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +  </span>
+<span class="nc" id="L601">                        &quot;, sLocatnID = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
+<span class="nc" id="L602">                        &quot;, sBinNumbr = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
+<span class="nc" id="L603">                        &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +  </span>
+<span class="nc" id="L604">                        &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +  </span>
+<span class="nc" id="L605">                        &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L606">                        &quot;, nQtyOnHnd = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L607">                        &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L608">                        &quot;, nMinLevel = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L609">                        &quot;, nMaxLevel = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L610">                        &quot;, nAvgMonSl = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L611">                        &quot;, nAvgCostx = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L612">                        &quot;, cClassify = &quot; + SQLUtil.toSQL(&quot;F&quot;) +  </span>
+<span class="nc" id="L613">                        &quot;, nBackOrdr = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L614">                        &quot;, nResvOrdr = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L615">                        &quot;, nFloatQty = &quot; + SQLUtil.toSQL(0) +  </span>
+<span class="nc" id="L616">                        &quot;, cPrimaryx = &quot; + SQLUtil.toSQL(&quot;0&quot;) +  </span>
+<span class="nc" id="L617">                        &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +  </span>
+<span class="nc" id="L618">                        &quot;, sPayLoadx = &quot; + SQLUtil.toSQL(&quot;&quot;) +  </span>
+<span class="nc" id="L619">                        &quot;, cRecdStat = &quot; + SQLUtil.toSQL(&quot;1&quot;) +</span>
+<span class="nc" id="L620">                        &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
+<span class="nc" id="L621">                        &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
                         
-<span class="nc" id="L615">                poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L623">                poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
 
-<span class="nc" id="L617">                lnLedgerNo = 1;</span>
+<span class="nc" id="L625">                lnLedgerNo = 1;</span>
             } else {
-<span class="nc" id="L619">                lsSQL = &quot;&quot;;</span>
+<span class="nc" id="L627">                lsSQL = &quot;&quot;;</span>
 
-<span class="nc" id="L621">                if ((InvTransCons.BRANCH_TRANSFER_ACCEPTANCE + &quot;»&quot;</span>
+<span class="nc" id="L629">                if ((InvTransCons.BRANCH_TRANSFER_ACCEPTANCE + &quot;»&quot;</span>
                         + InvTransCons.PURCHASE_RECEIVING+ &quot;»&quot;
-<span class="nc bnc" id="L623" title="All 2 branches missed.">                        + InvTransCons.BRANCH_TRANSFER).toUpperCase().contains(psSourceCD.toUpperCase())) {</span>
-<span class="nc" id="L624">                    List&lt;String&gt; setClauses = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L631" title="All 2 branches missed.">                        + InvTransCons.BRANCH_TRANSFER).toUpperCase().contains(psSourceCD.toUpperCase())) {</span>
+<span class="nc" id="L632">                    List&lt;String&gt; setClauses = new ArrayList&lt;&gt;();</span>
 
-<span class="nc bnc" id="L626" title="All 2 branches missed.">                    if (loRS.getDate(&quot;dAcquired&quot;) == null) {</span>
-<span class="nc" id="L627">                        setClauses.add(&quot;dAcquired = &quot; + SQLUtil.toSQL(pdTranDate));</span>
+<span class="nc bnc" id="L634" title="All 2 branches missed.">                    if (loRS.getDate(&quot;dAcquired&quot;) == null) {</span>
+<span class="nc" id="L635">                        setClauses.add(&quot;dAcquired = &quot; + SQLUtil.toSQL(pdTranDate));</span>
                     }
-<span class="nc bnc" id="L629" title="All 2 branches missed.">                    if (loRS.getDate(&quot;dBegInvxx&quot;) == null) {</span>
-<span class="nc" id="L630">                        setClauses.add(&quot;dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate));</span>
+<span class="nc bnc" id="L637" title="All 2 branches missed.">                    if (loRS.getDate(&quot;dBegInvxx&quot;) == null) {</span>
+<span class="nc" id="L638">                        setClauses.add(&quot;dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate));</span>
                     }
 
-<span class="nc bnc" id="L633" title="All 2 branches missed.">                    if (!setClauses.isEmpty()) {</span>
-<span class="nc" id="L634">                        lsSQL = &quot;UPDATE Inv_Master SET &quot;</span>
-<span class="nc" id="L635">                                + String.join(&quot;, &quot;, setClauses)</span>
-<span class="nc" id="L636">                                + &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD)</span>
-<span class="nc" id="L637">                                + &quot;   AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx)</span>
-<span class="nc" id="L638">                                + &quot;   AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx)</span>
-<span class="nc" id="L639">                                + &quot;   AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx);</span>
+<span class="nc bnc" id="L641" title="All 2 branches missed.">                    if (!setClauses.isEmpty()) {</span>
+<span class="nc" id="L642">                        lsSQL = &quot;UPDATE Inv_Master SET &quot;</span>
+<span class="nc" id="L643">                                + String.join(&quot;, &quot;, setClauses)</span>
+<span class="nc" id="L644">                                + &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD)</span>
+<span class="nc" id="L645">                                + &quot;   AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx)</span>
+<span class="nc" id="L646">                                + &quot;   AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx)</span>
+<span class="nc" id="L647">                                + &quot;   AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx);</span>
 
-<span class="nc" id="L641">                        poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, loDetail.psIndstCdx); </span>
+<span class="nc" id="L649">                        poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, loDetail.psIndstCdx); </span>
                     }
                 }
 
-<span class="nc" id="L645">                lnLedgerNo = loRS.getInt(&quot;nLedgerNo&quot;) + 1;</span>
+<span class="nc" id="L653">                lnLedgerNo = loRS.getInt(&quot;nLedgerNo&quot;) + 1;</span>
             }
 
                 
             //initialize variable to use in determining the type of changes in the stock
-<span class="nc" id="L650">            double lnQtyInxxx = 0;</span>
-<span class="nc" id="L651">            double lnQtyOutxx = 0;</span>
-<span class="nc" id="L652">            double lnQtyIssue = 0;</span>
-<span class="nc" id="L653">            double lnQtyOrder = 0;        </span>
+<span class="nc" id="L658">            double lnQtyInxxx = 0;</span>
+<span class="nc" id="L659">            double lnQtyOutxx = 0;</span>
+<span class="nc" id="L660">            double lnQtyIssue = 0;</span>
+<span class="nc" id="L661">            double lnQtyOrder = 0;        </span>
 
-<span class="nc bnc" id="L655" title="All 2 branches missed.">            if(pbIsReverse){</span>
+<span class="nc bnc" id="L663" title="All 2 branches missed.">            if(pbIsReverse){</span>
                 //identify the type of changes in the stock(quantity/order)
-<span class="nc bnc" id="L657" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc bnc" id="L665" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
                     //lnQtyInxxx += loDetail.pnQuantity;
-<span class="nc" id="L659">                    lnQtyOutxx += loDetail.pnQuantity;</span>
+<span class="nc" id="L667">                    lnQtyOutxx += loDetail.pnQuantity;</span>
                 } 
-<span class="nc bnc" id="L661" title="All 2 branches missed.">                if(InvTransCons.getCreditTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc bnc" id="L669" title="All 2 branches missed.">                if(InvTransCons.getCreditTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
                     //lnQtyOutxx += loDetail.pnQuantity;
-<span class="nc" id="L663">                    lnQtyInxxx += loDetail.pnQuantity;</span>
+<span class="nc" id="L671">                    lnQtyInxxx += loDetail.pnQuantity;</span>
                 }
 
-<span class="nc bnc" id="L666" title="All 2 branches missed.">                if(InvTransCons.getIssOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc bnc" id="L674" title="All 2 branches missed.">                if(InvTransCons.getIssOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
                     //lnQtyIssue += loDetail.pnOrderQty;
-<span class="nc" id="L668">                    lnQtyIssue -= loDetail.pnOrderQty;</span>
+<span class="nc" id="L676">                    lnQtyIssue -= loDetail.pnOrderQty;</span>
                 }
 
-<span class="nc bnc" id="L671" title="All 2 branches missed.">                if(InvTransCons.getIssOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc bnc" id="L679" title="All 2 branches missed.">                if(InvTransCons.getIssOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
                     //lnQtyIssue -= loDetail.pnOrderQty;
-<span class="nc" id="L673">                    lnQtyIssue += loDetail.pnOrderQty;</span>
+<span class="nc" id="L681">                    lnQtyIssue += loDetail.pnOrderQty;</span>
                 }
 
-<span class="nc bnc" id="L676" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc bnc" id="L684" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
                     //lnQtyOrder += loDetail.pnOrderQty;
-<span class="nc" id="L678">                    lnQtyOrder -= loDetail.pnOrderQty;</span>
+<span class="nc" id="L686">                    lnQtyOrder -= loDetail.pnOrderQty;</span>
                 }
 
-<span class="nc bnc" id="L681" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc bnc" id="L689" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
                     //lnQtyOrder -= loDetail.pnOrderQty;
-<span class="nc" id="L683">                    lnQtyOrder += loDetail.pnOrderQty;</span>
+<span class="nc" id="L691">                    lnQtyOrder += loDetail.pnOrderQty;</span>
                 }
             }
             else{
                 //identify the type of changes in the stock(quantity/order)
-<span class="nc bnc" id="L688" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
-<span class="nc" id="L689">                    lnQtyInxxx += loDetail.pnQuantity;</span>
+<span class="nc bnc" id="L696" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L697">                    lnQtyInxxx += loDetail.pnQuantity;</span>
                 } 
 
-<span class="nc bnc" id="L692" title="All 2 branches missed.">                if(InvTransCons.getCreditTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
-<span class="nc" id="L693">                    lnQtyOutxx += loDetail.pnQuantity;</span>
+<span class="nc bnc" id="L700" title="All 2 branches missed.">                if(InvTransCons.getCreditTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L701">                    lnQtyOutxx += loDetail.pnQuantity;</span>
                 }
 
-<span class="nc bnc" id="L696" title="All 2 branches missed.">                if(InvTransCons.getIssOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
-<span class="nc" id="L697">                    lnQtyIssue += loDetail.pnOrderQty;</span>
+<span class="nc bnc" id="L704" title="All 2 branches missed.">                if(InvTransCons.getIssOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L705">                    lnQtyIssue += loDetail.pnOrderQty;</span>
                 }
 
-<span class="nc bnc" id="L700" title="All 2 branches missed.">                if(InvTransCons.getIssOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
-<span class="nc" id="L701">                    lnQtyIssue -= loDetail.pnOrderQty;</span>
+<span class="nc bnc" id="L708" title="All 2 branches missed.">                if(InvTransCons.getIssOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L709">                    lnQtyIssue -= loDetail.pnOrderQty;</span>
                 }
 
-<span class="nc bnc" id="L704" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
-<span class="nc" id="L705">                    lnQtyOrder += loDetail.pnOrderQty;</span>
+<span class="nc bnc" id="L712" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderDebit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L713">                    lnQtyOrder += loDetail.pnOrderQty;</span>
                 }
 
-<span class="nc bnc" id="L708" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
-<span class="nc" id="L709">                    lnQtyOrder -= loDetail.pnOrderQty;</span>
+<span class="nc bnc" id="L716" title="All 2 branches missed.">                if(InvTransCons.getRecvOrderCredit().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
+<span class="nc" id="L717">                    lnQtyOrder -= loDetail.pnOrderQty;</span>
                 }
             }
 
             //Update Inv_Master
-<span class="nc" id="L714">            lsSQL = &quot;UPDATE Inv_Master SET&quot; + </span>
-<span class="nc" id="L715">                        &quot;  nQtyOnHnd = nQtyOnHnd + &quot; + SQLUtil.toSQL(lnQtyInxxx - lnQtyOutxx) +</span>
-<span class="nc" id="L716">                        &quot;, nBackOrdr = nBackOrdr + &quot; + SQLUtil.toSQL(lnQtyOrder) + </span>
-<span class="nc bnc" id="L717" title="All 2 branches missed.">                        &quot;, nResvOrdr = nResvOrdr + &quot; + SQLUtil.toSQL(lnQtyIssue) + </span>
-<span class="nc bnc" id="L718" title="All 2 branches missed.">                        (lnLedgerNo == 1 &amp;&amp; InvTransCons.PURCHASE_RECEIVING.toUpperCase().contains(psSourceCD.toUpperCase()) ? </span>
-<span class="nc" id="L719">                            &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
-<span class="nc" id="L720">                            &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
-<span class="nc" id="L721">                            &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) : &quot;&quot;) +</span>
-<span class="nc" id="L722">                        &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
-<span class="nc" id="L723">                        &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
-<span class="nc" id="L724">                        &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate()) +</span>
-<span class="nc" id="L725">                    &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
-<span class="nc" id="L726">                        &quot; AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) +</span>
-<span class="nc" id="L727">                        &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +</span>
-<span class="nc" id="L728">                        &quot; AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx); </span>
+<span class="nc" id="L722">            lsSQL = &quot;UPDATE Inv_Master SET&quot; + </span>
+<span class="nc" id="L723">                        &quot;  nQtyOnHnd = nQtyOnHnd + &quot; + SQLUtil.toSQL(lnQtyInxxx - lnQtyOutxx) +</span>
+<span class="nc" id="L724">                        &quot;, nBackOrdr = nBackOrdr + &quot; + SQLUtil.toSQL(lnQtyOrder) + </span>
+<span class="nc bnc" id="L725" title="All 2 branches missed.">                        &quot;, nResvOrdr = nResvOrdr + &quot; + SQLUtil.toSQL(lnQtyIssue) + </span>
+<span class="nc bnc" id="L726" title="All 2 branches missed.">                        (lnLedgerNo == 1 &amp;&amp; InvTransCons.PURCHASE_RECEIVING.toUpperCase().contains(psSourceCD.toUpperCase()) ? </span>
+<span class="nc" id="L727">                            &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L728">                            &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L729">                            &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) : &quot;&quot;) +</span>
+<span class="nc" id="L730">                        &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L731">                        &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
+<span class="nc" id="L732">                        &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate()) +</span>
+<span class="nc" id="L733">                    &quot; WHERE sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L734">                        &quot; AND sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) +</span>
+<span class="nc" id="L735">                        &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +</span>
+<span class="nc" id="L736">                        &quot; AND cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx); </span>
 
-<span class="nc" id="L730">            poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L738">            poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
 
-<span class="nc" id="L732">            lsSQL = &quot;INSERT INTO Inv_Ledger&quot; +</span>
-<span class="nc" id="L733">                   &quot; SET sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
-<span class="nc" id="L734">                      &quot;, sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) + </span>
-<span class="nc" id="L735">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loDetail.psWHouseID) +  </span>
-<span class="nc" id="L736">                      &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +  </span>
-<span class="nc" id="L737">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
-<span class="nc" id="L738">                      &quot;, dTransact = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
-<span class="nc" id="L739">                      &quot;, sSourceCD = &quot; + SQLUtil.toSQL(psSourceCD) +</span>
-<span class="nc" id="L740">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
-<span class="nc" id="L741">                      &quot;, nQtyInxxx = &quot; + SQLUtil.toSQL(lnQtyInxxx) +</span>
-<span class="nc" id="L742">                      &quot;, nQtyOutxx = &quot; + SQLUtil.toSQL(lnQtyOutxx) +</span>
-<span class="nc" id="L743">                      &quot;, nQtyOrder = &quot; + SQLUtil.toSQL(lnQtyOrder) +</span>
-<span class="nc" id="L744">                      &quot;, nQtyIssue = &quot; + SQLUtil.toSQL(lnQtyIssue) +</span>
-<span class="nc" id="L745">                      &quot;, nPurPrice = &quot; + SQLUtil.toSQL(loDetail.pnPurPrice) +</span>
-<span class="nc" id="L746">                      &quot;, nUnitPrce = &quot; + SQLUtil.toSQL(loDetail.pnUnitPrce) +</span>
-<span class="nc bnc" id="L747" title="All 2 branches missed.">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +</span>
-<span class="nc" id="L748">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
-<span class="nc" id="L749">                      &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
-<span class="nc" id="L750">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
-<span class="nc" id="L751">            poDriver.executeQuery(lsSQL, &quot;Inv_Ledger&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
-<span class="nc" id="L752">        }</span>
+<span class="nc" id="L740">            lsSQL = &quot;INSERT INTO Inv_Ledger&quot; +</span>
+<span class="nc" id="L741">                   &quot; SET sBranchCd = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L742">                      &quot;, sStockIDx = &quot; + SQLUtil.toSQL(loDetail.psStockIDx) + </span>
+<span class="nc" id="L743">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loDetail.psWHouseID) +  </span>
+<span class="nc" id="L744">                      &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loDetail.psIndstCdx) +  </span>
+<span class="nc" id="L745">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L746">                      &quot;, dTransact = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L747">                      &quot;, sSourceCD = &quot; + SQLUtil.toSQL(psSourceCD) +</span>
+<span class="nc" id="L748">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
+<span class="nc" id="L749">                      &quot;, nQtyInxxx = &quot; + SQLUtil.toSQL(lnQtyInxxx) +</span>
+<span class="nc" id="L750">                      &quot;, nQtyOutxx = &quot; + SQLUtil.toSQL(lnQtyOutxx) +</span>
+<span class="nc" id="L751">                      &quot;, nQtyOrder = &quot; + SQLUtil.toSQL(lnQtyOrder) +</span>
+<span class="nc" id="L752">                      &quot;, nQtyIssue = &quot; + SQLUtil.toSQL(lnQtyIssue) +</span>
+<span class="nc" id="L753">                      &quot;, nPurPrice = &quot; + SQLUtil.toSQL(loDetail.pnPurPrice) +</span>
+<span class="nc" id="L754">                      &quot;, nUnitPrce = &quot; + SQLUtil.toSQL(loDetail.pnUnitPrce) +</span>
+<span class="nc bnc" id="L755" title="All 2 branches missed.">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +</span>
+<span class="nc" id="L756">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
+<span class="nc" id="L757">                      &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
+<span class="nc" id="L758">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
+<span class="nc" id="L759">            poDriver.executeQuery(lsSQL, &quot;Inv_Ledger&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L760">        }</span>
         
-<span class="nc bnc" id="L754" title="All 2 branches missed.">        for (SerialEntry loSerial : paSerialEntry) {</span>
-<span class="nc" id="L755">            String lsSQL = &quot;SELECT *&quot; +</span>
+<span class="nc bnc" id="L762" title="All 2 branches missed.">        for (SerialEntry loSerial : paSerialEntry) {</span>
+<span class="nc" id="L763">            String lsSQL = &quot;SELECT *&quot; +</span>
                           &quot; FROM Inv_Serial&quot; +
-<span class="nc" id="L757">                          &quot; WHERE sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
-<span class="nc" id="L758">                            &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx);</span>
-<span class="nc" id="L759">            ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
+<span class="nc" id="L765">                          &quot; WHERE sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
+<span class="nc" id="L766">                            &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx);</span>
+<span class="nc" id="L767">            ResultSet loRS = poDriver.executeQuery(lsSQL);</span>
 
-<span class="nc bnc" id="L761" title="All 2 branches missed.">            if(!loRS.next()){</span>
+<span class="nc bnc" id="L769" title="All 2 branches missed.">            if(!loRS.next()){</span>
                 //throw new GuanzonException(GuanzonException.GE_NOTFOUND_EXCEPTION, &quot;Inventory serial does not exist!&quot;);
-<span class="nc" id="L763">                throw new GuanzonException(GuanzonException.GE_HOSTNAME_EXCEPTION);</span>
+<span class="nc" id="L771">                throw new GuanzonException(GuanzonException.GE_HOSTNAME_EXCEPTION);</span>
             }
 
-<span class="nc" id="L766">            int lnLedgerNo = loRS.getInt(&quot;nLedgerNo&quot;) + 1;</span>
+<span class="nc" id="L774">            int lnLedgerNo = loRS.getInt(&quot;nLedgerNo&quot;) + 1;</span>
             
-<span class="nc" id="L768">            lsSQL = &quot;UPDATE Inv_Serial&quot; +</span>
-<span class="nc" id="L769">                   &quot; SET sBranchCD = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
-<span class="nc" id="L770">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loSerial.psWHouseID) +</span>
-<span class="nc" id="L771">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
-<span class="nc" id="L772">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
-<span class="nc" id="L773">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
-<span class="nc" id="L774">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate()) +</span>
-<span class="nc" id="L775">                   &quot; WHERE sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
-<span class="nc" id="L776">                     &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx);</span>
-<span class="nc" id="L777">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L776">            lsSQL = &quot;UPDATE Inv_Serial&quot; +</span>
+<span class="nc" id="L777">                   &quot; SET sBranchCD = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L778">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loSerial.psWHouseID) +</span>
+<span class="nc" id="L779">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L780">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
+<span class="nc" id="L781">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
+<span class="nc" id="L782">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate()) +</span>
+<span class="nc" id="L783">                   &quot; WHERE sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
+<span class="nc" id="L784">                     &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx);</span>
+<span class="nc" id="L785">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
             
-<span class="nc" id="L779">            lsSQL = &quot;INSERT INTO Inv_Serial_Ledger&quot; +</span>
-<span class="nc" id="L780">                   &quot; SET sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
-<span class="nc" id="L781">                      &quot;, sBranchCD = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
-<span class="nc" id="L782">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loSerial.psWHouseID) +</span>
-<span class="nc" id="L783">                      &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx) +</span>
-<span class="nc" id="L784">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
-<span class="nc" id="L785">                      &quot;, dTransact = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
-<span class="nc" id="L786">                      &quot;, sSourceCd = &quot; + SQLUtil.toSQL(psSourceCD) +</span>
-<span class="nc" id="L787">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
-<span class="nc" id="L788">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
-<span class="nc" id="L789">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loSerial.pcConditnx) +</span>
-<span class="nc bnc" id="L790" title="All 2 branches missed.">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
-<span class="nc" id="L791">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
-<span class="nc" id="L792">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
-<span class="nc" id="L793">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
-<span class="nc" id="L794">        }</span>
-<span class="nc" id="L795">    }</span>
+<span class="nc" id="L787">            lsSQL = &quot;INSERT INTO Inv_Serial_Ledger&quot; +</span>
+<span class="nc" id="L788">                   &quot; SET sSerialID = &quot; + SQLUtil.toSQL(loSerial.psSerialID) +</span>
+<span class="nc" id="L789">                      &quot;, sBranchCD = &quot; + SQLUtil.toSQL(psBranchCD) +</span>
+<span class="nc" id="L790">                      &quot;, sWHouseID = &quot; + SQLUtil.toSQL(loSerial.psWHouseID) +</span>
+<span class="nc" id="L791">                      &quot;, sIndstCdx = &quot; + SQLUtil.toSQL(loSerial.psIndstCdx) +</span>
+<span class="nc" id="L792">                      &quot;, nLedgerNo = &quot; + SQLUtil.toSQL(lnLedgerNo) +</span>
+<span class="nc" id="L793">                      &quot;, dTransact = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
+<span class="nc" id="L794">                      &quot;, sSourceCd = &quot; + SQLUtil.toSQL(psSourceCD) +</span>
+<span class="nc" id="L795">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
+<span class="nc" id="L796">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
+<span class="nc" id="L797">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loSerial.pcConditnx) +</span>
+<span class="nc bnc" id="L798" title="All 2 branches missed.">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
+<span class="nc" id="L799">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
+<span class="nc" id="L800">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
+<span class="nc" id="L801">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
+<span class="nc" id="L802">        }</span>
+<span class="nc" id="L803">    }</span>
     
     private class DetailEntry{
         public String psIndstCdx;
@@ -805,17 +813,17 @@ public class InventoryTransaction {
         public double pnPurPrice;
         public double pnUnitPrce;
         
-<span class="nc" id="L808">        public DetailEntry(String fsIndstCdx, String fsStockIDx, String fsWHouseID, double fnQuantity, double fnOrderQty, Date fdExpiryxx, String fcConditnx, double fnPurPrice, double fnUnitPrce){</span>
-<span class="nc" id="L809">            this.psIndstCdx = fsIndstCdx;</span>
-<span class="nc" id="L810">            this.psStockIDx = fsStockIDx;</span>
-<span class="nc" id="L811">            this.psWHouseID = fsWHouseID;</span>
-<span class="nc" id="L812">            this.pnQuantity = fnQuantity;</span>
-<span class="nc" id="L813">            this.pnOrderQty = fnOrderQty;</span>
-<span class="nc" id="L814">            this.pdExpiryxx = fdExpiryxx;</span>
-<span class="nc" id="L815">            this.pcConditnx = fcConditnx;</span>
-<span class="nc" id="L816">            this.pnPurPrice = fnPurPrice;</span>
-<span class="nc" id="L817">            this.pnUnitPrce = fnUnitPrce;</span>
-<span class="nc" id="L818">        }</span>
+<span class="nc" id="L816">        public DetailEntry(String fsIndstCdx, String fsStockIDx, String fsWHouseID, double fnQuantity, double fnOrderQty, Date fdExpiryxx, String fcConditnx, double fnPurPrice, double fnUnitPrce){</span>
+<span class="nc" id="L817">            this.psIndstCdx = fsIndstCdx;</span>
+<span class="nc" id="L818">            this.psStockIDx = fsStockIDx;</span>
+<span class="nc" id="L819">            this.psWHouseID = fsWHouseID;</span>
+<span class="nc" id="L820">            this.pnQuantity = fnQuantity;</span>
+<span class="nc" id="L821">            this.pnOrderQty = fnOrderQty;</span>
+<span class="nc" id="L822">            this.pdExpiryxx = fdExpiryxx;</span>
+<span class="nc" id="L823">            this.pcConditnx = fcConditnx;</span>
+<span class="nc" id="L824">            this.pnPurPrice = fnPurPrice;</span>
+<span class="nc" id="L825">            this.pnUnitPrce = fnUnitPrce;</span>
+<span class="nc" id="L826">        }</span>
     }
     
     private class SerialEntry{
@@ -830,18 +838,18 @@ public class InventoryTransaction {
         public double pnPurPrice;
         public double pnUnitPrce;
 
-<span class="nc" id="L833">        public SerialEntry(String fsIndstCdx, String fsStockIDx, String fsWHouseID, String fsSerialID, boolean fbWithOrdr, String fcConditnx, String fcSoldStat, String fcLocation, double fnPurPrice, double fnUnitPrce){</span>
-<span class="nc" id="L834">            this.psIndstCdx = fsIndstCdx;</span>
-<span class="nc" id="L835">            this.psStockIDx = fsStockIDx;</span>
-<span class="nc" id="L836">            this.psWHouseID = fsWHouseID;</span>
-<span class="nc" id="L837">            this.psSerialID = fsSerialID;</span>
-<span class="nc" id="L838">            this.pbWithOrdr = fbWithOrdr;</span>
-<span class="nc" id="L839">            this.pcConditnx = fcConditnx;</span>
-<span class="nc" id="L840">            this.pcLocation = fcLocation;</span>
-<span class="nc" id="L841">            this.pcSoldStat = fcSoldStat;</span>
-<span class="nc" id="L842">            this.pnPurPrice = fnPurPrice;</span>
-<span class="nc" id="L843">            this.pnUnitPrce = fnUnitPrce;</span>
-<span class="nc" id="L844">        }</span>
+<span class="nc" id="L841">        public SerialEntry(String fsIndstCdx, String fsStockIDx, String fsWHouseID, String fsSerialID, boolean fbWithOrdr, String fcConditnx, String fcSoldStat, String fcLocation, double fnPurPrice, double fnUnitPrce){</span>
+<span class="nc" id="L842">            this.psIndstCdx = fsIndstCdx;</span>
+<span class="nc" id="L843">            this.psStockIDx = fsStockIDx;</span>
+<span class="nc" id="L844">            this.psWHouseID = fsWHouseID;</span>
+<span class="nc" id="L845">            this.psSerialID = fsSerialID;</span>
+<span class="nc" id="L846">            this.pbWithOrdr = fbWithOrdr;</span>
+<span class="nc" id="L847">            this.pcConditnx = fcConditnx;</span>
+<span class="nc" id="L848">            this.pcLocation = fcLocation;</span>
+<span class="nc" id="L849">            this.pcSoldStat = fcSoldStat;</span>
+<span class="nc" id="L850">            this.pnPurPrice = fnPurPrice;</span>
+<span class="nc" id="L851">            this.pnUnitPrce = fnUnitPrce;</span>
+<span class="nc" id="L852">        }</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
