@@ -5,7 +5,7 @@ import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
-import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
 import org.junit.Test;
 
 public class InvControllersTest {
