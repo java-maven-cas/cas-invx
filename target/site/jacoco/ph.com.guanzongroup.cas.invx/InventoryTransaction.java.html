@@ -280,7 +280,7 @@ public class InventoryTransaction {
 <span class="nc bnc" id="L280" title="All 2 branches missed.">            if(InvTransCons.getOrderTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
 <span class="nc" id="L281">                fnOrderQty = fnQuantity;</span>
 <span class="nc" id="L282">                fnQuantity = 0;</span>
-            }
+<span class="nc" id="L283">            }</span>
             else{
                 //Check if item is serialized
 <span class="nc bnc" id="L286" title="All 2 branches missed.">                if(loRS.getString(&quot;cSerialze&quot;).equals(&quot;1&quot;)){</span>
@@ -318,33 +318,33 @@ public class InventoryTransaction {
         DetailEntry loDetail;
 <span class="nc bnc" id="L319" title="All 2 branches missed.">        if(loRS.getString(&quot;sStockIDx&quot;) == null){</span>
 <span class="nc" id="L320">            loDetail = new DetailEntry(</span>
-                      fsIndstCdx
-                    , fsStockIDx
-                    , &quot;001&quot;
-                    , fnQuantity
-                    , fnOrderQty
-                    , null
-                    , fcConditnx
+<span class="nc" id="L321">                      fsIndstCdx</span>
+<span class="nc" id="L322">                    , fsStockIDx</span>
+<span class="nc" id="L323">                    , &quot;001&quot;</span>
+<span class="nc" id="L324">                    , fnQuantity</span>
+<span class="nc" id="L325">                    , fnOrderQty</span>
+<span class="nc" id="L326">                    , null</span>
+<span class="nc" id="L327">                    , fcConditnx</span>
 <span class="nc" id="L328">                    , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
-                    , fnUnitPrice);
-        }
+<span class="nc" id="L329">                    , fnUnitPrice);</span>
+<span class="nc" id="L330">        }</span>
         else{
 <span class="nc" id="L332">            loDetail = new DetailEntry(</span>
-                      fsIndstCdx
-                    , fsStockIDx
+<span class="nc" id="L333">                      fsIndstCdx</span>
+<span class="nc" id="L334">                    , fsStockIDx</span>
 <span class="nc" id="L335">                    , loRS.getString(&quot;sWHouseID&quot;)</span>
-                    , fnQuantity
-                    , fnOrderQty
-                    , null
-                    , fcConditnx
+<span class="nc" id="L336">                    , fnQuantity</span>
+<span class="nc" id="L337">                    , fnOrderQty</span>
+<span class="nc" id="L338">                    , null</span>
+<span class="nc" id="L339">                    , fcConditnx</span>
 <span class="nc" id="L340">                    , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
-                    , fnUnitPrice);
+<span class="nc" id="L341">                    , fnUnitPrice);</span>
         }
         
         //Is this the first entry
 <span class="nc bnc" id="L345" title="All 2 branches missed.">        if(paDetailEntry.isEmpty()){</span>
 <span class="nc" id="L346">            paDetailEntry.add(loDetail);</span>
-        }
+<span class="nc" id="L347">        }</span>
         else{
             // Search and update or add
 <span class="nc" id="L350">            Optional&lt;DetailEntry&gt; match = paDetailEntry.stream()</span>
@@ -358,7 +358,7 @@ public class InventoryTransaction {
                 // Update the quantity and order
 <span class="nc" id="L359">                match.get().pnQuantity += loDetail.pnQuantity;</span>
 <span class="nc" id="L360">                match.get().pnOrderQty += loDetail.pnOrderQty;</span>
-            } else {
+<span class="nc" id="L361">            } else {</span>
                 // Add new product
 <span class="nc" id="L363">                paDetailEntry.add(loDetail);</span>
             }
@@ -396,7 +396,7 @@ public class InventoryTransaction {
 <span class="nc" id="L396">                   &quot; WHERE c.sSerialID = &quot; + SQLUtil.toSQL(fsSerialID) +</span>
 <span class="nc" id="L397">                     &quot; AND c.sIndstCdx = &quot; + SQLUtil.toSQL(fsIndstCdx);</span>
             
-        }
+<span class="nc" id="L399">        }</span>
         else{
 <span class="nc" id="L401">            lsSQL = &quot;SELECT&quot; + </span>
                         &quot;  IFNULL(a.sWHouseID, '001') sWHouseID&quot; + 
@@ -436,7 +436,7 @@ public class InventoryTransaction {
 <span class="nc" id="L436">                lcConditnx = &quot;1&quot;;</span>
 <span class="nc bnc" id="L437" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc" id="L438">                    lcLocation = &quot;3&quot;;</span>
-                }
+<span class="nc" id="L439">                }</span>
                 else{
 <span class="nc bnc" id="L441" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
                 }
@@ -445,7 +445,7 @@ public class InventoryTransaction {
                 //Customer
 <span class="nc bnc" id="L446" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc bnc" id="L447" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
-                }
+<span class="nc" id="L448">                }</span>
                 else{
 <span class="nc" id="L450">                    lcLocation = &quot;3&quot;;</span>
                 }
@@ -457,7 +457,7 @@ public class InventoryTransaction {
                 //Customer
 <span class="nc bnc" id="L458" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc bnc" id="L459" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
-                }
+<span class="nc" id="L460">                }</span>
                 else{
 <span class="nc" id="L462">                    lcLocation = &quot;3&quot;;</span>
                 }
@@ -468,7 +468,7 @@ public class InventoryTransaction {
                 //Warehouse/Branch
 <span class="nc bnc" id="L469" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc" id="L470">                    lcLocation = &quot;3&quot;;</span>
-                }
+<span class="nc" id="L471">                }</span>
                 else{
 <span class="nc bnc" id="L473" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
                 }
@@ -478,7 +478,7 @@ public class InventoryTransaction {
                 //On-Transit
 <span class="nc bnc" id="L479" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc bnc" id="L480" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
-                }
+<span class="nc" id="L481">                }</span>
                 else{
 <span class="nc" id="L483">                    lcLocation = &quot;4&quot;;</span>
                 }
@@ -492,7 +492,7 @@ public class InventoryTransaction {
                 //Warehouse/Branch
 <span class="nc bnc" id="L493" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc" id="L494">                    lcLocation = &quot;2&quot;;</span>
-                }
+<span class="nc" id="L495">                }</span>
                 else{
 <span class="nc bnc" id="L497" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
                 }
@@ -501,7 +501,7 @@ public class InventoryTransaction {
                 //Warehouse/Branch
 <span class="nc bnc" id="L502" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc" id="L503">                    lcLocation = &quot;2&quot;;</span>
-                }
+<span class="nc" id="L504">                }</span>
                 else{
 <span class="nc bnc" id="L506" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
                 }
@@ -510,7 +510,7 @@ public class InventoryTransaction {
                 //Supplier
 <span class="nc bnc" id="L511" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc bnc" id="L512" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
-                }
+<span class="nc" id="L513">                }</span>
                 else{
 <span class="nc" id="L515">                    lcLocation = &quot;2&quot;;</span>
                 }
@@ -518,7 +518,7 @@ public class InventoryTransaction {
             case InvTransCons.INVENTORY_ADJUSTMENT:   //Added by Arsiela 12-01-2026 (cas-inv)
 <span class="nc bnc" id="L519" title="All 2 branches missed.">                if(pbIsReverse){</span>
 <span class="nc" id="L520">                    lcLocation = &quot;3&quot;;</span>
-                }
+<span class="nc" id="L521">                }</span>
                 else{
 <span class="nc bnc" id="L523" title="All 2 branches missed.">                    lcLocation = pbIsWhsexx ? &quot;0&quot; : &quot;1&quot;;</span>
                 }
@@ -527,34 +527,34 @@ public class InventoryTransaction {
         
         //add entry for the serialif(
 <span class="nc" id="L529">        SerialEntry loSerial = </span>
-                new SerialEntry(
-                          fsIndstCdx
+<span class="nc" id="L530">                new SerialEntry(</span>
+<span class="nc" id="L531">                          fsIndstCdx</span>
 <span class="nc" id="L532">                        , loRS.getString(&quot;sStockIDx&quot;)</span>
 <span class="nc" id="L533">                        , loRS.getString(&quot;sWHouseID&quot;)</span>
-                        , fsSerialID
-                        , fbWithOrdr
-                        , lcConditnx
-                        , lcSoldStat
-                        , lcLocation
-                        , fnUnitPrice
-                        , fnUnitPrice);
+<span class="nc" id="L534">                        , fsSerialID</span>
+<span class="nc" id="L535">                        , fbWithOrdr</span>
+<span class="nc" id="L536">                        , lcConditnx</span>
+<span class="nc" id="L537">                        , lcSoldStat</span>
+<span class="nc" id="L538">                        , lcLocation</span>
+<span class="nc" id="L539">                        , fnUnitPrice</span>
+<span class="nc" id="L540">                        , fnUnitPrice);</span>
 <span class="nc" id="L541">        paSerialEntry.add(loSerial);</span>
 
         DetailEntry loDetail; 
 <span class="nc" id="L544">        loDetail = new DetailEntry(</span>
-                  fsIndstCdx
+<span class="nc" id="L545">                  fsIndstCdx</span>
 <span class="nc" id="L546">                , loRS.getString(&quot;sStockIDx&quot;)</span>
-<span class="nc bnc" id="L547" title="All 2 branches missed.">                , loRS.getString(&quot;sWHouseID&quot;)</span>
-                , 1
-                , fbWithOrdr ? 1 : 0
-                , null
-                , lcConditnx
+<span class="nc" id="L547">                , loRS.getString(&quot;sWHouseID&quot;)</span>
+<span class="nc" id="L548">                , 1</span>
+<span class="nc bnc" id="L549" title="All 2 branches missed.">                , fbWithOrdr ? 1 : 0</span>
+<span class="nc" id="L550">                , null</span>
+<span class="nc" id="L551">                , lcConditnx</span>
 <span class="nc" id="L552">                , loRS.getDouble(&quot;nUnitPrce&quot;)</span>
-                , fnUnitPrice);
+<span class="nc" id="L553">                , fnUnitPrice);</span>
 
 <span class="nc bnc" id="L555" title="All 2 branches missed.">        if(paDetailEntry.isEmpty()){</span>
 <span class="nc" id="L556">            paDetailEntry.add(loDetail);</span>
-        }
+<span class="nc" id="L557">        }</span>
         else{
             // Search and update or add
 <span class="nc" id="L560">            Optional&lt;DetailEntry&gt; match = paDetailEntry.stream()</span>
@@ -568,7 +568,7 @@ public class InventoryTransaction {
                 // Update the fields
 <span class="nc" id="L569">                match.get().pnQuantity += loDetail.pnQuantity;</span>
 <span class="nc" id="L570">                match.get().pnOrderQty += loDetail.pnOrderQty;</span>
-            } else {
+<span class="nc" id="L571">            } else {</span>
                 // Add new product
 <span class="nc" id="L573">                paDetailEntry.add(loDetail);</span>
             }
@@ -623,7 +623,7 @@ public class InventoryTransaction {
 <span class="nc" id="L623">                poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
 
 <span class="nc" id="L625">                lnLedgerNo = 1;</span>
-            } else {
+<span class="nc" id="L626">            } else {</span>
 <span class="nc" id="L627">                lsSQL = &quot;&quot;;</span>
 
 <span class="nc" id="L629">                if ((InvTransCons.BRANCH_TRANSFER_ACCEPTANCE + &quot;»&quot;</span>
@@ -690,7 +690,7 @@ public class InventoryTransaction {
                     //lnQtyOrder -= loDetail.pnOrderQty;
 <span class="nc" id="L691">                    lnQtyOrder += loDetail.pnOrderQty;</span>
                 }
-            }
+<span class="nc" id="L693">            }</span>
             else{
                 //identify the type of changes in the stock(quantity/order)
 <span class="nc bnc" id="L696" title="All 2 branches missed.">                if(InvTransCons.getDebitTrans().toUpperCase().contains(psSourceCD.toUpperCase())){</span>
@@ -722,8 +722,8 @@ public class InventoryTransaction {
 <span class="nc" id="L722">            lsSQL = &quot;UPDATE Inv_Master SET&quot; + </span>
 <span class="nc" id="L723">                        &quot;  nQtyOnHnd = nQtyOnHnd + &quot; + SQLUtil.toSQL(lnQtyInxxx - lnQtyOutxx) +</span>
 <span class="nc" id="L724">                        &quot;, nBackOrdr = nBackOrdr + &quot; + SQLUtil.toSQL(lnQtyOrder) + </span>
-<span class="nc bnc" id="L725" title="All 2 branches missed.">                        &quot;, nResvOrdr = nResvOrdr + &quot; + SQLUtil.toSQL(lnQtyIssue) + </span>
-<span class="nc bnc" id="L726" title="All 2 branches missed.">                        (lnLedgerNo == 1 &amp;&amp; InvTransCons.PURCHASE_RECEIVING.toUpperCase().contains(psSourceCD.toUpperCase()) ? </span>
+<span class="nc" id="L725">                        &quot;, nResvOrdr = nResvOrdr + &quot; + SQLUtil.toSQL(lnQtyIssue) + </span>
+<span class="nc bnc" id="L726" title="All 4 branches missed.">                        (lnLedgerNo == 1 &amp;&amp; InvTransCons.PURCHASE_RECEIVING.toUpperCase().contains(psSourceCD.toUpperCase()) ? </span>
 <span class="nc" id="L727">                            &quot;, dAcquired = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
 <span class="nc" id="L728">                            &quot;, dBegInvxx = &quot; + SQLUtil.toSQL(pdTranDate) +</span>
 <span class="nc" id="L729">                            &quot;, nBegQtyxx = &quot; + SQLUtil.toSQL(0) : &quot;&quot;) +</span>
@@ -752,12 +752,12 @@ public class InventoryTransaction {
 <span class="nc" id="L752">                      &quot;, nQtyIssue = &quot; + SQLUtil.toSQL(lnQtyIssue) +</span>
 <span class="nc" id="L753">                      &quot;, nPurPrice = &quot; + SQLUtil.toSQL(loDetail.pnPurPrice) +</span>
 <span class="nc" id="L754">                      &quot;, nUnitPrce = &quot; + SQLUtil.toSQL(loDetail.pnUnitPrce) +</span>
-<span class="nc bnc" id="L755" title="All 2 branches missed.">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +</span>
-<span class="nc" id="L756">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
+<span class="nc" id="L755">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loDetail.pcConditnx) +</span>
+<span class="nc bnc" id="L756" title="All 2 branches missed.">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
 <span class="nc" id="L757">                      &quot;, sModified = &quot; + SQLUtil.toSQL(psUserIDxx) +</span>
 <span class="nc" id="L758">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
 <span class="nc" id="L759">            poDriver.executeQuery(lsSQL, &quot;Inv_Ledger&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
-<span class="nc" id="L760">        }</span>
+        }
         
 <span class="nc bnc" id="L762" title="All 2 branches missed.">        for (SerialEntry loSerial : paSerialEntry) {</span>
 <span class="nc" id="L763">            String lsSQL = &quot;SELECT *&quot; +</span>
@@ -795,11 +795,11 @@ public class InventoryTransaction {
 <span class="nc" id="L795">                      &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo) +</span>
 <span class="nc" id="L796">                      &quot;, cLocation = &quot; + SQLUtil.toSQL(loSerial.pcLocation) +</span>
 <span class="nc" id="L797">                      &quot;, cConditnx = &quot; + SQLUtil.toSQL(loSerial.pcConditnx) +</span>
-<span class="nc bnc" id="L798" title="All 2 branches missed.">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
-<span class="nc" id="L799">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
+<span class="nc" id="L798">                      &quot;, cSoldStat = &quot; + SQLUtil.toSQL(loSerial.pcSoldStat) +</span>
+<span class="nc bnc" id="L799" title="All 2 branches missed.">                      &quot;, cReversex = &quot; + SQLUtil.toSQL((pbIsReverse ? &quot;1&quot; : &quot;0&quot;)) +</span>
 <span class="nc" id="L800">                      &quot;, dModified = &quot; + SQLUtil.toSQL(poDriver.getServerDate());</span>
 <span class="nc" id="L801">            poDriver.executeQuery(lsSQL, &quot;Inv_Serial&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
-<span class="nc" id="L802">        }</span>
+        }
 <span class="nc" id="L803">    }</span>
     
     private class DetailEntry{

@@ -135,7 +135,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L135">            dpDateThru.setValue(ParseDate((Date) poApp.getServerDate()));</span>
 <span class="nc" id="L136">        } catch (SQLException ex) {</span>
 <span class="nc" id="L137">            Logger.getLogger(InventoryLedgerController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L138">        }</span>
+        }
 <span class="nc" id="L139">    }</span>
 
     @FXML
@@ -153,8 +153,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L153">                    break;</span>
 
                 case &quot;btnRetrieve&quot;: //OK 
-<span class="nc bnc" id="L156" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.loadLedgerList(String.valueOf(dpDateFrom.getValue()), String.valueOf(dpDateThru.getValue())),</span>
-                            &quot;Initialize : Load of Ledger List&quot;)) {
+<span class="nc" id="L156">                    if (!isJSONSuccess(poAppController.loadLedgerList(String.valueOf(dpDateFrom.getValue()), String.valueOf(dpDateThru.getValue())),</span>
+<span class="nc bnc" id="L157" title="All 2 branches missed.">                            &quot;Initialize : Load of Ledger List&quot;)) {</span>
 <span class="nc" id="L158">                        return;</span>
                     }
 <span class="nc" id="L160">                    reloadTableDetail();</span>
@@ -162,7 +162,7 @@ import org.json.simple.JSONObject;
 
                 case &quot;btnRecalculate&quot;:
 <span class="nc" id="L164">                    ShowMessageFX.Information(null, psFormName,</span>
-                            &quot;This feature is under development and will be available soon.\nThank you for your patience!&quot;);
+<span class="nc" id="L165">                            &quot;This feature is under development and will be available soon.\nThank you for your patience!&quot;);</span>
 <span class="nc" id="L166">                    break;</span>
                 default:
 <span class="nc" id="L168">                    ShowMessageFX.Warning(null, psFormName, &quot;Button with name &quot; + btnID + &quot; not registered.&quot;);</span>
@@ -172,7 +172,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L172">        } catch (CloneNotSupportedException | NumberFormatException | SQLException | GuanzonException e) {</span>
 <span class="nc" id="L173">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
 <span class="nc" id="L174">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L175">        }</span>
+        }
 <span class="nc" id="L176">    }</span>
 
 <span class="nc" id="L178">    private final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
@@ -189,7 +189,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L189">            switch (lsTextFieldID) {</span>
 
             }
-        } else {
+<span class="nc" id="L192">        } else {</span>
 <span class="nc" id="L193">            loTextField.selectAll();</span>
         }
 //        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {
@@ -203,7 +203,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L203">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L204" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L205">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L206">        } else {</span>
 <span class="nc" id="L207">            lsValue = loTxtField.getText();</span>
         }
 //        try {
@@ -231,7 +231,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L231">            switch (lsTextFieldID) {</span>
 
             }
-        } else {
+<span class="nc" id="L234">        } else {</span>
 <span class="nc" id="L235">            loTextField.selectAll();</span>
         }
 
@@ -243,7 +243,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L243">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L244" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L245">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L246">        } else {</span>
 <span class="nc" id="L247">            lsValue = loTxtField.getText();</span>
         }
         try {
@@ -263,7 +263,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L263">        } catch (Exception ex) {</span>
 <span class="nc" id="L264">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L265">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L266">        }</span>
+        }
 <span class="nc" id="L267">    }</span>
 
     private void loadRecordList(String dateFrom, String dateThru) {
@@ -275,8 +275,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L275">        Task&lt;ObservableList&lt;Model_Inv_Ledger&gt;&gt; loadInvLedger = new Task&lt;ObservableList&lt;Model_Inv_Ledger&gt;&gt;() {</span>
             @Override
             protected ObservableList&lt;Model_Inv_Ledger&gt; call() throws Exception {
-<span class="nc bnc" id="L278" title="All 2 branches missed.">                if (!isJSONSuccess(poAppController.loadLedgerList(dateFrom, dateThru),</span>
-                        &quot;Initialize : Load of Ledger List&quot;)) {
+<span class="nc" id="L278">                if (!isJSONSuccess(poAppController.loadLedgerList(dateFrom, dateThru),</span>
+<span class="nc bnc" id="L279" title="All 2 branches missed.">                        &quot;Initialize : Load of Ledger List&quot;)) {</span>
 <span class="nc" id="L280">                    return null;</span>
                 }
 
@@ -321,7 +321,7 @@ import org.json.simple.JSONObject;
 
 <span class="nc" id="L322">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L323">            poLogWrapper.severe(psFormName, e.getMessage());</span>
-<span class="nc" id="L324">        }</span>
+        }
 <span class="nc" id="L325">    }</span>
 
     private void initControlEvents() {
@@ -342,7 +342,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L342" title="All 2 branches missed.">            } else if (loControl instanceof ComboBox) {</span>
 <span class="nc" id="L343">                ComboBox loControlField = (ComboBox) loControl;</span>
             }
-<span class="nc" id="L345">        }</span>
+        }
 
 <span class="nc" id="L347">        clearAllInputs();</span>
 <span class="nc" id="L348">    }</span>
@@ -367,7 +367,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L367" title="All 2 branches missed.">            } else if (loControl instanceof ComboBox) {</span>
 <span class="nc" id="L368">                ((ComboBox) loControl).setItems(null);</span>
             }
-<span class="nc" id="L370">        }</span>
+        }
 
 <span class="nc" id="L372">    }</span>
 
@@ -456,7 +456,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L456" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
 <span class="nc bnc" id="L457" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L458">                    ShowMessageFX.Warning(null, psFormName, fsModule + &quot;: &quot; + message);</span>
-                } else {
+<span class="nc" id="L459">                } else {</span>
 <span class="nc" id="L460">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, fsModule + &quot;: &quot; + message));</span>
                 }
             }
@@ -467,7 +467,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L467" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
 <span class="nc bnc" id="L468" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L469">                    ShowMessageFX.Information(null, psFormName, fsModule + &quot;: &quot; + message);</span>
-                } else {
+<span class="nc" id="L470">                } else {</span>
 <span class="nc" id="L471">                    Platform.runLater(() -&gt; ShowMessageFX.Information(null, psFormName, fsModule + &quot;: &quot; + message));</span>
                 }
             }
@@ -502,9 +502,9 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L502">                        localOverlay = stack;</span>
 <span class="nc" id="L503">                        break;</span>
                     }
-<span class="nc" id="L505">                }</span>
+                }
             }
-<span class="nc" id="L507">        }</span>
+        }
 
 <span class="nc bnc" id="L509" title="All 2 branches missed.">        if (localIndicator == null) {</span>
 <span class="nc" id="L510">            localIndicator = new ProgressIndicator();</span>
@@ -535,18 +535,18 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L535">            field.setAccessible(true);</span>
             try {
 <span class="nc" id="L537">                Object value = field.get(this);</span>
-<span class="nc bnc" id="L538" title="All 12 branches missed.">                if (value instanceof TextField</span>
-                        || value instanceof TextArea
-                        || value instanceof Button
-                        || value instanceof TableView
-                        || value instanceof DatePicker
-                        || value instanceof ComboBox) {
+<span class="nc bnc" id="L538" title="All 2 branches missed.">                if (value instanceof TextField</span>
+<span class="nc bnc" id="L539" title="All 2 branches missed.">                        || value instanceof TextArea</span>
+<span class="nc bnc" id="L540" title="All 2 branches missed.">                        || value instanceof Button</span>
+<span class="nc bnc" id="L541" title="All 2 branches missed.">                        || value instanceof TableView</span>
+<span class="nc bnc" id="L542" title="All 2 branches missed.">                        || value instanceof DatePicker</span>
+<span class="nc bnc" id="L543" title="All 2 branches missed.">                        || value instanceof ComboBox) {</span>
 <span class="nc" id="L544">                    controls.add((Control) value);</span>
                 }
 <span class="nc" id="L546">            } catch (IllegalAccessException e) {</span>
 <span class="nc" id="L547">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
 <span class="nc" id="L548">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L549">            }</span>
+            }
         }
 <span class="nc" id="L551">        return controls;</span>
     }

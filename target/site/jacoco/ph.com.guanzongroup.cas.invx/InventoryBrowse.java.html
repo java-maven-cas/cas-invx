@@ -602,14 +602,14 @@ public class InventoryBrowse {
 <span class="nc" id="L602">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L605" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 0 : 1
+<span class="nc" id="L605">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L606">                poGRider,</span>
+<span class="nc" id="L607">                lsSQL,</span>
+<span class="nc" id="L608">                value,</span>
+<span class="nc" id="L609">                lscolHeader,</span>
+<span class="nc" id="L610">                lscolName,</span>
+<span class="nc" id="L611">                lscolCriteria,</span>
+<span class="nc bnc" id="L612" title="All 2 branches missed.">                byCode ? 0 : 1</span>
         );
 <span class="nc bnc" id="L614" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L615">            return this.poInventory.openRecord((String) this.poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -638,14 +638,14 @@ public class InventoryBrowse {
 <span class="nc" id="L638">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L641" title="All 4 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byExactStockID ? 0 : byCode ? 1 : 2
+<span class="nc" id="L641">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L642">                poGRider,</span>
+<span class="nc" id="L643">                lsSQL,</span>
+<span class="nc" id="L644">                value,</span>
+<span class="nc" id="L645">                lscolHeader,</span>
+<span class="nc" id="L646">                lscolName,</span>
+<span class="nc" id="L647">                lscolCriteria,</span>
+<span class="nc bnc" id="L648" title="All 4 branches missed.">                byExactStockID ? 0 : byCode ? 1 : 2</span>
         );
 
 <span class="nc bnc" id="L651" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
@@ -677,14 +677,14 @@ public class InventoryBrowse {
 <span class="nc" id="L677">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L680" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 0 : 1
+<span class="nc" id="L680">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L681">                poGRider,</span>
+<span class="nc" id="L682">                lsSQL,</span>
+<span class="nc" id="L683">                value,</span>
+<span class="nc" id="L684">                lscolHeader,</span>
+<span class="nc" id="L685">                lscolName,</span>
+<span class="nc" id="L686">                lscolCriteria,</span>
+<span class="nc bnc" id="L687" title="All 2 branches missed.">                byCode ? 0 : 1</span>
         );
 <span class="nc bnc" id="L689" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L690">            JSONObject result = new JSONObject();</span>
@@ -720,7 +720,7 @@ public class InventoryBrowse {
         }
 <span class="nc bnc" id="L721" title="All 2 branches missed.">        if (!pbisSerialize) {</span>
 <span class="nc" id="L722">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.cSerialze = 0&quot;);</span>
-        } else {
+<span class="nc" id="L723">        } else {</span>
 <span class="nc" id="L724">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.cSerialze = 1&quot;);</span>
         }
         //default
@@ -734,14 +734,14 @@ public class InventoryBrowse {
 <span class="nc" id="L734">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L737" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 0 : 1
+<span class="nc" id="L737">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L738">                poGRider,</span>
+<span class="nc" id="L739">                lsSQL,</span>
+<span class="nc" id="L740">                value,</span>
+<span class="nc" id="L741">                lscolHeader,</span>
+<span class="nc" id="L742">                lscolName,</span>
+<span class="nc" id="L743">                lscolCriteria,</span>
+<span class="nc bnc" id="L744" title="All 2 branches missed.">                byCode ? 0 : 1</span>
         );
 <span class="nc bnc" id="L746" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L747">            JSONObject result = new JSONObject();</span>
@@ -788,14 +788,14 @@ public class InventoryBrowse {
 <span class="nc" id="L788">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L791" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 2 : 1
+<span class="nc" id="L791">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L792">                poGRider,</span>
+<span class="nc" id="L793">                lsSQL,</span>
+<span class="nc" id="L794">                value,</span>
+<span class="nc" id="L795">                lscolHeader,</span>
+<span class="nc" id="L796">                lscolName,</span>
+<span class="nc" id="L797">                lscolCriteria,</span>
+<span class="nc bnc" id="L798" title="All 2 branches missed.">                byCode ? 2 : 1</span>
         );
 <span class="nc bnc" id="L800" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L801">            JSONObject result = new JSONObject();</span>
@@ -852,13 +852,13 @@ public class InventoryBrowse {
         }
 
 <span class="nc" id="L854">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                fnColumn
+<span class="nc" id="L855">                poGRider,</span>
+<span class="nc" id="L856">                lsSQL,</span>
+<span class="nc" id="L857">                value,</span>
+<span class="nc" id="L858">                lscolHeader,</span>
+<span class="nc" id="L859">                lscolName,</span>
+<span class="nc" id="L860">                lscolCriteria,</span>
+<span class="nc" id="L861">                fnColumn</span>
         );
 <span class="nc bnc" id="L863" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L864">            JSONObject result = new JSONObject();</span>
@@ -911,14 +911,14 @@ public class InventoryBrowse {
 <span class="nc" id="L911">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L914" title="All 4 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byExact ? 0 : byCode ? 2 : 1
+<span class="nc" id="L914">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L915">                poGRider,</span>
+<span class="nc" id="L916">                lsSQL,</span>
+<span class="nc" id="L917">                value,</span>
+<span class="nc" id="L918">                lscolHeader,</span>
+<span class="nc" id="L919">                lscolName,</span>
+<span class="nc" id="L920">                lscolCriteria,</span>
+<span class="nc bnc" id="L921" title="All 4 branches missed.">                byExact ? 0 : byCode ? 2 : 1</span>
         );
 <span class="nc bnc" id="L923" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L924">            JSONObject result = new JSONObject();</span>
@@ -970,14 +970,14 @@ public class InventoryBrowse {
 <span class="nc" id="L970">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L973" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 0 : 1
+<span class="nc" id="L973">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L974">                poGRider,</span>
+<span class="nc" id="L975">                lsSQL,</span>
+<span class="nc" id="L976">                value,</span>
+<span class="nc" id="L977">                lscolHeader,</span>
+<span class="nc" id="L978">                lscolName,</span>
+<span class="nc" id="L979">                lscolCriteria,</span>
+<span class="nc bnc" id="L980" title="All 2 branches missed.">                byCode ? 0 : 1</span>
         );
 <span class="nc bnc" id="L982" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L983">            JSONObject result = new JSONObject();</span>
@@ -1033,14 +1033,14 @@ public class InventoryBrowse {
 <span class="nc" id="L1033">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L1036" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 0 : 1
+<span class="nc" id="L1036">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L1037">                poGRider,</span>
+<span class="nc" id="L1038">                lsSQL,</span>
+<span class="nc" id="L1039">                value,</span>
+<span class="nc" id="L1040">                lscolHeader,</span>
+<span class="nc" id="L1041">                lscolName,</span>
+<span class="nc" id="L1042">                lscolCriteria,</span>
+<span class="nc bnc" id="L1043" title="All 2 branches missed.">                byCode ? 0 : 1</span>
         );
 <span class="nc bnc" id="L1045" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L1046">            JSONObject result = new JSONObject();</span>
@@ -1094,14 +1094,14 @@ public class InventoryBrowse {
 <span class="nc" id="L1094">            lscolCriteria = psCustomCriteria;</span>
         }
 
-<span class="nc bnc" id="L1097" title="All 4 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byExact ? 0 : byCode ? 1 : 2
+<span class="nc" id="L1097">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L1098">                poGRider,</span>
+<span class="nc" id="L1099">                lsSQL,</span>
+<span class="nc" id="L1100">                value,</span>
+<span class="nc" id="L1101">                lscolHeader,</span>
+<span class="nc" id="L1102">                lscolName,</span>
+<span class="nc" id="L1103">                lscolCriteria,</span>
+<span class="nc bnc" id="L1104" title="All 4 branches missed.">                byExact ? 0 : byCode ? 1 : 2</span>
         );
 <span class="nc bnc" id="L1106" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L1107">            JSONObject result = new JSONObject();</span>
@@ -1186,7 +1186,7 @@ public class InventoryBrowse {
 <span class="nc bnc" id="L1186" title="All 2 branches missed.">            if (value != null) {</span>
 <span class="nc bnc" id="L1187" title="All 2 branches missed.">                if (&quot;a.sCategCd1&quot;.equals(column)) {</span>
 <span class="nc" id="L1188">                    categCd1Values.add(SQLUtil.toSQL(value));</span>
-                } else {
+<span class="nc" id="L1189">                } else {</span>
 <span class="nc bnc" id="L1190" title="All 2 branches missed.">                    if (lsCondition.length() &gt; 0) {</span>
 <span class="nc" id="L1191">                        lsCondition.append(&quot; AND &quot;);</span>
                     }
@@ -1245,7 +1245,7 @@ public class InventoryBrowse {
 <span class="nc bnc" id="L1245" title="All 2 branches missed.">            if (value != null) {</span>
 <span class="nc bnc" id="L1246" title="All 2 branches missed.">                if (&quot;a.sCategCd1&quot;.equals(column)) {</span>
 <span class="nc" id="L1247">                    categCd1Values.add(SQLUtil.toSQL(value));</span>
-                } else {
+<span class="nc" id="L1248">                } else {</span>
 <span class="nc bnc" id="L1249" title="All 2 branches missed.">                    if (lsCondition.length() &gt; 0) {</span>
 <span class="nc" id="L1250">                        lsCondition.append(&quot; AND &quot;);</span>
                     }
@@ -1445,7 +1445,7 @@ public class InventoryBrowse {
 <span class="nc bnc" id="L1445" title="All 2 branches missed.">        String lsInd = this.getModelIndustry() != null ? this.getModelIndustry().getIndustryId() : null;</span>
 <span class="nc bnc" id="L1446" title="All 2 branches missed.">        String lsCat = this.getModelCategory() != null ? this.getModelCategory().getCategoryId() : null;</span>
 
-<span class="nc bnc" id="L1448" title="All 2 branches missed.">        String lsSQL = &quot;SELECT &quot;</span>
+<span class="nc" id="L1448">        String lsSQL = &quot;SELECT &quot;</span>
                 + &quot;  a.sSerialID&quot;
                 + &quot;, a.sBranchCd&quot;
                 + &quot;, a.sWHouseID&quot;
@@ -1509,7 +1509,7 @@ public class InventoryBrowse {
                 + &quot; FROM Inv_Serial a&quot;
                 + &quot; INNER JOIN Inventory b ON b.sStockIDx = a.sStockIDx&quot;
 <span class="nc bnc" id="L1511" title="All 2 branches missed.">                + (lsInd != null ? &quot; AND b.sIndstCdx = &quot; + SQLUtil.toSQL(lsInd) : &quot;&quot;)</span>
-<span class="nc" id="L1512">                + (lsCat != null ? &quot; AND b.sCategCd1 = &quot; + SQLUtil.toSQL(lsCat) : &quot;&quot;)</span>
+<span class="nc bnc" id="L1512" title="All 2 branches missed.">                + (lsCat != null ? &quot; AND b.sCategCd1 = &quot; + SQLUtil.toSQL(lsCat) : &quot;&quot;)</span>
                 + &quot; LEFT JOIN Inv_Master bb ON bb.sStockIDx = a.sStockIDx&quot;
                 + &quot;      AND bb.sBranchCd = a.sBranchCd&quot;
                 + &quot;      AND bb.sIndstCdx = a.sIndstCdx&quot;

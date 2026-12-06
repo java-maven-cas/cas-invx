@@ -118,8 +118,8 @@ public class InvSupplierPrice {
         // Validate source number
 <span class="pc bpc" id="L119" title="1 of 4 branches missed.">        if (psSourceNo == null || psSourceNo.isEmpty()) {</span>
 <span class="fc" id="L120">            throw new GuanzonException(</span>
-                GuanzonException.GE_SEQUENCE_EXCEPTION,
-                &quot;Invalid Source No detected!&quot;
+<span class="fc" id="L121">                GuanzonException.GE_SEQUENCE_EXCEPTION,</span>
+<span class="fc" id="L122">                &quot;Invalid Source No detected!&quot;</span>
             );
         }
 
@@ -143,24 +143,24 @@ public class InvSupplierPrice {
         // Check if stock exists
 <span class="pc bpc" id="L144" title="1 of 2 branches missed.">        if (!loRS.next()) {</span>
 <span class="nc" id="L145">            throw new GuanzonException(</span>
-                GuanzonException.GE_NOTFOUND_EXCEPTION,
-                &quot;Stock Item does not exist!&quot;
+<span class="nc" id="L146">                GuanzonException.GE_NOTFOUND_EXCEPTION,</span>
+<span class="nc" id="L147">                &quot;Stock Item does not exist!&quot;</span>
             );
         }
 
 <span class="fc bfc" id="L151" title="All 2 branches covered.">        if (loRS.getString(&quot;sStockIDx&quot;) == null) {</span>
 <span class="fc" id="L152">            throw new GuanzonException(</span>
-                GuanzonException.GE_NOTFOUND_EXCEPTION,
-                &quot;Stock Item does not exist in the branch!&quot;
+<span class="fc" id="L153">                GuanzonException.GE_NOTFOUND_EXCEPTION,</span>
+<span class="fc" id="L154">                &quot;Stock Item does not exist in the branch!&quot;</span>
             );
         }
 
         // Create detail entry (using provided unit price)
 <span class="fc" id="L159">        DetailEntry loDetail = new DetailEntry(</span>
-            fsIndstCdx,
-            fsStockIDx,
-            fnQuantity,
-            fnUnitPrice
+<span class="fc" id="L160">            fsIndstCdx,</span>
+<span class="fc" id="L161">            fsStockIDx,</span>
+<span class="fc" id="L162">            fnQuantity,</span>
+<span class="fc" id="L163">            fnUnitPrice</span>
         );
 
         // Add or update entry in the list
@@ -172,7 +172,7 @@ public class InvSupplierPrice {
 <span class="fc bfc" id="L172" title="All 2 branches covered.">        if (match.isPresent()) {</span>
             // Update quantity
 <span class="fc" id="L174">            match.get().pnQuantity += loDetail.pnQuantity;</span>
-        } else {
+<span class="fc" id="L175">        } else {</span>
             // Add new entry
 <span class="fc" id="L177">            paDetailEntry.add(loDetail);</span>
         }
@@ -225,8 +225,8 @@ public class InvSupplierPrice {
                 // Trigger error if not existing (particularly in Inv_Master)
 <span class="pc bpc" id="L226" title="1 of 2 branches missed.">                if (!loRS.next()) {</span>
 <span class="nc" id="L227">                    throw new GuanzonException(</span>
-                        GuanzonException.GE_NOTFOUND_EXCEPTION,
-                        &quot;Item supposed to exist in the branch but found none!&quot;
+<span class="nc" id="L228">                        GuanzonException.GE_NOTFOUND_EXCEPTION,</span>
+<span class="nc" id="L229">                        &quot;Item supposed to exist in the branch but found none!&quot;</span>
                     );
                 }
 
@@ -243,10 +243,10 @@ public class InvSupplierPrice {
                 double lnAvgCostx;
 <span class="fc bfc" id="L244" title="All 2 branches covered.">                if (loRS.getDouble(&quot;nAvgCostx&quot;) &lt;= 0) {</span>
 <span class="fc" id="L245">                    lnAvgCostx = loDetail.pnPurPrice;</span>
-                } else {
+<span class="fc" id="L246">                } else {</span>
 <span class="fc" id="L247">                    double lnTotalQty = loDetail.pnQuantity + loRS.getDouble(&quot;nQtyOnHnd&quot;);</span>
 <span class="fc" id="L248">                    double lnAvgCosty = (loRS.getDouble(&quot;nAvgCostx&quot;) * loRS.getDouble(&quot;nQtyOnHnd&quot;) / lnTotalQty)</span>
-                                      + (loDetail.pnQuantity * loDetail.pnPurPrice / lnTotalQty);
+<span class="fc" id="L249">                                      + (loDetail.pnQuantity * loDetail.pnPurPrice / lnTotalQty);</span>
 <span class="fc" id="L250">                    lnAvgCostx = BigDecimal.valueOf(lnAvgCosty)</span>
 <span class="fc" id="L251">                                 .setScale(4, RoundingMode.HALF_UP)</span>
 <span class="fc" id="L252">                                 .doubleValue();</span>
@@ -275,11 +275,11 @@ public class InvSupplierPrice {
 <span class="fc" id="L275">                          + &quot;, sSourceNo = &quot; + SQLUtil.toSQL(psSourceNo)</span>
                           + &quot;, cRecdStat = '1'&quot;;
 <span class="fc" id="L277">                    poDriver.executeQuery(lsSQL, &quot;Inv_Supplier&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
-                } else {
+<span class="fc" id="L278">                } else {</span>
                     double lnAvePurcx;
 <span class="pc bpc" id="L280" title="1 of 2 branches missed.">                    if (loRS.getDouble(&quot;zAvePurcx&quot;) &lt;= 0) {</span>
 <span class="nc" id="L281">                        lnAvePurcx = loDetail.pnPurPrice;</span>
-                    } else {
+<span class="nc" id="L282">                    } else {</span>
 <span class="fc" id="L283">                        lnAvePurcx = (loDetail.pnPurPrice + loRS.getDouble(&quot;zAvePurcx&quot;)) / 2;</span>
 <span class="fc" id="L284">                        lnAvePurcx = BigDecimal.valueOf(lnAvePurcx)</span>
 <span class="fc" id="L285">                                    .setScale(4, RoundingMode.HALF_UP)</span>
@@ -296,7 +296,7 @@ public class InvSupplierPrice {
 <span class="fc" id="L296">                    poDriver.executeQuery(lsSQL, &quot;Inv_Supplier&quot;, psBranchCD, &quot;&quot;, psIndstCdx);</span>
                 }
             }
-<span class="fc" id="L299">        }</span>
+        }
 <span class="fc" id="L300">    }</span>
     private class DetailEntry{
         public String psStockIDx;

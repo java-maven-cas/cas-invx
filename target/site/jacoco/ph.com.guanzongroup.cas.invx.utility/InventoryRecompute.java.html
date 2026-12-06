@@ -74,7 +74,7 @@ public class InventoryRecompute {
 <span class="nc bnc" id="L74" title="All 4 branches missed.">                if (lsStockID != null &amp;&amp; !lsStockID.trim().isEmpty()) {</span>
 <span class="nc" id="L75">                    paStockIDs.add(lsStockID);</span>
                 }
-<span class="nc" id="L77">            }</span>
+            }
         }
 <span class="nc" id="L79">    }</span>
 
@@ -117,7 +117,7 @@ public class InventoryRecompute {
 <span class="nc" id="L117">            List&lt;String&gt; laQuoted = new ArrayList&lt;&gt;();</span>
 <span class="nc bnc" id="L118" title="All 2 branches missed.">            for (String lsStockID : paStockIDs) {</span>
 <span class="nc" id="L119">                laQuoted.add(SQLUtil.toSQL(lsStockID));</span>
-<span class="nc" id="L120">            }</span>
+            }
 <span class="nc" id="L121">            loSQL.append(&quot; AND &quot;).append(lsPfx).append(&quot;sStockIDx IN (&quot;).append(String.join(&quot;, &quot;, laQuoted)).append(&quot;)&quot;);</span>
         }
 <span class="nc bnc" id="L123" title="All 2 branches missed.">        if (!psIndstCdx.isEmpty()) {</span>
@@ -154,7 +154,7 @@ public class InventoryRecompute {
                             &quot;, IFNULL(b.nMaxLdgr, 0) nMaxLdgr&quot; +
                             &quot;, IFNULL(b.nRowCnt, 0) nRowCnt&quot; +
                        &quot; FROM Inv_Master a&quot; +
-                          &quot; LEFT JOIN (&quot; + lsLedger + &quot;) b&quot; +
+<span class="nc" id="L157">                          &quot; LEFT JOIN (&quot; + lsLedger + &quot;) b&quot; +</span>
                                 &quot; ON a.sBranchCd = b.sBranchCd&quot; +
                                &quot; AND a.sStockIDx = b.sStockIDx&quot; +
                                &quot; AND a.sIndstCdx = b.sIndstCdx&quot; +
@@ -186,7 +186,7 @@ public class InventoryRecompute {
 <span class="nc bnc" id="L186" title="All 2 branches missed.">            loRes.pnCalcQty = (pbIncludeBegQty ? loRes.pnBegQty : 0) + loRes.pnLedgerIn - loRes.pnLedgerOut;</span>
 <span class="nc" id="L187">            loRes.buildFlags();</span>
 <span class="nc" id="L188">            paResult.add(loRes);</span>
-<span class="nc" id="L189">        }</span>
+        }
 <span class="nc" id="L190">    }</span>
 
     /**
@@ -199,7 +199,7 @@ public class InventoryRecompute {
 <span class="nc" id="L199">        Map&lt;String, Double&gt; laQty = new LinkedHashMap&lt;&gt;();</span>
 <span class="nc bnc" id="L200" title="All 2 branches missed.">        for (Result loRes : paResult) {</span>
 <span class="nc" id="L201">            laQty.merge(loRes.psStockIDx, loRes.pnCalcQty, Double::sum);</span>
-<span class="nc" id="L202">        }</span>
+        }
 <span class="nc" id="L203">        return laQty;</span>
     }
 
@@ -211,7 +211,7 @@ public class InventoryRecompute {
 <span class="nc bnc" id="L211" title="All 2 branches missed.">            if (Math.abs(loRes.getVariance()) &gt; TOLERANCE) {</span>
 <span class="nc" id="L212">                laDrift.add(loRes);</span>
             }
-<span class="nc" id="L214">        }</span>
+        }
 <span class="nc" id="L215">        return laDrift;</span>
     }
 
@@ -235,7 +235,7 @@ public class InventoryRecompute {
 <span class="nc" id="L235">                lbHasChanges = true;</span>
 <span class="nc" id="L236">                break;</span>
             }
-<span class="nc" id="L238">        }</span>
+        }
 <span class="nc bnc" id="L239" title="All 2 branches missed.">        if (!lbHasChanges) {</span>
 <span class="nc" id="L240">            return 0;</span>
         }
@@ -263,7 +263,7 @@ public class InventoryRecompute {
 
 <span class="nc" id="L264">            poDriver.executeQuery(lsSQL, &quot;Inv_Master&quot;, psBranchCD, &quot;&quot;, loRes.psIndstCdx);</span>
 <span class="nc" id="L265">            lnFixed++;</span>
-<span class="nc" id="L266">        }</span>
+        }
 <span class="nc" id="L267">        return lnFixed;</span>
     }
 
@@ -292,7 +292,7 @@ public class InventoryRecompute {
 <span class="nc" id="L292">                        String.valueOf(loRes.pnStoredResv), String.valueOf(loRes.pnCalcResv),</span>
 <span class="nc" id="L293">                        String.valueOf(loRes.pnStoredLdg), String.valueOf(loRes.pnMaxLdg),</span>
 <span class="nc" id="L294">                        String.valueOf(loRes.pnRowCnt), csv(loRes.psFlags)));</span>
-<span class="nc" id="L295">            }</span>
+            }
         }
 <span class="nc" id="L297">        psBackupFile = loFile.getAbsolutePath();</span>
 <span class="nc" id="L298">    }</span>
@@ -328,10 +328,10 @@ public class InventoryRecompute {
         }
 
         public boolean hasMasterVariance() {
-<span class="nc bnc" id="L331" title="All 2 branches missed.">            return Math.abs(pnStoredQty - pnCalcQty) &gt; TOLERANCE</span>
+<span class="nc bnc" id="L331" title="All 4 branches missed.">            return Math.abs(pnStoredQty - pnCalcQty) &gt; TOLERANCE</span>
 <span class="nc bnc" id="L332" title="All 2 branches missed.">                || Math.abs(pnStoredBack - pnCalcBack) &gt; TOLERANCE</span>
-<span class="nc bnc" id="L333" title="All 4 branches missed.">                || Math.abs(pnStoredResv - pnCalcResv) &gt; TOLERANCE</span>
-                || pnStoredLdg &lt; pnMaxLdg;
+<span class="nc bnc" id="L333" title="All 2 branches missed.">                || Math.abs(pnStoredResv - pnCalcResv) &gt; TOLERANCE</span>
+<span class="nc" id="L334">                || pnStoredLdg &lt; pnMaxLdg;</span>
         }
 
         void buildFlags() {

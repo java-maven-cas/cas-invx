@@ -91,9 +91,9 @@ import org.json.simple.JSONObject;
 <span class="fc" id="L91">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
 
 <span class="fc" id="L93">            pnEditMode = EditMode.UNKNOWN;</span>
-<span class="nc" id="L94">        } catch (SQLException e) {</span>
+<span class="pc" id="L94">        } catch (SQLException e) {</span>
 <span class="nc" id="L95">            Models.initFailed(logwrapr, getClass(), e);</span>
-<span class="fc" id="L96">        }</span>
+        }
 <span class="fc" id="L97">    }</span>
 
     public JSONObject setStockId(String stockId) {
