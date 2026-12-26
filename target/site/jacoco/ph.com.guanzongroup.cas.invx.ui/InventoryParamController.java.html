@@ -103,13 +103,13 @@ import org.json.simple.JSONObject;
 
 <span class="nc" id="L104">    String category = System.getProperty(&quot;store.inventory.industry&quot;);</span>
 <span class="nc" id="L105">    ObservableList&lt;String&gt; unitType = FXCollections.observableArrayList(</span>
-<span class="nc" id="L106">            &quot;LDU&quot;,</span>
-<span class="nc" id="L107">            &quot;Regular&quot;,</span>
-<span class="nc" id="L108">            &quot;Free&quot;,</span>
-<span class="nc" id="L109">            &quot;Live&quot;,</span>
-<span class="nc" id="L110">            &quot;Service&quot;,</span>
-<span class="nc" id="L111">            &quot;RDU&quot;,</span>
-<span class="nc" id="L112">            &quot;Others&quot;</span>
+            &quot;LDU&quot;,
+            &quot;Regular&quot;,
+            &quot;Free&quot;,
+            &quot;Live&quot;,
+            &quot;Service&quot;,
+            &quot;RDU&quot;,
+            &quot;Others&quot;
     );
 
     @FXML
@@ -202,10 +202,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L202">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L203" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L204">                ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L205">            } else {</span>
+            } else {
 <span class="nc" id="L206">                Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
             }
-        }
+<span class="nc" id="L208">        }</span>
         //user access: hide the buttons of the actions this user may not use (keys as in InventoryScreens)
 <span class="nc" id="L210">        ScreenAccess.of(poApp, this)</span>
 <span class="nc" id="L211">                .action(&quot;NEW&quot;, btnNew)</span>
@@ -227,10 +227,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L227">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L228" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L229">                ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L230">            } else {</span>
+            } else {
 <span class="nc" id="L231">                Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
             }
-        }
+<span class="nc" id="L233">        }</span>
 <span class="nc" id="L234">    }</span>
 
     @FXML
@@ -242,92 +242,92 @@ import org.json.simple.JSONObject;
                 case &quot;btnSearch&quot;:
 <span class="nc bnc" id="L243" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
 <span class="nc" id="L244">                        ShowMessageFX.Information(null, psFormName,</span>
-<span class="nc" id="L245">                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);</span>
+                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);
 <span class="nc" id="L246">                        return;</span>
                     }
 
 <span class="nc bnc" id="L249" title="All 14 branches missed.">                    switch (lastFocusedControl.getId()) {</span>
 
                         case &quot;tfCategory1&quot;:
-<span class="nc bnc" id="L252" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory(tfCategory1.getText() != null ? tfCategory1.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L253" title="All 2 branches missed.">                                    &quot;Initialize Search Category! &quot;)) {</span>
+<span class="nc bnc" id="L252" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory(tfCategory1.getText() != null ? tfCategory1.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Category! &quot;)) {
 <span class="nc" id="L254">                                return;</span>
                             }
 <span class="nc" id="L256">                            loadRecord();</span>
 <span class="nc" id="L257">                            break;</span>
                         case &quot;tfCategory2&quot;:
-<span class="nc bnc" id="L259" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory2(tfCategory2.getText() != null ? tfCategory2.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L260" title="All 2 branches missed.">                                    &quot;Initialize Search Category 2! &quot;)) {</span>
+<span class="nc bnc" id="L259" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory2(tfCategory2.getText() != null ? tfCategory2.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Category 2! &quot;)) {
 <span class="nc" id="L261">                                return;</span>
                             }
 <span class="nc" id="L263">                            loadRecord();</span>
 <span class="nc" id="L264">                            break;</span>
                         case &quot;tfCategory3&quot;:
-<span class="nc bnc" id="L266" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory3(tfCategory3.getText() != null ? tfCategory3.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L267" title="All 2 branches missed.">                                    &quot;Initialize Search Category 3! &quot;)) {</span>
+<span class="nc bnc" id="L266" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory3(tfCategory3.getText() != null ? tfCategory3.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Category 3! &quot;)) {
 <span class="nc" id="L268">                                return;</span>
                             }
 <span class="nc" id="L270">                            loadRecord();</span>
 <span class="nc" id="L271">                            break;</span>
                         case &quot;tfCategory4&quot;:
-<span class="nc bnc" id="L273" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory4(tfCategory4.getText() != null ? tfCategory4.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">                                    &quot;Initialize Search Category 4! &quot;)) {</span>
+<span class="nc bnc" id="L273" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchCategory4(tfCategory4.getText() != null ? tfCategory4.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Category 4! &quot;)) {
 <span class="nc" id="L275">                                return;</span>
                             }
 <span class="nc" id="L277">                            loadRecord();</span>
 <span class="nc" id="L278">                            break;</span>
 
                         case &quot;tfInvType&quot;:
-<span class="nc bnc" id="L281" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchInvType(tfInvType.getText() != null ? tfInvType.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L282" title="All 2 branches missed.">                                    &quot;Initialize Search Inventory Type! &quot;)) {</span>
+<span class="nc bnc" id="L281" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchInvType(tfInvType.getText() != null ? tfInvType.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Inventory Type! &quot;)) {
 <span class="nc" id="L283">                                return;</span>
                             }
 <span class="nc" id="L285">                            loadRecord();</span>
 <span class="nc" id="L286">                            break;</span>
 
                         case &quot;tfBrand&quot;:
-<span class="nc bnc" id="L289" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchBrand(tfBrand.getText() != null ? tfBrand.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L290" title="All 2 branches missed.">                                    &quot;Initialize Search Brand! &quot;)) {</span>
+<span class="nc bnc" id="L289" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchBrand(tfBrand.getText() != null ? tfBrand.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Brand! &quot;)) {
 <span class="nc" id="L291">                                return;</span>
                             }
 <span class="nc" id="L293">                            loadRecord();</span>
 <span class="nc" id="L294">                            break;</span>
 
                         case &quot;tfModel&quot;:
-<span class="nc bnc" id="L297" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchModel(tfModel.getText() != null ? tfModel.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L298" title="All 2 branches missed.">                                    &quot;Initialize Search Model! &quot;)) {</span>
+<span class="nc bnc" id="L297" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchModel(tfModel.getText() != null ? tfModel.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Model! &quot;)) {
 <span class="nc" id="L299">                                return;</span>
                             }
 <span class="nc" id="L301">                            loadRecord();</span>
 <span class="nc" id="L302">                            break;</span>
 
                         case &quot;tfColor&quot;:
-<span class="nc bnc" id="L305" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchColor(tfColor.getText() != null ? tfColor.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L306" title="All 2 branches missed.">                                    &quot;Initialize Search Color! &quot;)) {</span>
+<span class="nc bnc" id="L305" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchColor(tfColor.getText() != null ? tfColor.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Color! &quot;)) {
 <span class="nc" id="L307">                                return;</span>
                             }
 <span class="nc" id="L309">                            loadRecord();</span>
 <span class="nc" id="L310">                            break;</span>
 
                         case &quot;tfMeasure&quot;:
-<span class="nc bnc" id="L313" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchMeasure(tfMeasure.getText() != null ? tfMeasure.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L314" title="All 2 branches missed.">                                    &quot;Initialize Search Measure! &quot;)) {</span>
+<span class="nc bnc" id="L313" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchMeasure(tfMeasure.getText() != null ? tfMeasure.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Measure! &quot;)) {
 <span class="nc" id="L315">                                return;</span>
                             }
 <span class="nc" id="L317">                            loadRecord();</span>
 <span class="nc" id="L318">                            break;</span>
 
                         case &quot;tfVariant&quot;:
-<span class="nc bnc" id="L321" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchVariant(tfVariant.getText() != null ? tfVariant.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L322" title="All 2 branches missed.">                                    &quot;Initialize Search Variant! &quot;)) {</span>
+<span class="nc bnc" id="L321" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchVariant(tfVariant.getText() != null ? tfVariant.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Variant! &quot;)) {
 <span class="nc" id="L323">                                return;</span>
                             }
 <span class="nc" id="L325">                            loadRecord();</span>
 <span class="nc" id="L326">                            break;</span>
 
                         case &quot;tfSuperseded&quot;:
-<span class="nc bnc" id="L329" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchSuperseded(tfSuperseded.getText() != null ? tfSuperseded.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L330" title="All 2 branches missed.">                                    &quot;Initialize Search Superseded! &quot;)) {</span>
+<span class="nc bnc" id="L329" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchSuperseded(tfSuperseded.getText() != null ? tfSuperseded.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Superseded! &quot;)) {
 <span class="nc" id="L331">                                return;</span>
                             }
 <span class="nc" id="L333">                            loadRecord();</span>
@@ -335,16 +335,16 @@ import org.json.simple.JSONObject;
 
                         //SUB ITEM SEARCHING 
                         case &quot;tfBarcodeOther&quot;:
-<span class="nc bnc" id="L338" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfBarcodeOther.getText() != null ? tfBarcodeOther.getText() : &quot;&quot;, true),</span>
-<span class="nc bnc" id="L339" title="All 2 branches missed.">                                    &quot;Initialize Search Check! &quot;)) {</span>
+<span class="nc bnc" id="L338" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfBarcodeOther.getText() != null ? tfBarcodeOther.getText() : &quot;&quot;, true),</span>
+                                    &quot;Initialize Search Check! &quot;)) {
 <span class="nc" id="L340">                                return;</span>
                             }
 <span class="nc" id="L342">                            reloadTableDetail();</span>
 <span class="nc" id="L343">                            loadSelectedRecordDetail(pnRecordDetail);</span>
 <span class="nc" id="L344">                            break;</span>
                         case &quot;tfDescriptionOther&quot;:
-<span class="nc bnc" id="L346" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfDescriptionOther.getText() != null ? tfDescriptionOther.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L347" title="All 2 branches missed.">                                    &quot;Initialize Search Check! &quot;)) {</span>
+<span class="nc bnc" id="L346" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfDescriptionOther.getText() != null ? tfDescriptionOther.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Check! &quot;)) {
 <span class="nc" id="L348">                                return;</span>
                             }
 <span class="nc" id="L350">                            reloadTableDetail();</span>
@@ -361,8 +361,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L361">                                return;</span>
                             }
                         }
-<span class="nc bnc" id="L364" title="All 2 branches missed.">                        if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
-<span class="nc bnc" id="L365" title="All 2 branches missed.">                                &quot;Initialize Search Barcode No! &quot;)) {</span>
+<span class="nc bnc" id="L364" title="All 4 branches missed.">                        if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
+                                &quot;Initialize Search Barcode No! &quot;)) {
 <span class="nc" id="L366">                            return;</span>
                         }
 
@@ -378,8 +378,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L378">                                    return;</span>
                                 }
                             }
-<span class="nc bnc" id="L381" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
-<span class="nc bnc" id="L382" title="All 2 branches missed.">                                    &quot;Initialize Search Barcode No! &quot;)) {</span>
+<span class="nc bnc" id="L381" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
+                                    &quot;Initialize Search Barcode No! &quot;)) {
 <span class="nc" id="L383">                                return;</span>
                             }
 
@@ -392,8 +392,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L392">                                    return;</span>
                                 }
                             }
-<span class="nc bnc" id="L395" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchRecord(tfSearchDescription.getText() != null ? tfSearchDescription.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L396" title="All 2 branches missed.">                                    &quot;Initialize Search Record! &quot;)) {</span>
+<span class="nc bnc" id="L395" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchRecord(tfSearchDescription.getText() != null ? tfSearchDescription.getText() : &quot;&quot;, false),</span>
+                                    &quot;Initialize Search Record! &quot;)) {
 <span class="nc" id="L397">                                return;</span>
                             }
 
@@ -407,8 +407,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L407">                                    return;</span>
                                 }
                             }
-<span class="nc bnc" id="L410" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
-<span class="nc bnc" id="L411" title="All 2 branches missed.">                                    &quot;Initialize Search Barcode No! &quot;)) {</span>
+<span class="nc bnc" id="L410" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
+                                    &quot;Initialize Search Barcode No! &quot;)) {
 <span class="nc" id="L412">                                return;</span>
                             }
 
@@ -477,7 +477,7 @@ import org.json.simple.JSONObject;
 
                 case &quot;btnAuto&quot;:
 <span class="nc" id="L479">                    ShowMessageFX.Information(null, psFormName,</span>
-<span class="nc" id="L480">                            &quot;This feature is under development and will be available soon.\nThank you for your patience!&quot;);</span>
+                            &quot;This feature is under development and will be available soon.\nThank you for your patience!&quot;);
 <span class="nc" id="L481">                    break;</span>
 
                 case &quot;btnClose&quot;:
@@ -493,10 +493,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L493">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L494" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L495">                ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L496">            } else {</span>
+            } else {
 <span class="nc" id="L497">                Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
             }
-        }
+<span class="nc" id="L499">        }</span>
 <span class="nc" id="L500">    }</span>
 
 <span class="nc" id="L502">    private final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
@@ -553,7 +553,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L553">                        reloadTableDetail();</span>
 <span class="nc" id="L554">                        loadRecord();</span>
 <span class="nc" id="L555">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L556">                    }</span>
 <span class="nc bnc" id="L557" title="All 2 branches missed.">                    if (lnDiscount1 &gt; 100.00) {</span>
 <span class="nc" id="L558">                        lnDiscount1 = 0.0; // default </span>
 <span class="nc" id="L559">                        poAppController.getModel().setDiscountRateLevel1(lnDiscount1);</span>
@@ -587,7 +587,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L587">                        reloadTableDetail();</span>
 <span class="nc" id="L588">                        loadRecord();</span>
 <span class="nc" id="L589">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L590">                    }</span>
 <span class="nc bnc" id="L591" title="All 2 branches missed.">                    if (lnDiscount2 &gt; 100.00) {</span>
 <span class="nc" id="L592">                        lnDiscount2 = 0.0; // default </span>
 <span class="nc" id="L593">                        poAppController.getModel().setDiscountRateLevel2(lnDiscount2);</span>
@@ -621,7 +621,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L621">                        reloadTableDetail();</span>
 <span class="nc" id="L622">                        loadRecord();</span>
 <span class="nc" id="L623">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L624">                    }</span>
 <span class="nc bnc" id="L625" title="All 2 branches missed.">                    if (lnDiscount3 &gt; 100.00) {</span>
 <span class="nc" id="L626">                        lnDiscount3 = 0.0; // default </span>
 <span class="nc" id="L627">                        poAppController.getModel().setDiscountRateLevel3(lnDiscount3);</span>
@@ -655,7 +655,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L655">                        reloadTableDetail();</span>
 <span class="nc" id="L656">                        loadRecord();</span>
 <span class="nc" id="L657">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L658">                    }</span>
 <span class="nc bnc" id="L659" title="All 2 branches missed.">                    if (lnDiscount4 &gt; 100.00) {</span>
 <span class="nc" id="L660">                        lnDiscount4 = 0.0; // default </span>
 <span class="nc" id="L661">                        poAppController.getModel().setDealerDiscountRate(lnDiscount4);</span>
@@ -689,7 +689,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L689">                        reloadTableDetail();</span>
 <span class="nc" id="L690">                        loadRecord();</span>
 <span class="nc" id="L691">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L692">                    }</span>
 
 <span class="nc" id="L694">                    poAppController.getModel().setMinimumInventoryLevel(lnMinLevel);</span>
 <span class="nc" id="L695">                    loadRecord();</span>
@@ -715,7 +715,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L715">                        reloadTableDetail();</span>
 <span class="nc" id="L716">                        loadRecord();</span>
 <span class="nc" id="L717">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L718">                    }</span>
 
 <span class="nc" id="L720">                    poAppController.getModel().setMaximumInventoryLevel(lnMaxLevel);</span>
 <span class="nc" id="L721">                    loadRecord();</span>
@@ -741,7 +741,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L741">                        reloadTableDetail();</span>
 <span class="nc" id="L742">                        loadRecord();</span>
 <span class="nc" id="L743">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L744">                    }</span>
 
 <span class="nc" id="L746">                    poAppController.getModel().setCost(lnCost);</span>
 <span class="nc" id="L747">                    loadRecord();</span>
@@ -767,7 +767,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L767">                        reloadTableDetail();</span>
 <span class="nc" id="L768">                        loadRecord();</span>
 <span class="nc" id="L769">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L770">                    }</span>
 
 <span class="nc" id="L772">                    poAppController.getModel().setSellingPrice(lnSRP);</span>
 <span class="nc" id="L773">                    loadRecord();</span>
@@ -793,7 +793,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L793">                        reloadTableDetail();</span>
 <span class="nc" id="L794">                        loadRecord();</span>
 <span class="nc" id="L795">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L796">                    }</span>
 
 <span class="nc" id="L798">                    poAppController.getModel().setSellingPrice(lnShelf);</span>
 <span class="nc" id="L799">                    loadRecord();</span>
@@ -820,15 +820,15 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L820">                        reloadTableDetail();</span>
 <span class="nc" id="L821">                        loadRecord();</span>
 <span class="nc" id="L822">                        loTextField.requestFocus();</span>
-                    }
+<span class="nc" id="L823">                    }</span>
 
 //                        poAppController.getOther(pnRecordDetail).setQuantity(lnQty);
 <span class="nc" id="L826">                    loadRecord();</span>
 
                     break;
 
-            }
-<span class="nc" id="L831">        } else {</span>
+<span class="nc" id="L830">            }</span>
+        } else {
 <span class="nc" id="L832">            loTextField.selectAll();</span>
         }
 //        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {
@@ -842,7 +842,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L842">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L843" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L844">            lsValue = &quot;&quot;;</span>
-<span class="nc" id="L845">        } else {</span>
+        } else {
 <span class="nc" id="L846">            lsValue = loTxtField.getText();</span>
         }
         try {
@@ -858,8 +858,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L858">                                        return;</span>
                                     }
                                 }
-<span class="nc bnc" id="L861" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
-<span class="nc bnc" id="L862" title="All 2 branches missed.">                                        &quot;Initialize Search Barcode No! &quot;)) {</span>
+<span class="nc bnc" id="L861" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchRecord(tfSearchBarcode.getText() != null ? tfSearchBarcode.getText() : &quot;&quot;, true),</span>
+                                        &quot;Initialize Search Barcode No! &quot;)) {
 <span class="nc" id="L863">                                    return;</span>
                                 }
 
@@ -872,8 +872,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L872">                                        return;</span>
                                     }
                                 }
-<span class="nc bnc" id="L875" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchRecord(tfSearchDescription.getText() != null ? tfSearchDescription.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L876" title="All 2 branches missed.">                                        &quot;Initialize Search Record! &quot;)) {</span>
+<span class="nc bnc" id="L875" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchRecord(tfSearchDescription.getText() != null ? tfSearchDescription.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Record! &quot;)) {
 <span class="nc" id="L877">                                    return;</span>
                                 }
 
@@ -882,85 +882,85 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L882">                                break;</span>
 
                             case &quot;tfCategory1&quot;:
-<span class="nc bnc" id="L885" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory(tfCategory1.getText() != null ? tfCategory1.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L886" title="All 2 branches missed.">                                        &quot;Initialize Search Category! &quot;)) {</span>
+<span class="nc bnc" id="L885" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory(tfCategory1.getText() != null ? tfCategory1.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Category! &quot;)) {
 <span class="nc" id="L887">                                    return;</span>
                                 }
 <span class="nc" id="L889">                                loadRecord();</span>
 <span class="nc" id="L890">                                break;</span>
                             case &quot;tfCategory2&quot;:
-<span class="nc bnc" id="L892" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory2(tfCategory2.getText() != null ? tfCategory2.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L893" title="All 2 branches missed.">                                        &quot;Initialize Search Category 2! &quot;)) {</span>
+<span class="nc bnc" id="L892" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory2(tfCategory2.getText() != null ? tfCategory2.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Category 2! &quot;)) {
 <span class="nc" id="L894">                                    return;</span>
                                 }
 <span class="nc" id="L896">                                loadRecord();</span>
 <span class="nc" id="L897">                                break;</span>
                             case &quot;tfCategory3&quot;:
-<span class="nc bnc" id="L899" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory3(tfCategory3.getText() != null ? tfCategory3.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L900" title="All 2 branches missed.">                                        &quot;Initialize Search Category 3! &quot;)) {</span>
+<span class="nc bnc" id="L899" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory3(tfCategory3.getText() != null ? tfCategory3.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Category 3! &quot;)) {
 <span class="nc" id="L901">                                    return;</span>
                                 }
 <span class="nc" id="L903">                                loadRecord();</span>
 <span class="nc" id="L904">                                break;</span>
                             case &quot;tfCategory4&quot;:
-<span class="nc bnc" id="L906" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory4(tfCategory4.getText() != null ? tfCategory4.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L907" title="All 2 branches missed.">                                        &quot;Initialize Search Category 4! &quot;)) {</span>
+<span class="nc bnc" id="L906" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchCategory4(tfCategory4.getText() != null ? tfCategory4.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Category 4! &quot;)) {
 <span class="nc" id="L908">                                    return;</span>
                                 }
 <span class="nc" id="L910">                                loadRecord();</span>
 <span class="nc" id="L911">                                break;</span>
 
                             case &quot;tfInvType&quot;:
-<span class="nc bnc" id="L914" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchInvType(tfInvType.getText() != null ? tfInvType.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L915" title="All 2 branches missed.">                                        &quot;Initialize Search Inventory Type! &quot;)) {</span>
+<span class="nc bnc" id="L914" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchInvType(tfInvType.getText() != null ? tfInvType.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Inventory Type! &quot;)) {
 <span class="nc" id="L916">                                    return;</span>
                                 }
 <span class="nc" id="L918">                                loadRecord();</span>
 <span class="nc" id="L919">                                break;</span>
 
                             case &quot;tfBrand&quot;:
-<span class="nc bnc" id="L922" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchBrand(tfBrand.getText() != null ? tfBrand.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L923" title="All 2 branches missed.">                                        &quot;Initialize Search Brand! &quot;)) {</span>
+<span class="nc bnc" id="L922" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchBrand(tfBrand.getText() != null ? tfBrand.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Brand! &quot;)) {
 <span class="nc" id="L924">                                    return;</span>
                                 }
 <span class="nc" id="L926">                                loadRecord();</span>
 <span class="nc" id="L927">                                break;</span>
 
                             case &quot;tfModel&quot;:
-<span class="nc bnc" id="L930" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchModel(tfModel.getText() != null ? tfModel.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L931" title="All 2 branches missed.">                                        &quot;Initialize Search Model! &quot;)) {</span>
+<span class="nc bnc" id="L930" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchModel(tfModel.getText() != null ? tfModel.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Model! &quot;)) {
 <span class="nc" id="L932">                                    return;</span>
                                 }
 <span class="nc" id="L934">                                loadRecord();</span>
 <span class="nc" id="L935">                                break;</span>
 
                             case &quot;tfColor&quot;:
-<span class="nc bnc" id="L938" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchColor(tfColor.getText() != null ? tfColor.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L939" title="All 2 branches missed.">                                        &quot;Initialize Search Color! &quot;)) {</span>
+<span class="nc bnc" id="L938" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchColor(tfColor.getText() != null ? tfColor.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Color! &quot;)) {
 <span class="nc" id="L940">                                    return;</span>
                                 }
 <span class="nc" id="L942">                                loadRecord();</span>
 <span class="nc" id="L943">                                break;</span>
 
                             case &quot;tfMeasure&quot;:
-<span class="nc bnc" id="L946" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchMeasure(tfMeasure.getText() != null ? tfMeasure.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L947" title="All 2 branches missed.">                                        &quot;Initialize Search Measure! &quot;)) {</span>
+<span class="nc bnc" id="L946" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchMeasure(tfMeasure.getText() != null ? tfMeasure.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Measure! &quot;)) {
 <span class="nc" id="L948">                                    return;</span>
                                 }
 <span class="nc" id="L950">                                loadRecord();</span>
 <span class="nc" id="L951">                                break;</span>
 
                             case &quot;tfVariant&quot;:
-<span class="nc bnc" id="L954" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchVariant(tfVariant.getText() != null ? tfVariant.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L955" title="All 2 branches missed.">                                        &quot;Initialize Search Variant! &quot;)) {</span>
+<span class="nc bnc" id="L954" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchVariant(tfVariant.getText() != null ? tfVariant.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Variant! &quot;)) {
 <span class="nc" id="L956">                                    return;</span>
                                 }
 <span class="nc" id="L958">                                loadRecord();</span>
 <span class="nc" id="L959">                                break;</span>
 
                             case &quot;tfSuperseded&quot;:
-<span class="nc bnc" id="L962" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchSuperseded(tfSuperseded.getText() != null ? tfSuperseded.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L963" title="All 2 branches missed.">                                        &quot;Initialize Search Superseded! &quot;)) {</span>
+<span class="nc bnc" id="L962" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchSuperseded(tfSuperseded.getText() != null ? tfSuperseded.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Superseded! &quot;)) {
 <span class="nc" id="L964">                                    return;</span>
                                 }
 <span class="nc" id="L966">                                loadRecord();</span>
@@ -968,16 +968,16 @@ import org.json.simple.JSONObject;
 
                             //SUB ITEM SEARCHING 
                             case &quot;tfBarcodeOther&quot;:
-<span class="nc bnc" id="L971" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfBarcodeOther.getText() != null ? tfBarcodeOther.getText() : &quot;&quot;, true),</span>
-<span class="nc bnc" id="L972" title="All 2 branches missed.">                                        &quot;Initialize Search Check! &quot;)) {</span>
+<span class="nc bnc" id="L971" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfBarcodeOther.getText() != null ? tfBarcodeOther.getText() : &quot;&quot;, true),</span>
+                                        &quot;Initialize Search Check! &quot;)) {
 <span class="nc" id="L973">                                    return;</span>
                                 }
 <span class="nc" id="L975">                                reloadTableDetail();</span>
 <span class="nc" id="L976">                                loadSelectedRecordDetail(pnRecordDetail);</span>
 <span class="nc" id="L977">                                break;</span>
                             case &quot;tfDescriptionOther&quot;:
-<span class="nc bnc" id="L979" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfDescriptionOther.getText() != null ? tfDescriptionOther.getText() : &quot;&quot;, false),</span>
-<span class="nc bnc" id="L980" title="All 2 branches missed.">                                        &quot;Initialize Search Check! &quot;)) {</span>
+<span class="nc bnc" id="L979" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchOther(pnRecordDetail, tfDescriptionOther.getText() != null ? tfDescriptionOther.getText() : &quot;&quot;, false),</span>
+                                        &quot;Initialize Search Check! &quot;)) {
 <span class="nc" id="L981">                                    return;</span>
                                 }
 <span class="nc" id="L983">                                reloadTableDetail();</span>
@@ -994,10 +994,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L994">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L995" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L996">                ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L997">            } else {</span>
+            } else {
 <span class="nc" id="L998">                Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
             }
-        }
+<span class="nc" id="L1000">        }</span>
 <span class="nc" id="L1001">    }</span>
 <span class="nc" id="L1002">    private final ChangeListener&lt;? super Boolean&gt; txtArea_Focus = (o, ov, nv) -&gt; {</span>
 <span class="nc" id="L1003">        TextArea loTextField = (TextArea) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
@@ -1012,7 +1012,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1012">            switch (lsTextFieldID) {</span>
 
             }
-<span class="nc" id="L1015">        } else {</span>
+        } else {
 <span class="nc" id="L1016">            loTextField.selectAll();</span>
         }
 
@@ -1024,7 +1024,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1024">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L1025" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L1026">            lsValue = &quot;&quot;;</span>
-<span class="nc" id="L1027">        } else {</span>
+        } else {
 <span class="nc" id="L1028">            lsValue = loTxtField.getText();</span>
         }
         try {
@@ -1046,10 +1046,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1046">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L1047" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1048">                ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L1049">            } else {</span>
+            } else {
 <span class="nc" id="L1050">                Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
             }
-        }
+<span class="nc" id="L1052">        }</span>
 <span class="nc" id="L1053">    }</span>
 
     private void loadRecord() {
@@ -1093,10 +1093,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1093">            poLogWrapper.severe(psFormName, e.getMessage());</span>
 <span class="nc bnc" id="L1094" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1095">                ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L1096">            } else {</span>
+            } else {
 <span class="nc" id="L1097">                Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
             }
-        }
+<span class="nc" id="L1099">        }</span>
 <span class="nc" id="L1100">    }</span>
 
     private void loadSelectedRecordDetail(int fnRow) throws SQLException, GuanzonException, CloneNotSupportedException {
@@ -1131,7 +1131,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1131">                ComboBox loControlField = (ComboBox) loControl;</span>
 <span class="nc" id="L1132">                controllerFocusTracker(loControlField);</span>
             }
-        }
+<span class="nc" id="L1134">        }</span>
 
 <span class="nc" id="L1136">        chkSerialized.setOnAction(e -&gt; {</span>
 <span class="nc" id="L1137">            poAppController.getModel().isSerialized(chkSerialized.isSelected());</span>
@@ -1187,7 +1187,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L1187" title="All 2 branches missed.">            } else if (loControl instanceof CheckBox) {</span>
 <span class="nc" id="L1188">                ((CheckBox) loControl).setSelected(false);</span>
             }
-        }
+<span class="nc" id="L1190">        }</span>
 <span class="nc" id="L1191">        initButtonDisplay(poAppController.getEditMode());</span>
 <span class="nc" id="L1192">        cmbUnitType.setItems(unitType);</span>
 
@@ -1231,10 +1231,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1231">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L1232" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1233">                    ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L1234">                } else {</span>
+                } else {
 <span class="nc" id="L1235">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
                 }
-            }
+<span class="nc" id="L1237">            }</span>
         }
 <span class="nc" id="L1239">    }</span>
 
@@ -1266,7 +1266,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1266">                    poLogWrapper.severe(psFormName, e.getMessage());</span>
 <span class="nc bnc" id="L1267" title="All 2 branches missed.">                    if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1268">                        ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L1269">                    } else {</span>
+                    } else {
 <span class="nc" id="L1270">                        Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
                     }
 <span class="nc" id="L1272">                    return new SimpleStringProperty(&quot;&quot;);</span>
@@ -1318,7 +1318,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L1318" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
 <span class="nc bnc" id="L1319" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1320">                    ShowMessageFX.Warning(null, psFormName, fsModule + &quot;: &quot; + message);</span>
-<span class="nc" id="L1321">                } else {</span>
+                } else {
 <span class="nc" id="L1322">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, fsModule + &quot;: &quot; + message));</span>
                 }
             }
@@ -1329,7 +1329,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L1329" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
 <span class="nc bnc" id="L1330" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1331">                    ShowMessageFX.Information(null, psFormName, fsModule + &quot;: &quot; + message);</span>
-<span class="nc" id="L1332">                } else {</span>
+                } else {
 <span class="nc" id="L1333">                    Platform.runLater(() -&gt; ShowMessageFX.Information(null, psFormName, fsModule + &quot;: &quot; + message));</span>
                 }
             }
@@ -1364,9 +1364,9 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1364">                        localOverlay = stack;</span>
 <span class="nc" id="L1365">                        break;</span>
                     }
-                }
+<span class="nc" id="L1367">                }</span>
             }
-        }
+<span class="nc" id="L1369">        }</span>
 
 <span class="nc bnc" id="L1371" title="All 2 branches missed.">        if (localIndicator == null) {</span>
 <span class="nc" id="L1372">            localIndicator = new ProgressIndicator();</span>
@@ -1397,13 +1397,13 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1397">            field.setAccessible(true);</span>
             try {
 <span class="nc" id="L1399">                Object value = field.get(this);</span>
-<span class="nc bnc" id="L1400" title="All 2 branches missed.">                if (value instanceof TextField</span>
-<span class="nc bnc" id="L1401" title="All 2 branches missed.">                        || value instanceof TextArea</span>
-<span class="nc bnc" id="L1402" title="All 2 branches missed.">                        || value instanceof Button</span>
-<span class="nc bnc" id="L1403" title="All 2 branches missed.">                        || value instanceof TableView</span>
-<span class="nc bnc" id="L1404" title="All 2 branches missed.">                        || value instanceof DatePicker</span>
-<span class="nc bnc" id="L1405" title="All 2 branches missed.">                        || value instanceof ComboBox</span>
-<span class="nc bnc" id="L1406" title="All 2 branches missed.">                        || value instanceof CheckBox) {</span>
+<span class="nc bnc" id="L1400" title="All 14 branches missed.">                if (value instanceof TextField</span>
+                        || value instanceof TextArea
+                        || value instanceof Button
+                        || value instanceof TableView
+                        || value instanceof DatePicker
+                        || value instanceof ComboBox
+                        || value instanceof CheckBox) {
 <span class="nc" id="L1407">                    controls.add((Control) value);</span>
                 }
 <span class="nc" id="L1409">            } catch (IllegalAccessException e) {</span>
@@ -1411,10 +1411,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L1411">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc bnc" id="L1412" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1413">                    ShowMessageFX.Warning(null, psFormName, e.getMessage());</span>
-<span class="nc" id="L1414">                } else {</span>
+                } else {
 <span class="nc" id="L1415">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, e.getMessage()));</span>
                 }
-            }
+<span class="nc" id="L1417">            }</span>
         }
 <span class="nc" id="L1419">        return controls;</span>
     }

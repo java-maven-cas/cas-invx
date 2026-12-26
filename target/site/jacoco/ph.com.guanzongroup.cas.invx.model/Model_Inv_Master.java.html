@@ -79,7 +79,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L79">            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L80">        } catch (SQLException e) {</span>
 <span class="nc" id="L81">            Models.initFailed(logwrapr, getClass(), e);</span>
-        }
+<span class="nc" id="L82">        }</span>
 <span class="nc" id="L83">    }</span>
 
     public JSONObject setStockId(String stockId) {
@@ -399,10 +399,10 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L399" title="All 2 branches missed.">                    &amp;&amp; poLocation.getLocationId().equals((String) getValue(&quot;sLocatnID&quot;))) {</span>
 <span class="nc" id="L400">                return poLocation;</span>
             } else {
-<span class="nc" id="L402">                if (ReferenceCache.tryLoad(</span>
-<span class="nc" id="L403">                        &quot;Inv_Location&quot;,</span>
+<span class="nc bnc" id="L402" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(</span>
+                        &quot;Inv_Location&quot;,
 <span class="nc" id="L404">                        (String) getValue(&quot;sLocatnID&quot;),</span>
-<span class="nc bnc" id="L405" title="All 2 branches missed.">                        poLocation)) {</span>
+                        poLocation)) {
 <span class="nc" id="L406">                    return poLocation;</span>
                 }
 
@@ -410,9 +410,9 @@ import org.json.simple.JSONObject;
 
 <span class="nc bnc" id="L411" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L412">                    ReferenceCache.store(</span>
-<span class="nc" id="L413">                            &quot;Inv_Location&quot;,</span>
+                            &quot;Inv_Location&quot;,
 <span class="nc" id="L414">                            (String) getValue(&quot;sLocatnID&quot;),</span>
-<span class="nc" id="L415">                            poLocation</span>
+                            poLocation
                     );
 <span class="nc" id="L417">                    return poLocation;</span>
                 } else {
@@ -438,10 +438,10 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L438" title="All 2 branches missed.">                    &amp;&amp; poBinLevel.getBinId().equals((String) getValue(&quot;sBinNumbr&quot;))) {</span>
 <span class="nc" id="L439">                return poBinLevel;</span>
             } else {
-<span class="nc" id="L441">                if (ReferenceCache.tryLoad(</span>
-<span class="nc" id="L442">                        &quot;Bin&quot;,</span>
+<span class="nc bnc" id="L441" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(</span>
+                        &quot;Bin&quot;,
 <span class="nc" id="L443">                        (String) getValue(&quot;sBinNumbr&quot;),</span>
-<span class="nc bnc" id="L444" title="All 2 branches missed.">                        poBinLevel)) {</span>
+                        poBinLevel)) {
 <span class="nc" id="L445">                    return poBinLevel;</span>
                 }
 
@@ -449,9 +449,9 @@ import org.json.simple.JSONObject;
 
 <span class="nc bnc" id="L450" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L451">                    ReferenceCache.store(</span>
-<span class="nc" id="L452">                            &quot;Bin&quot;,</span>
+                            &quot;Bin&quot;,
 <span class="nc" id="L453">                            (String) getValue(&quot;sBinNumbr&quot;),</span>
-<span class="nc" id="L454">                            poBinLevel);</span>
+                            poBinLevel);
 <span class="nc" id="L455">                    return poBinLevel;</span>
                 } else {
 <span class="nc" id="L457">                    poBinLevel.initialize();</span>

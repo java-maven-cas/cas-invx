@@ -157,7 +157,7 @@ public class InvMaster extends Parameter {
                 byCode ? 0 : 1);
 
         if (poJSON != null) {
-            return poModel.openRecord((String) poJSON.get("sStockIDx"), poGRider.getIndustry(), (String) poJSON.get("xBranchCd"));
+            return poModel.openRecord((String) poJSON.get("sStockIDx"), pickedIndustry(poJSON, poGRider.getIndustry()), (String) poJSON.get("xBranchCd"));
         } else {
             poJSON = new JSONObject();
             poJSON.put("result", "error");
@@ -194,7 +194,7 @@ public class InvMaster extends Parameter {
                 byCode ? 0 : 1);
 
         if (poJSON != null) {
-            return poModel.openRecord((String) poJSON.get("sStockIDx"), poGRider.getIndustry(), (String) poJSON.get("xBranchCd"));
+            return poModel.openRecord((String) poJSON.get("sStockIDx"), pickedIndustry(poJSON, poGRider.getIndustry()), (String) poJSON.get("xBranchCd"));
         } else {
             poJSON = new JSONObject();
             poJSON.put("result", "error");
@@ -235,7 +235,7 @@ public class InvMaster extends Parameter {
                 byCode ? 0 : 1);
 
         if (poJSON != null) {
-            return poModel.openRecord((String) poJSON.get("sStockIDx"), poGRider.getIndustry(), (String) poJSON.get("xBranchCd"));
+            return poModel.openRecord((String) poJSON.get("sStockIDx"), pickedIndustry(poJSON, poGRider.getIndustry()), (String) poJSON.get("xBranchCd"));
         } else {
             poJSON = new JSONObject();
             poJSON.put("result", "error");
@@ -280,7 +280,7 @@ public class InvMaster extends Parameter {
                 byCode ? 0 : 1);
 
         if (poJSON != null) {
-            return poModel.openRecord((String) poJSON.get("sStockIDx"), poGRider.getIndustry(), (String) poJSON.get("xBranchCd"));
+            return poModel.openRecord((String) poJSON.get("sStockIDx"), pickedIndustry(poJSON, poGRider.getIndustry()), (String) poJSON.get("xBranchCd"));
         } else {
             poJSON = new JSONObject();
             poJSON.put("result", "error");
@@ -323,13 +323,27 @@ public class InvMaster extends Parameter {
                 byCode ? 0 : 1);
 
         if (poJSON != null) {
-            return poModel.openRecord((String) poJSON.get("sStockIDx"), poGRider.getIndustry(), (String) poJSON.get("xBranchCd"));
+            return poModel.openRecord((String) poJSON.get("sStockIDx"), pickedIndustry(poJSON, poGRider.getIndustry()), (String) poJSON.get("xBranchCd"));
         } else {
             poJSON = new JSONObject();
             poJSON.put("result", "error");
             poJSON.put("message", "No record loaded.");
             return poJSON;
         }
+    }
+
+    /**
+     * Industry of the item picked in a search (APR-0019, user test 2026-12-24): Inv_Master is keyed by stock,
+     * industry and branch, and the search lists the item's own Inv_Master row. The login industry is used only
+     * when the row has none: it is blank or the branch's industry when cas-app runs with the F12 industry choice,
+     * so opening by it failed ("Unable to load record") for every item outside that industry.
+     */
+    static String pickedIndustry(JSONObject foRow, String fsLoginIndustry) {
+        Object loIndustry = foRow == null ? null : foRow.get("sIndstCdx");
+        if (loIndustry != null && !loIndustry.toString().trim().isEmpty()) {
+            return loIndustry.toString();
+        }
+        return fsLoginIndustry;
     }
 
     public JSONObject searchRecordOfVariants(String value, boolean byCode) throws SQLException, GuanzonException {

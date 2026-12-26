@@ -93,16 +93,16 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L93">                lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psRecdStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L95">            lsCondition = &quot;cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-<span class="nc" id="L96">        } else {</span>
+        } else {
 <span class="nc" id="L97">            lsCondition = &quot;cRecdStat = &quot; + SQLUtil.toSQL(this.psRecdStat);</span>
         }
 <span class="nc" id="L99">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
 <span class="nc" id="L100">        this.poJSON = ShowDialogFX.Search(this.poGRider,</span>
-<span class="nc" id="L101">                lsSQL,</span>
-<span class="nc" id="L102">                value,</span>
-<span class="nc" id="L103">                &quot;ID»Supplier ID&quot;,</span>
-<span class="nc" id="L104">                &quot;sStockIDx»sSupplier&quot;,</span>
-<span class="nc" id="L105">                &quot;sStockIDx»sSupplier&quot;,</span>
+                lsSQL,
+                value,
+                &quot;ID»Supplier ID&quot;,
+                &quot;sStockIDx»sSupplier&quot;,
+                &quot;sStockIDx»sSupplier&quot;,
 <span class="nc bnc" id="L106" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 <span class="nc bnc" id="L107" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L108">            return this.poModel.openRecord((String) this.poJSON.get(&quot;sStockIDx&quot;),(String) this.poJSON.get(&quot;sSupplier&quot;));</span>

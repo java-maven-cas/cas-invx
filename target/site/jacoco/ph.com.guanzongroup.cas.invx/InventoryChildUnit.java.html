@@ -229,7 +229,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L229">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L230">                poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L231">                return poJSON;</span>
-            }
+<span class="nc" id="L232">            }</span>
         }
 
 <span class="nc bnc" id="L235" title="All 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; faObject.size(); lnCtr++){</span>
@@ -324,18 +324,18 @@ import org.json.simple.parser.ParseException;
             }
 
 <span class="nc" id="L326">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-<span class="nc" id="L327">        } else {</span>
+        } else {
 <span class="nc" id="L328">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
 <span class="nc" id="L331">        lsSQL =  MiscUtil.addCondition(lsSQL, lsCondition);</span>
 <span class="nc" id="L332">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
 <span class="nc" id="L333">        poJSON = ShowDialogFX.Search(poGRider,</span>
-<span class="nc" id="L334">                lsSQL,</span>
-<span class="nc" id="L335">                value,</span>
-<span class="nc" id="L336">                &quot;Stock Id»Barcode»Description&quot;,</span>
-<span class="nc" id="L337">                &quot;sStockIDx»Barcode»Inventory&quot;,</span>
-<span class="nc" id="L338">                &quot;a.sStockIDx»e.sBarCodex»e.sDescript&quot;,</span>
+                lsSQL,
+                value,
+                &quot;Stock Id»Barcode»Description&quot;,
+                &quot;sStockIDx»Barcode»Inventory&quot;,
+                &quot;a.sStockIDx»e.sBarCodex»e.sDescript&quot;,
 <span class="nc bnc" id="L339" title="All 2 branches missed.">                byCode ? 1 : 2);</span>
 
 <span class="nc bnc" id="L341" title="All 2 branches missed.">        if (poJSON != null) {</span>
@@ -459,11 +459,11 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L459">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sMeasurID = &quot; + SQLUtil.toSQL(Detail().get(row).getMeasureId()));</span>
         }
 <span class="nc" id="L461">        JSONObject loJSON = ShowDialogFX.Browse(poGRider,</span>
-<span class="nc" id="L462">                lsSQL,</span>
-<span class="nc" id="L463">                value,</span>
-<span class="nc" id="L464">                &quot;Conversion ID»From UOM»To UOM»Quantity&quot;,</span>
-<span class="nc" id="L465">                &quot;sCnvrsnID»Measure»Conversion»nQtyCnvrt&quot;,</span>
-<span class="nc" id="L466">                &quot;a.sCnvrsnID»b.sDescript»c.sDescript»a.nQtyCnvrt&quot;,</span>
+                lsSQL,
+                value,
+                &quot;Conversion ID»From UOM»To UOM»Quantity&quot;,
+                &quot;sCnvrsnID»Measure»Conversion»nQtyCnvrt&quot;,
+                &quot;a.sCnvrsnID»b.sDescript»c.sDescript»a.nQtyCnvrt&quot;,
 <span class="nc bnc" id="L467" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 <span class="nc bnc" id="L468" title="All 2 branches missed.">        if (loJSON != null) {</span>
 
@@ -481,7 +481,7 @@ import org.json.simple.parser.ParseException;
             }
 
 <span class="nc" id="L483">            Detail(row).setConversionId((String) loJSON.get(&quot;sCnvrsnID&quot;));</span>
-<span class="nc" id="L484">        } else {</span>
+        } else {
 <span class="nc" id="L485">            loJSON = new JSONObject();</span>
 <span class="nc" id="L486">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L487">            loJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
@@ -573,7 +573,7 @@ import org.json.simple.parser.ParseException;
                     ) {
 <span class="nc" id="L574">                detail.remove(); // Correctly remove the item</span>
             }
-        }
+<span class="nc" id="L576">        }</span>
 
 <span class="nc bnc" id="L578" title="All 2 branches missed.">        if (getDetailCount() &lt;= 0) {</span>
 <span class="nc" id="L579">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -809,7 +809,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L809" title="All 4 branches missed.">                    if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
 <span class="nc bnc" id="L810" title="All 2 branches missed.">                        if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
 <span class="nc" id="L811">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-<span class="nc" id="L812">                        } else {</span>
+                        } else {
 <span class="nc" id="L813">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -824,7 +824,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L824">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L825">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L826">            return poJSON;</span>
-        }
+<span class="nc" id="L827">        }</span>
 
 <span class="nc" id="L829">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L830">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -848,7 +848,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L848">        } catch (SQLException e) {</span>
 <span class="nc" id="L849">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L850">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-        }
+<span class="nc" id="L851">        }</span>
 <span class="nc" id="L852">        return lsEntry;</span>
     }
 

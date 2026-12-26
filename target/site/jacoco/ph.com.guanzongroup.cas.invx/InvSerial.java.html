@@ -109,10 +109,10 @@ import org.json.simple.JSONObject;
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
 <span class="nc" id="L110">        poJSON = ShowDialogFX.Search(poGRider,</span>
 <span class="nc" id="L111">                getSQ_Browse(),</span>
-<span class="nc" id="L112">                value,</span>
-<span class="nc" id="L113">                &quot;Serial ID»Description»Serial 01»Serial 02&quot;,</span>
-<span class="nc" id="L114">                &quot;sSerialID»xDescript»sSerial01»sSerial02&quot;,</span>
-<span class="nc" id="L115">                &quot;a.sSerialID»b.sDescript»a.sSerial01»a.sSerial02&quot;,</span>
+                value,
+                &quot;Serial ID»Description»Serial 01»Serial 02&quot;,
+                &quot;sSerialID»xDescript»sSerial01»sSerial02&quot;,
+                &quot;a.sSerialID»b.sDescript»a.sSerial01»a.sSerial02&quot;,
 <span class="nc bnc" id="L116" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L118" title="All 2 branches missed.">        if (poJSON != null) {</span>
@@ -191,7 +191,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L191">                                        loRS.getString(&quot;sSourceNo&quot;));</span>
             
 <span class="nc bnc" id="L193" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) paLedger.add(ledger);</span>
-        }
+<span class="nc" id="L194">        }</span>
 <span class="nc" id="L195">    }</span>
     
     @Override

@@ -7,74 +7,74 @@ cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Task() {...},14,0,2
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new EventHandler() {...},20,0,0,0,3,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.LoadScreenComponents,12,0,0,0,5,0,1,0,1,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.BreakLoopException,3,0,0,0,1,0,1,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new ListCell() {...},95,0,16,0,28,0,14,0,6,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Callback() {...},18,0,0,0,2,0,2,0,2,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new ListCell() {...},96,0,16,0,26,0,14,0,6,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Callback() {...},14,0,0,0,2,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new StringConverter() {...},27,0,6,0,3,0,6,0,3,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new ListCell() {...},26,0,4,0,9,0,4,0,2,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new TableCell() {...},25,0,4,0,8,0,4,0,2,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new ListCell() {...},26,0,4,0,8,0,4,0,2,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new TableCell() {...},25,0,4,0,7,0,4,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new StringConverter() {...},27,0,6,0,3,0,6,0,3,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.MonthYearPicker.Picker,426,0,12,0,95,0,19,0,13,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,EnterSearch,165,0,40,0,29,0,26,0,6,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.MonthYearPicker.Picker,428,0,12,0,96,0,19,0,13,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,EnterSearch,169,0,40,0,27,0,26,0,6,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.RowDragLock,6,0,0,0,3,0,1,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.1.new TableRow() {...},59,0,8,0,13,0,6,0,2,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Runnable() {...},38,0,4,0,12,0,5,0,3,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.11.new TableCell() {...},190,0,22,0,39,0,15,0,4,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Callback() {...},33,0,0,0,2,0,2,0,2,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,ScreenShortcuts,244,0,50,0,55,0,38,0,13,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.1.new TableRow() {...},56,0,8,0,12,0,6,0,2,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Runnable() {...},38,0,4,0,11,0,5,0,3,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.11.new TableCell() {...},191,0,22,0,40,0,15,0,4,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.new Callback() {...},23,0,0,0,2,0,2,0,2,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,ScreenShortcuts,244,0,50,0,54,0,38,0,13,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.StageManager,155,0,12,0,42,0,14,0,8,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,TextFormaterUtil,7,0,0,0,2,0,1,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil,7409,0,876,0,1668,0,679,0,241,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil,7424,0,876,0,1636,0,679,0,241,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.ImageViewer,119,0,2,0,31,0,8,0,7,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.Status,18,0,0,0,7,0,4,0,4,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,CustomCommonUtil,698,0,82,0,156,0,73,0,32,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.ReloadableTableTask,76,0,8,0,26,0,8,0,4,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,CustomCommonUtil,704,0,82,0,161,0,73,0,32,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.ReloadableTableTask,76,0,8,0,25,0,8,0,4,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.MonthYearPicker,9,0,0,0,2,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.JFXUtilDateResult,12,0,0,0,5,0,1,0,1,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.Pairs,9,0,0,0,4,0,1,0,1,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.TableKeyEvent,47,0,12,0,11,0,8,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,SearchFields,69,0,14,0,14,0,8,0,1,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui.utility,JFXUtil.Data,18,0,0,0,7,0,1,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController,2490,0,327,0,550,0,215,0,42,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySerialController,975,0,110,0,255,0,93,0,34,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryLedgerController.new Task() {...},95,0,2,0,19,0,6,0,5,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController,2518,0,327,0,522,0,215,0,42,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySerialController,988,0,110,0,244,0,93,0,34,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryLedgerController.new Task() {...},95,0,2,0,18,0,6,0,5,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.1.new EventHandler() {...},19,0,0,0,4,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.1.new EventHandler() {...},30,0,0,0,4,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.3.new EventHandler() {...},19,0,0,0,4,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.3.new EventHandler() {...},30,0,0,0,4,0,2,0,2,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySupplierController,912,0,103,0,234,0,86,0,33,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryParamController,3306,0,450,0,804,0,302,0,53,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySerialController.new Task() {...},91,0,2,0,19,0,6,0,5,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryLedgerController,999,0,102,0,248,0,89,0,36,0
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryScreens,0,62,0,0,0,12,0,4,0,4
-cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySupplierController.new Task() {...},85,0,2,0,19,0,6,0,5,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySupplierController,920,0,103,0,230,0,86,0,33,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryParamController,3334,0,450,0,765,0,302,0,53,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySerialController.new Task() {...},91,0,2,0,18,0,6,0,5,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryLedgerController,1007,0,102,0,244,0,89,0,36,0
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryScreens,0,62,0,0,0,10,0,4,0,4
+cas-invx,ph.com.guanzongroup.cas.invx.ui,InventorySupplierController.new Task() {...},85,0,2,0,18,0,6,0,5,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.2.new EventHandler() {...},19,0,0,0,4,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.2.new EventHandler() {...},30,0,0,0,4,0,2,0,2,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.new Task() {...},186,0,4,0,41,0,7,0,5,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.new Task() {...},193,0,4,0,42,0,7,0,5,0
 cas-invx,ph.com.guanzongroup.cas.invx.ui,InventoryMaintenanceController.new Task() {...},184,0,4,0,41,0,7,0,5,0
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Serial_Registration,307,3,12,0,63,1,43,1,37,1
-cas-invx,ph.com.guanzongroup.cas.invx.model,Models,18,0,2,0,7,0,2,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inventory,1386,185,174,0,273,40,170,2,83,2
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inventory_Supplier,297,3,24,0,58,1,30,1,18,1
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Ledger,721,3,60,0,142,1,79,1,49,1
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inventory_Child_Unit,362,113,41,3,76,25,37,5,16,4
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Serial_Ledger,308,3,22,0,64,1,33,1,22,1
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Classification_Config,413,3,0,0,75,1,63,1,63,1
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_InventorySuperseded,86,130,0,0,17,27,16,2,16,2
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Master,1026,3,76,0,212,1,102,1,64,1
-cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Serial,476,3,24,0,95,1,54,1,42,1
-cas-invx,ph.com.guanzongroup.cas.invx,InvSupplierPrice.DetailEntry,0,18,0,0,0,6,0,1,0,1
-cas-invx,ph.com.guanzongroup.cas.invx,InventoryTransaction,1493,0,153,0,420,0,119,0,38,0
-cas-invx,ph.com.guanzongroup.cas.invx,InventoryChildUnit,2225,9,213,0,448,3,143,1,31,1
-cas-invx,ph.com.guanzongroup.cas.invx,InvMaster,1678,12,194,0,379,4,122,1,25,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Serial_Registration,307,3,12,0,64,1,43,1,37,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Models,18,0,2,0,6,0,2,0,1,0
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inventory,1386,185,174,0,274,40,170,2,83,2
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inventory_Supplier,298,3,24,0,59,1,30,1,18,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Ledger,721,3,60,0,143,1,79,1,49,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inventory_Child_Unit,362,113,41,3,77,25,37,5,16,4
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Serial_Ledger,308,3,22,0,65,1,33,1,22,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Classification_Config,413,3,0,0,76,1,63,1,63,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_InventorySuperseded,86,130,0,0,18,27,16,2,16,2
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Master,1026,3,76,0,205,1,102,1,64,1
+cas-invx,ph.com.guanzongroup.cas.invx.model,Model_Inv_Serial,476,3,24,0,96,1,54,1,42,1
+cas-invx,ph.com.guanzongroup.cas.invx,InvSupplierPrice.DetailEntry,0,15,0,0,0,6,0,1,0,1
+cas-invx,ph.com.guanzongroup.cas.invx,InventoryTransaction,1497,0,153,0,375,0,119,0,38,0
+cas-invx,ph.com.guanzongroup.cas.invx,InventoryChildUnit,2240,9,213,0,439,3,143,1,31,1
+cas-invx,ph.com.guanzongroup.cas.invx,InvMaster,1695,32,194,6,326,8,122,5,25,2
 cas-invx,ph.com.guanzongroup.cas.invx,InventoryChildUnit.RecordStatus,3,0,0,0,1,0,1,0,1,0
 cas-invx,ph.com.guanzongroup.cas.invx,InvTransCons,17,0,0,0,8,0,8,0,8,0
-cas-invx,ph.com.guanzongroup.cas.invx,Inventory,2418,12,222,0,570,4,142,1,31,1
-cas-invx,ph.com.guanzongroup.cas.invx,InventoryTransaction.DetailEntry,33,0,0,0,11,0,1,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx,InvSupplierPrice,49,376,8,22,17,99,9,12,1,5
-cas-invx,ph.com.guanzongroup.cas.invx,InventoryBrowse,3527,0,332,0,685,0,245,0,79,0
-cas-invx,ph.com.guanzongroup.cas.invx,InventorySupplier,276,0,18,0,57,0,16,0,7,0
-cas-invx,ph.com.guanzongroup.cas.invx,InvSerial,522,3,44,0,105,1,35,1,13,1
-cas-invx,ph.com.guanzongroup.cas.invx,InventoryTransaction.SerialEntry,36,0,0,0,12,0,1,0,1,0
-cas-invx,ph.com.guanzongroup.cas.invx.utility,InventoryRecompute,712,0,58,0,137,0,44,0,15,0
-cas-invx,ph.com.guanzongroup.cas.invx.utility,InventoryRecompute.Result,127,0,22,0,16,0,15,0,4,0
+cas-invx,ph.com.guanzongroup.cas.invx,Inventory,2418,12,222,0,462,4,142,1,31,1
+cas-invx,ph.com.guanzongroup.cas.invx,InventoryTransaction.DetailEntry,30,0,0,0,11,0,1,0,1,0
+cas-invx,ph.com.guanzongroup.cas.invx,InvSupplierPrice,49,372,8,22,12,88,9,12,1,5
+cas-invx,ph.com.guanzongroup.cas.invx,InventoryBrowse,3527,0,332,0,620,0,245,0,79,0
+cas-invx,ph.com.guanzongroup.cas.invx,InventorySupplier,276,0,18,0,51,0,16,0,7,0
+cas-invx,ph.com.guanzongroup.cas.invx,InvSerial,522,3,44,0,102,1,35,1,13,1
+cas-invx,ph.com.guanzongroup.cas.invx,InventoryTransaction.SerialEntry,33,0,0,0,12,0,1,0,1,0
+cas-invx,ph.com.guanzongroup.cas.invx.utility,InventoryRecompute,708,0,58,0,144,0,44,0,15,0
+cas-invx,ph.com.guanzongroup.cas.invx.utility,InventoryRecompute.Result,127,0,22,0,15,0,15,0,4,0
