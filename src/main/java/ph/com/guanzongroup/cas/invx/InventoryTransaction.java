@@ -33,9 +33,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 import ph.com.guanzongroup.cas.param.model.Model_Branch;
 import ph.com.guanzongroup.cas.param.services.ParamModels;
 import org.json.simple.JSONObject;
@@ -513,6 +513,14 @@ public class InventoryTransaction {
                 }
                 else{
                     lcLocation = "2";
+                }
+                break;
+            case InvTransCons.INVENTORY_ADJUSTMENT:   //Added by Arsiela 12-01-2026 (cas-inv)
+                if(pbIsReverse){
+                    lcLocation = "3";
+                }
+                else{
+                    lcLocation = pbIsWhsexx ? "0" : "1";
                 }
                 break;
         }

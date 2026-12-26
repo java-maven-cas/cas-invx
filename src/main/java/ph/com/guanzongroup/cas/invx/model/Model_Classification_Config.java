@@ -2,9 +2,9 @@ package ph.com.guanzongroup.cas.invx.model;
 
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONObject;
 
 public class Model_Classification_Config extends Model{         

@@ -8,8 +8,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.File;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import ph.com.guanzongroup.cas.invx.Metadata;

@@ -6,14 +6,14 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import ph.com.guanzongroup.cas.invx.model.Model_Inventory;
 import ph.com.guanzongroup.cas.invx.services.InvModels;
 import ph.com.guanzongroup.cas.param.model.Model_Brand;
@@ -179,13 +179,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L181">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L182" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L182">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L188" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L190" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L191">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -205,13 +205,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L207">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L208" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L208">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L214" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L216" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L217">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -235,13 +235,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L237">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L238" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L238">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L244" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L246" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L247">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -269,13 +269,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L271">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L272" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L272">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L278" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L280" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L281">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -306,13 +306,13 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L306">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sCategCd1 = &quot; + SQLUtil.toSQL(categoryId));</span>
         }
 <span class="nc" id="L308">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L309" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L309">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L315" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L317" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L318">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -328,13 +328,13 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L328">        String lsSQL = getSQ_Browse();</span>
         
 <span class="nc" id="L330">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L331" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L331">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Brand»Model»Variant»Code»Color&quot;,
                 &quot;xBrandNme»xModelNme»xVrntName»xModelCde»xColorNme&quot;,
                 &quot;IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, '')))»IFNULL(c.sModelCde, '') xModelCde»IFNULL(d.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L337" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L339" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L340">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -354,13 +354,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L356">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L357" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L357">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Brand»Model»Variant»Code»Color&quot;,
                 &quot;xBrandNme»xModelNme»xVrntName»xModelCde»xColorNme&quot;,
                 &quot;IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, '')))»IFNULL(c.sModelCde, '') xModelCde»IFNULL(d.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L363" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L365" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L366">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -392,13 +392,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L394">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L395" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L395">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Brand»Model»Variant»Code»Color&quot;,
                 &quot;xBrandNme»xModelNme»xVrntName»xModelCde»xColorNme&quot;,
                 &quot;IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»TRIM(CONCAT(IFNULL(f.sDescript, ''), ' ', IFNULL(f.nYearMdlx, '')))»IFNULL(c.sModelCde, '') xModelCde»IFNULL(d.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L401" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L403" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L404">            return poModel.openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -625,13 +625,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L627">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L628" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L628">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Code»Description»Desc Code&quot;,
                 &quot;sCategrCd»sDescript»sDescCode&quot;,
                 &quot;sCategrCd»sDescript»sDescCode&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L634" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L636" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L637">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sCategrCd&quot;));</span>
@@ -662,13 +662,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L664">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L665" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L665">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Code»Description&quot;,
                 &quot;sCategrCd»sDescript&quot;,
                 &quot;sCategrCd»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L671" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L673" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L674">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sCategrCd&quot;));</span>
@@ -699,13 +699,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L701">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L702" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L702">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Code»Description&quot;,
                 &quot;sCategrCd»sDescript&quot;,
                 &quot;sCategrCd»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L708" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L710" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L711">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sCategrCd&quot;));</span>
@@ -736,13 +736,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L738">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L739" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L739">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Code»Description&quot;,
                 &quot;sCategrCd»sDescript&quot;,
                 &quot;sCategrCd»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L745" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L747" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L748">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sCategrCd&quot;));</span>
@@ -772,13 +772,13 @@ import org.json.simple.JSONObject;
 //            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));
 //        }
 <span class="nc" id="L774">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L775" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L775">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Code»Description&quot;,
                 &quot;sInvTypCd»sDescript&quot;,
                 &quot;sInvTypCd»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L781" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L783" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L784">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sInvTypCd&quot;));</span>
@@ -809,13 +809,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L811">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L812" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L812">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Code»Description&quot;,
                 &quot;sBrandIDx»sDescript&quot;,
                 &quot;sBrandIDx»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L818" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L820" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L821">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sBrandIDx&quot;));</span>
@@ -846,13 +846,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L848">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L849" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L849">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;ID»Description»Model Code&quot;,
                 &quot;sModelIDx»sDescript»sModelCde&quot;,
                 &quot;sModelIDx»sDescript»sModelCde&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L855" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L857" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L858">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sModelIDx&quot;));</span>
@@ -883,13 +883,13 @@ import org.json.simple.JSONObject;
 //            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));
 //        }
 <span class="nc" id="L885">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L886" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L886">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;ID»Description»Model Code&quot;,
                 &quot;sColorIDx»sDescript»sColorCde&quot;,
                 &quot;sColorIDx»sDescript»sColorCde&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L892" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L894" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L895">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sColorIDx&quot;));</span>
@@ -919,13 +919,13 @@ import org.json.simple.JSONObject;
 //            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));
 //        }
 <span class="nc" id="L921">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L922" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L922">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;ID»Description&quot;,
                 &quot;sMeasurID»sDescript&quot;,
                 &quot;sMeasurID»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L928" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L930" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L931">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sMeasurID&quot;));</span>
@@ -955,13 +955,13 @@ import org.json.simple.JSONObject;
 //            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sIndstCdx = &quot; + SQLUtil.toSQL(psIndustryCode));
 //        }
 <span class="nc" id="L957">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L958" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L958">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;ID»Description&quot;,
                 &quot;sVrntIDxx»sDescript&quot;,
                 &quot;sVrntIDxx»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L964" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L966" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L967">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sVrntIDxx&quot;));</span>
@@ -992,13 +992,13 @@ import org.json.simple.JSONObject;
 
 <span class="nc" id="L993">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
 <span class="nc" id="L994">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L995" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L995">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L1001" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1003" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1004">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sVrntIDxx&quot;));</span>
@@ -1034,13 +1034,13 @@ import org.json.simple.JSONObject;
         }
 
 <span class="nc" id="L1036">        poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L1037" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L1037">        poJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Barcode»Description»Brand»Model»UOM&quot;,
                 &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xMeasurNm&quot;,
                 &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L1043" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1045" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1046">            poJSON = loBrowse.openRecord((String) this.poJSON.get(&quot;sStockIDx&quot;));</span>

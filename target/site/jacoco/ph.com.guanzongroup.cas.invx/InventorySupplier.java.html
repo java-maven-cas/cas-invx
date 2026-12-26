@@ -3,12 +3,12 @@
 
 
 import java.sql.SQLException;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
 import ph.com.guanzongroup.cas.clt.controller.Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.invx.model.Model_Inventory_Supplier;
@@ -97,13 +97,13 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L97">            lsCondition = &quot;cRecdStat = &quot; + SQLUtil.toSQL(this.psRecdStat);</span>
         }
 <span class="nc" id="L99">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
-<span class="nc bnc" id="L100" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(this.poGRider,</span>
+<span class="nc" id="L100">        this.poJSON = ShowDialogFX.Search(this.poGRider,</span>
                 lsSQL,
                 value,
                 &quot;ID»Supplier ID&quot;,
                 &quot;sStockIDx»sSupplier&quot;,
                 &quot;sStockIDx»sSupplier&quot;,
-                byCode ? 0 : 1);
+<span class="nc bnc" id="L106" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 <span class="nc bnc" id="L107" title="All 2 branches missed.">        if (this.poJSON != null) {</span>
 <span class="nc" id="L108">            return this.poModel.openRecord((String) this.poJSON.get(&quot;sStockIDx&quot;),(String) this.poJSON.get(&quot;sSupplier&quot;));</span>
         }

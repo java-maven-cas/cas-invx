@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.invx.services;
 
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.invx.model.Model_Classification_Config;
 import ph.com.guanzongroup.cas.invx.model.Model_Inv_Ledger;
 import ph.com.guanzongroup.cas.invx.model.Model_Inv_Master;
